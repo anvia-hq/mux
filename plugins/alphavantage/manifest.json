@@ -1,7 +1,7 @@
 {
   "name": "alphavantage",
-  "version": "1.0.0",
-  "description": "Alpha Vantage Core Stock Data APIs (time series, quotes, symbol search, and market status)",
+  "version": "1.2.0",
+  "description": "Alpha Vantage APIs covering core stock data, options, alpha intelligence, fundamentals, forex, crypto, commodities, economic indicators and indices",
   "entry": "./index.ts",
   "secrets": ["ALPHAVANTAGE_API_KEY"],
   "timeoutMs": 15000,
@@ -16,14 +16,36 @@
         "type": "object",
         "required": ["symbol", "interval"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "interval": { "type": "string", "enum": ["1min", "5min", "15min", "30min", "60min"] },
-          "adjusted": { "type": "boolean" },
-          "extended_hours": { "type": "boolean" },
-          "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
-          "outputsize": { "type": "string", "enum": ["compact", "full"] },
-          "datatype": { "type": "string", "enum": ["json", "csv"] },
-          "entitlement": { "type": "string", "enum": ["realtime", "delayed"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min"]
+          },
+          "adjusted": {
+            "type": "boolean"
+          },
+          "extended_hours": {
+            "type": "boolean"
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "outputsize": {
+            "type": "string",
+            "enum": ["compact", "full"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
         },
         "additionalProperties": false
       },
@@ -43,9 +65,18 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "outputsize": { "type": "string", "enum": ["compact", "full"] },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputsize": {
+            "type": "string",
+            "enum": ["compact", "full"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -65,10 +96,22 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "outputsize": { "type": "string", "enum": ["compact", "full"] },
-          "datatype": { "type": "string", "enum": ["json", "csv"] },
-          "entitlement": { "type": "string", "enum": ["realtime", "delayed"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputsize": {
+            "type": "string",
+            "enum": ["compact", "full"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
         },
         "additionalProperties": false
       },
@@ -88,8 +131,14 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -109,8 +158,14 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -130,8 +185,14 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -151,8 +212,14 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -172,9 +239,18 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] },
-          "entitlement": { "type": "string", "enum": ["realtime", "delayed"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
         },
         "additionalProperties": false
       },
@@ -194,8 +270,14 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -215,8 +297,14 @@
         "type": "object",
         "required": ["symbol"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -236,8 +324,14 @@
         "type": "object",
         "required": ["keywords"],
         "properties": {
-          "keywords": { "type": "string", "minLength": 1 },
-          "datatype": { "type": "string", "enum": ["json", "csv"] }
+          "keywords": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
         },
         "additionalProperties": false
       },
@@ -261,6 +355,1706 @@
       "cache": {
         "mode": "ttl",
         "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "realtime_options",
+      "description": "Realtime US options chain for an equity (Premium), optionally with greeks and implied volatility",
+      "handler": "realtimeOptions",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "require_greeks": {
+            "type": "boolean"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "expiration": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "historical_options",
+      "description": "Historical US options chain with greeks and implied volatility for an equity on a given date (2008 onward)",
+      "handler": "historicalOptions",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "expiration": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "realtime_put_call_ratio",
+      "description": "Realtime put/call ratio for an equity's options market",
+      "handler": "realtimePutCallRatio",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "realtime_volume_open_interest_ratio",
+      "description": "Realtime volume to open interest ratio for an equity's options",
+      "handler": "realtimeVolumeOpenInterestRatio",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "historical_put_call_ratio",
+      "description": "Historical put/call ratio for an equity on a given date (2008 onward)",
+      "handler": "historicalPutCallRatio",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "historical_volume_open_interest_ratio",
+      "description": "Historical volume to open interest ratio for an equity on a given date (2008 onward)",
+      "handler": "historicalVolumeOpenInterestRatio",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "news_sentiment",
+      "description": "Live and historical market news with sentiment scores, filterable by tickers, topics and time range",
+      "handler": "newsSentiment",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tickers": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "string"
+          },
+          "time_from": {
+            "type": "string",
+            "pattern": "^\\d{8}T\\d{4}$"
+          },
+          "time_to": {
+            "type": "string",
+            "pattern": "^\\d{8}T\\d{4}$"
+          },
+          "sort": {
+            "type": "string",
+            "enum": ["LATEST", "EARLIEST", "RELEVANCE"]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "earnings_call_transcript",
+      "description": "Earnings call transcript with speaker-level sentiment for a symbol and fiscal quarter (YYYYQ#)",
+      "handler": "earningsCallTranscript",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "quarter"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quarter": {
+            "type": "string",
+            "pattern": "^\\d{4}Q[1-4]$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "top_gainers_losers",
+      "description": "Top 20 gainers, losers and most actively traded US tickers",
+      "handler": "topGainersLosers",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "insider_transactions",
+      "description": "Insider transactions (Form 4 filings) for a symbol, optionally from a date",
+      "handler": "insiderTransactions",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "congress_trades",
+      "description": "Congress member trades filtered by stock symbol and/or bioguide id (at least one should be provided)",
+      "handler": "congressTrades",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bioguide_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "politician_metadata",
+      "description": "Metadata for politicians tracked in congressional trade data, including bioguide ids",
+      "handler": "politicianMetadata",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "institutional_holdings",
+      "description": "Institutional holdings (13F filings) for a symbol",
+      "handler": "institutionalHoldings",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "analytics_fixed_window",
+      "description": "Advanced return analytics (mean, variance, correlation, drawdown and more) over a fixed date or lookback range for up to a list of symbols",
+      "handler": "analyticsFixedWindow",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["SYMBOLS", "RANGE", "INTERVAL", "CALCULATIONS"],
+        "properties": {
+          "SYMBOLS": {
+            "type": "string",
+            "minLength": 1
+          },
+          "RANGE": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "OHLC": {
+            "type": "string",
+            "enum": ["open", "high", "low", "close"]
+          },
+          "INTERVAL": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "DAILY", "WEEKLY", "MONTHLY"]
+          },
+          "CALCULATIONS": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "analytics_sliding_window",
+      "description": "Rolling-window return analytics (mean, variance, correlation and more) for up to a list of symbols",
+      "handler": "analyticsSlidingWindow",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["SYMBOLS", "RANGE", "INTERVAL", "WINDOW_SIZE", "CALCULATIONS"],
+        "properties": {
+          "SYMBOLS": {
+            "type": "string",
+            "minLength": 1
+          },
+          "RANGE": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 2
+          },
+          "OHLC": {
+            "type": "string",
+            "enum": ["open", "high", "low", "close"]
+          },
+          "INTERVAL": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "DAILY", "WEEKLY", "MONTHLY"]
+          },
+          "WINDOW_SIZE": {
+            "type": "integer",
+            "minimum": 10
+          },
+          "CALCULATIONS": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "overview",
+      "description": "Company overview with description, sector, valuation ratios, margins and key fundamentals",
+      "handler": "overview",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "company_logo",
+      "description": "Company logo URL for a symbol",
+      "handler": "companyLogo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "etf_profile",
+      "description": "ETF profile with holdings, sector and asset allocation, expense ratio and key statistics",
+      "handler": "etfProfile",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "dividends",
+      "description": "Historical and declared dividend events for a symbol",
+      "handler": "dividends",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "splits",
+      "description": "Historical stock split events for a symbol",
+      "handler": "splits",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "income_statement",
+      "description": "Annual and quarterly income statements for a symbol",
+      "handler": "incomeStatement",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "balance_sheet",
+      "description": "Annual and quarterly balance sheets for a symbol",
+      "handler": "balanceSheet",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "cash_flow",
+      "description": "Annual and quarterly cash flow statements for a symbol",
+      "handler": "cashFlow",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "shares_outstanding",
+      "description": "Quarterly and annual shares outstanding history for a symbol",
+      "handler": "sharesOutstanding",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "earnings",
+      "description": "Annual and quarterly reported and estimated EPS for a symbol",
+      "handler": "earnings",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "earnings_estimates",
+      "description": "Analyst earnings estimates (EPS and revenue) for a symbol",
+      "handler": "earningsEstimates",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "listing_status",
+      "description": "CSV list of active or delisted US stocks and ETFs, optionally as of a historical date",
+      "handler": "listingStatus",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["active", "delisted"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "earnings_calendar",
+      "description": "CSV calendar of upcoming company earnings, for all symbols or one symbol, over a horizon",
+      "handler": "earningsCalendar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "horizon": {
+            "type": "string",
+            "enum": ["3month", "6month", "12month"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ipo_calendar",
+      "description": "CSV calendar of upcoming IPOs over the next 3 months",
+      "handler": "ipoCalendar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "currency_exchange_rate",
+      "description": "Realtime exchange rate between any physical or digital currency pair",
+      "handler": "currencyExchangeRate",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["from_currency", "to_currency"],
+        "properties": {
+          "from_currency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_currency": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "fx_intraday",
+      "description": "Intraday forex time series for a currency pair",
+      "handler": "fxIntraday",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["from_symbol", "to_symbol", "interval"],
+        "properties": {
+          "from_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min"]
+          },
+          "outputsize": {
+            "type": "string",
+            "enum": ["compact", "full"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "fx_daily",
+      "description": "Daily forex time series for a currency pair",
+      "handler": "fxDaily",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["from_symbol", "to_symbol"],
+        "properties": {
+          "from_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputsize": {
+            "type": "string",
+            "enum": ["compact", "full"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "fx_weekly",
+      "description": "Weekly forex time series for a currency pair",
+      "handler": "fxWeekly",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["from_symbol", "to_symbol"],
+        "properties": {
+          "from_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "fx_monthly",
+      "description": "Monthly forex time series for a currency pair",
+      "handler": "fxMonthly",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["from_symbol", "to_symbol"],
+        "properties": {
+          "from_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "crypto_intraday",
+      "description": "Intraday time series for a cryptocurrency against a market currency",
+      "handler": "cryptoIntraday",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "market", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min"]
+          },
+          "outputsize": {
+            "type": "string",
+            "enum": ["compact", "full"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "digital_currency_daily",
+      "description": "Daily time series for a cryptocurrency against a market currency",
+      "handler": "digitalCurrencyDaily",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "market"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "digital_currency_weekly",
+      "description": "Weekly time series for a cryptocurrency against a market currency",
+      "handler": "digitalCurrencyWeekly",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "market"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "digital_currency_monthly",
+      "description": "Monthly time series for a cryptocurrency against a market currency",
+      "handler": "digitalCurrencyMonthly",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "market"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "market": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "gold_silver_spot",
+      "description": "Realtime spot price for gold or silver (GOLD/XAU or SILVER/XAG)",
+      "handler": "goldSilverSpot",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "enum": ["GOLD", "XAU", "SILVER", "XAG"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "gold_silver_history",
+      "description": "Historical daily, weekly or monthly gold or silver prices (GOLD/XAU or SILVER/XAG)",
+      "handler": "goldSilverHistory",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "enum": ["GOLD", "XAU", "SILVER", "XAG"]
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "wti",
+      "description": "West Texas Intermediate crude oil prices",
+      "handler": "wti",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "brent",
+      "description": "Brent crude oil prices",
+      "handler": "brent",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "natural_gas",
+      "description": "Henry Hub natural gas spot prices",
+      "handler": "naturalGas",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "copper",
+      "description": "Global copper prices",
+      "handler": "copper",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "aluminum",
+      "description": "Global aluminum prices",
+      "handler": "aluminum",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "wheat",
+      "description": "Global wheat prices",
+      "handler": "wheat",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "corn",
+      "description": "Global corn prices",
+      "handler": "corn",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "cotton",
+      "description": "Global cotton prices",
+      "handler": "cotton",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "sugar",
+      "description": "Global sugar prices",
+      "handler": "sugar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "coffee",
+      "description": "Global coffee prices",
+      "handler": "coffee",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "all_commodities",
+      "description": "Global price index of all commodities",
+      "handler": "allCommodities",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "real_gdp",
+      "description": "US real GDP, annual or quarterly",
+      "handler": "realGdp",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["quarterly", "annual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "real_gdp_per_capita",
+      "description": "US real GDP per capita (quarterly)",
+      "handler": "realGdpPerCapita",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "treasury_yield",
+      "description": "US Treasury yield for a chosen maturity",
+      "handler": "treasuryYield",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "maturity": {
+            "type": "string",
+            "enum": ["3month", "2year", "5year", "7year", "10year", "30year"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "federal_funds_rate",
+      "description": "US effective federal funds rate",
+      "handler": "federalFundsRate",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "cpi",
+      "description": "US consumer price index (monthly or semiannual)",
+      "handler": "cpi",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string",
+            "enum": ["monthly", "semiannual"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "inflation",
+      "description": "US annual inflation rate",
+      "handler": "inflation",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "retail_sales",
+      "description": "US monthly retail sales",
+      "handler": "retailSales",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "durables",
+      "description": "US monthly durable goods orders",
+      "handler": "durables",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "unemployment",
+      "description": "US monthly unemployment rate",
+      "handler": "unemployment",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "nonfarm_payroll",
+      "description": "US monthly nonfarm payroll employment",
+      "handler": "nonfarmPayroll",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "index_data",
+      "description": "Time series for a market index (e.g. DJI, SPX, NDX, COMP, VIX, RUT) in daily, weekly or monthly intervals",
+      "handler": "indexData",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "index_catalog",
+      "description": "Catalog of supported market indices",
+      "handler": "indexCatalog",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     }
