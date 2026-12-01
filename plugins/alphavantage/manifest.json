@@ -82,7 +82,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -117,7 +117,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -144,7 +144,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -171,7 +171,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -198,7 +198,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -225,7 +225,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -337,7 +337,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -354,7 +354,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 60,
+        "ttlSeconds": 300,
         "tags": ["alphavantage"]
       }
     },
@@ -646,7 +646,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -676,7 +676,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -760,7 +760,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -808,7 +808,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -831,7 +831,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -877,7 +877,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -904,7 +904,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -931,7 +931,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -954,7 +954,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -977,7 +977,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1000,7 +1000,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1027,7 +1027,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1050,7 +1050,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1073,7 +1073,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1099,7 +1099,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1125,7 +1125,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1142,7 +1142,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1243,7 +1243,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1274,7 +1274,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1305,7 +1305,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1371,7 +1371,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1398,7 +1398,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1425,7 +1425,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1475,7 +1475,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1501,7 +1501,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1527,7 +1527,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1553,7 +1553,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1579,7 +1579,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1605,7 +1605,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1631,7 +1631,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1657,7 +1657,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1683,7 +1683,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1709,7 +1709,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1735,7 +1735,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1761,7 +1761,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1839,7 +1839,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -1865,7 +1865,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 3600,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
@@ -2032,7 +2032,7 @@
       },
       "cache": {
         "mode": "ttl",
-        "ttlSeconds": 300,
+        "ttlSeconds": 86400,
         "tags": ["alphavantage"]
       }
     },
