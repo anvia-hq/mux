@@ -1,0 +1,5249 @@
+{
+  "name": "twelvedata-math",
+  "version": "1.0.0",
+  "description": "Twelve Data cycle indicators, price transforms and statistic functions",
+  "entry": "./index.ts",
+  "secrets": ["TWELVEDATA_API_KEY"],
+  "timeoutMs": 15000,
+  "tools": [
+    {
+      "name": "ht_dcperiod",
+      "description": "Get hilbert transform dominant cycle period from Twelve Data (GET /ht_dcperiod). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "htDcperiod",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ht_dcphase",
+      "description": "Get hilbert transform dominant cycle phase from Twelve Data (GET /ht_dcphase). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "htDcphase",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ht_phasor",
+      "description": "Get hilbert transform phasor components from Twelve Data (GET /ht_phasor). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "htPhasor",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ht_sine",
+      "description": "Get hilbert transform sine wave from Twelve Data (GET /ht_sine). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "htSine",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ht_trendmode",
+      "description": "Get hilbert transform trend vs cycle mode from Twelve Data (GET /ht_trendmode). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "htTrendmode",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "add",
+      "description": "Get addition from Twelve Data (GET /add). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "add",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type_1": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "series_type_2": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "avg",
+      "description": "Get average from Twelve Data (GET /avg). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "avg",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "avgprice",
+      "description": "Get average price from Twelve Data (GET /avgprice). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "avgprice",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ceil",
+      "description": "Get ceiling from Twelve Data (GET /ceil). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "ceil",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "div",
+      "description": "Get division from Twelve Data (GET /div). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "div",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type_1": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "series_type_2": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "exp",
+      "description": "Get exponential from Twelve Data (GET /exp). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "exp",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "floor",
+      "description": "Get floor from Twelve Data (GET /floor). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "floor",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "heikinashicandles",
+      "description": "Get heikinashi candles from Twelve Data (GET /heikinashicandles). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "heikinashicandles",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "hlc3",
+      "description": "Get high, low, close average from Twelve Data (GET /hlc3). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "hlc3",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ln",
+      "description": "Get natural logarithm from Twelve Data (GET /ln). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "ln",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "log10",
+      "description": "Get base-10 logarithm from Twelve Data (GET /log10). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "log10",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "medprice",
+      "description": "Get median price from Twelve Data (GET /medprice). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "medprice",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mult",
+      "description": "Get multiplication from Twelve Data (GET /mult). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "mult",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type_1": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "series_type_2": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "sqrt",
+      "description": "Get square root from Twelve Data (GET /sqrt). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "sqrt",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "sub",
+      "description": "Get subtraction from Twelve Data (GET /sub). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "sub",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type_1": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "series_type_2": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "sum",
+      "description": "Get summation from Twelve Data (GET /sum). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "sum",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "typprice",
+      "description": "Get typical price from Twelve Data (GET /typprice). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "typprice",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "wclprice",
+      "description": "Get weighted close price from Twelve Data (GET /wclprice). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "wclprice",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "beta",
+      "description": "Get beta indicator from Twelve Data (GET /beta). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "beta",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type_1": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "series_type_2": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "correl",
+      "description": "Get correlation from Twelve Data (GET /correl). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "correl",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type_1": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "series_type_2": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "linearreg",
+      "description": "Get linear regression from Twelve Data (GET /linearreg). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "linearreg",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "linearregangle",
+      "description": "Get linear regression angle from Twelve Data (GET /linearregangle). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "linearregangle",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "linearregintercept",
+      "description": "Get linear regression intercept from Twelve Data (GET /linearregintercept). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "linearregintercept",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "linearregslope",
+      "description": "Get linear regression slope from Twelve Data (GET /linearregslope). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "linearregslope",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "max",
+      "description": "Get maximum from Twelve Data (GET /max). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "max",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "maxindex",
+      "description": "Get maximum Index from Twelve Data (GET /maxindex). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "maxindex",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "min",
+      "description": "Get minimum from Twelve Data (GET /min). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "min",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "minindex",
+      "description": "Get minimum index from Twelve Data (GET /minindex). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "minindex",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "minmax",
+      "description": "Get minimum and maximum from Twelve Data (GET /minmax). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "minmax",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "minmaxindex",
+      "description": "Get minimum and maximum index from Twelve Data (GET /minmaxindex). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "minmaxindex",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "stddev",
+      "description": "Get standard deviation from Twelve Data (GET /stddev). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "stddev",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "sd": {
+            "type": "number"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "tsf",
+      "description": "Get time series forecast from Twelve Data (GET /tsf). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "tsf",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "var",
+      "description": "Get variance from Twelve Data (GET /var). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "variance",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low", "volume"]
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "include_ohlc": {
+            "type": "boolean"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["all", "splits", "dividends", "none"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    }
+  ]
+}
