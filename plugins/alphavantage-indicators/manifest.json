@@ -1,0 +1,2479 @@
+{
+  "name": "alphavantage-indicators",
+  "version": "1.0.0",
+  "description": "Alpha Vantage technical indicator APIs (moving averages, momentum, volume, volatility and Hilbert transform studies)",
+  "entry": "./index.ts",
+  "secrets": ["ALPHAVANTAGE_API_KEY"],
+  "timeoutMs": 15000,
+  "tools": [
+    {
+      "name": "sma",
+      "description": "Simple moving average technical indicator",
+      "handler": "sma",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ema",
+      "description": "Exponential moving average technical indicator",
+      "handler": "ema",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "wma",
+      "description": "Weighted moving average technical indicator",
+      "handler": "wma",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "dema",
+      "description": "Double exponential moving average technical indicator",
+      "handler": "dema",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "tema",
+      "description": "Triple exponential moving average technical indicator",
+      "handler": "tema",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "trima",
+      "description": "Triangular moving average technical indicator",
+      "handler": "trima",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "kama",
+      "description": "Kaufman adaptive moving average technical indicator",
+      "handler": "kama",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "mama",
+      "description": "MESA adaptive moving average (MAMA and FAMA) technical indicator",
+      "handler": "mama",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "fastlimit": {
+            "type": "number",
+            "minimum": 0
+          },
+          "slowlimit": {
+            "type": "number",
+            "minimum": 0
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "vwap",
+      "description": "Volume weighted average price technical indicator",
+      "handler": "vwap",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "t3",
+      "description": "T3 moving average technical indicator",
+      "handler": "t3",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "macd",
+      "description": "Moving average convergence/divergence technical indicator",
+      "handler": "macd",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "fastperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "signalperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "macdext",
+      "description": "MACD with controllable moving average types technical indicator",
+      "handler": "macdext",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "fastperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "signalperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fastmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "slowmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "signalmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "stoch",
+      "description": "Stochastic oscillator technical indicator",
+      "handler": "stoch",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "fastkperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowkperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowdperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowkmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "slowdmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "stochf",
+      "description": "Fast stochastic oscillator technical indicator",
+      "handler": "stochf",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "fastkperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fastdperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fastdmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "rsi",
+      "description": "Relative strength index technical indicator",
+      "handler": "rsi",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "stochrsi",
+      "description": "Stochastic relative strength index technical indicator",
+      "handler": "stochrsi",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "fastkperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fastdperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fastdmatype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "willr",
+      "description": "Williams %R technical indicator",
+      "handler": "willr",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "adx",
+      "description": "Average directional movement index technical indicator",
+      "handler": "adx",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "adxr",
+      "description": "Average directional movement index rating technical indicator",
+      "handler": "adxr",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "apo",
+      "description": "Absolute price oscillator technical indicator",
+      "handler": "apo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "fastperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "matype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ppo",
+      "description": "Percentage price oscillator technical indicator",
+      "handler": "ppo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "fastperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "matype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "mom",
+      "description": "Momentum technical indicator",
+      "handler": "mom",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "bop",
+      "description": "Balance of power technical indicator",
+      "handler": "bop",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "cci",
+      "description": "Commodity channel index technical indicator",
+      "handler": "cci",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "cmo",
+      "description": "Chande momentum oscillator technical indicator",
+      "handler": "cmo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "roc",
+      "description": "Rate of change technical indicator",
+      "handler": "roc",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "rocr",
+      "description": "Rate of change ratio technical indicator",
+      "handler": "rocr",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "aroon",
+      "description": "Aroon technical indicator",
+      "handler": "aroon",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "aroonosc",
+      "description": "Aroon oscillator technical indicator",
+      "handler": "aroonosc",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "mfi",
+      "description": "Money flow index technical indicator",
+      "handler": "mfi",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "trix",
+      "description": "1-day rate of change of a triple smooth EMA technical indicator",
+      "handler": "trix",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ultosc",
+      "description": "Ultimate oscillator technical indicator",
+      "handler": "ultosc",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "timeperiod1": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "timeperiod2": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "timeperiod3": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "dx",
+      "description": "Directional movement index technical indicator",
+      "handler": "dx",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "minus_di",
+      "description": "Minus directional indicator technical indicator",
+      "handler": "minusDi",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "plus_di",
+      "description": "Plus directional indicator technical indicator",
+      "handler": "plusDi",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "minus_dm",
+      "description": "Minus directional movement technical indicator",
+      "handler": "minusDm",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "plus_dm",
+      "description": "Plus directional movement technical indicator",
+      "handler": "plusDm",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "bbands",
+      "description": "Bollinger bands technical indicator",
+      "handler": "bbands",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "nbdevup": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "nbdevdn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "matype": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "midpoint",
+      "description": "Midpoint over period technical indicator",
+      "handler": "midpoint",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "midprice",
+      "description": "Midpoint price over period technical indicator",
+      "handler": "midprice",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "sar",
+      "description": "Parabolic SAR technical indicator",
+      "handler": "sar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "acceleration": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maximum": {
+            "type": "number",
+            "minimum": 0
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "trange",
+      "description": "True range technical indicator",
+      "handler": "trange",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "atr",
+      "description": "Average true range technical indicator",
+      "handler": "atr",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "natr",
+      "description": "Normalized average true range technical indicator",
+      "handler": "natr",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "time_period"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ad",
+      "description": "Chaikin accumulation/distribution line technical indicator",
+      "handler": "ad",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "adosc",
+      "description": "Chaikin accumulation/distribution oscillator technical indicator",
+      "handler": "adosc",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "fastperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slowperiod": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "obv",
+      "description": "On balance volume technical indicator",
+      "handler": "obv",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ht_trendline",
+      "description": "Hilbert transform instantaneous trendline technical indicator",
+      "handler": "htTrendline",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ht_sine",
+      "description": "Hilbert transform sine wave technical indicator",
+      "handler": "htSine",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ht_trendmode",
+      "description": "Hilbert transform trend vs cycle mode technical indicator",
+      "handler": "htTrendmode",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ht_dcperiod",
+      "description": "Hilbert transform dominant cycle period technical indicator",
+      "handler": "htDcperiod",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ht_dcphase",
+      "description": "Hilbert transform dominant cycle phase technical indicator",
+      "handler": "htDcphase",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    },
+    {
+      "name": "ht_phasor",
+      "description": "Hilbert transform phasor components technical indicator",
+      "handler": "htPhasor",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "interval", "series_type"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": ["1min", "5min", "15min", "30min", "60min", "daily", "weekly", "monthly"]
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "series_type": {
+            "type": "string",
+            "enum": ["close", "open", "high", "low"]
+          },
+          "datatype": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "entitlement": {
+            "type": "string",
+            "enum": ["realtime", "delayed"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["alphavantage"]
+      }
+    }
+  ]
+}
