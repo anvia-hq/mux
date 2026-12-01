@@ -1,7 +1,7 @@
 {
   "name": "twelvedata",
-  "version": "1.0.0",
-  "description": "Twelve Data Core Market Data APIs (time series, cross rates, quote, price, EOD, and market movers)",
+  "version": "1.1.0",
+  "description": "Twelve Data market data, reference data, fundamentals, analysis, ETF, fund, currency and market APIs",
   "entry": "./index.ts",
   "secrets": ["TWELVEDATA_API_KEY"],
   "timeoutMs": 15000,
@@ -16,10 +16,22 @@
         "type": "object",
         "required": ["interval"],
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "figi": { "type": "string", "minLength": 1 },
-          "isin": { "type": "string", "minLength": 1 },
-          "cusip": { "type": "string", "minLength": 1 },
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
           "interval": {
             "type": "string",
             "enum": [
@@ -31,29 +43,67 @@
               "1h",
               "2h",
               "4h",
-              "5h",
               "8h",
               "1day",
               "1week",
               "1month"
             ]
           },
-          "exchange": { "type": "string" },
-          "mic_code": { "type": "string" },
-          "country": { "type": "string" },
-          "type": { "type": "string" },
-          "outputsize": { "type": "integer", "minimum": 1, "maximum": 5000 },
-          "format": { "type": "string", "enum": ["JSON", "CSV"] },
-          "delimiter": { "type": "string" },
-          "prepost": { "type": "boolean" },
-          "dp": { "type": "integer", "minimum": 0, "maximum": 11 },
-          "order": { "type": "string", "enum": ["ASC", "DESC"] },
-          "timezone": { "type": "string" },
-          "date": { "type": "string" },
-          "start_date": { "type": "string" },
-          "end_date": { "type": "string" },
-          "previous_close": { "type": "boolean" },
-          "adjust": { "type": "string", "enum": ["none", "dividends", "splits", "all"] }
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "order": {
+            "type": "string",
+            "enum": ["asc", "desc"]
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "previous_close": {
+            "type": "boolean"
+          },
+          "adjust": {
+            "type": "string",
+            "enum": ["none", "dividends", "splits", "all"]
+          }
         },
         "additionalProperties": false
       },
@@ -73,14 +123,32 @@
         "type": "object",
         "required": ["base", "quote", "interval"],
         "properties": {
-          "base": { "type": "string", "minLength": 1 },
-          "base_type": { "type": "string" },
-          "base_exchange": { "type": "string" },
-          "base_mic_code": { "type": "string" },
-          "quote": { "type": "string", "minLength": 1 },
-          "quote_type": { "type": "string" },
-          "quote_exchange": { "type": "string" },
-          "quote_mic_code": { "type": "string" },
+          "base": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base_type": {
+            "type": "string"
+          },
+          "base_exchange": {
+            "type": "string"
+          },
+          "base_mic_code": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote_type": {
+            "type": "string"
+          },
+          "quote_exchange": {
+            "type": "string"
+          },
+          "quote_mic_code": {
+            "type": "string"
+          },
           "interval": {
             "type": "string",
             "enum": [
@@ -92,22 +160,44 @@
               "1h",
               "2h",
               "4h",
-              "5h",
               "8h",
               "1day",
               "1week",
               "1month"
             ]
           },
-          "outputsize": { "type": "integer", "minimum": 1, "maximum": 5000 },
-          "format": { "type": "string", "enum": ["JSON", "CSV"] },
-          "delimiter": { "type": "string" },
-          "prepost": { "type": "boolean" },
-          "start_date": { "type": "string" },
-          "end_date": { "type": "string" },
-          "adjust": { "type": "boolean" },
-          "dp": { "type": "integer", "minimum": 0, "maximum": 11 },
-          "timezone": { "type": "string" }
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "adjust": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "timezone": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       },
@@ -126,10 +216,22 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "figi": { "type": "string", "minLength": 1 },
-          "isin": { "type": "string", "minLength": 1 },
-          "cusip": { "type": "string", "minLength": 1 },
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
           "interval": {
             "type": "string",
             "enum": [
@@ -141,25 +243,54 @@
               "1h",
               "2h",
               "4h",
-              "5h",
               "8h",
               "1day",
               "1week",
               "1month"
             ]
           },
-          "exchange": { "type": "string" },
-          "mic_code": { "type": "string" },
-          "country": { "type": "string" },
-          "volume_time_period": { "type": "integer", "minimum": 1 },
-          "type": { "type": "string" },
-          "format": { "type": "string", "enum": ["JSON", "CSV"] },
-          "delimiter": { "type": "string" },
-          "prepost": { "type": "boolean" },
-          "eod": { "type": "boolean" },
-          "rolling_period": { "type": "integer", "minimum": 1 },
-          "dp": { "type": "integer", "minimum": 0, "maximum": 11 },
-          "timezone": { "type": "string" }
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "volume_time_period": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "eod": {
+            "type": "boolean"
+          },
+          "rolling_period": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 168
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "timezone": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       },
@@ -178,18 +309,49 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "figi": { "type": "string", "minLength": 1 },
-          "isin": { "type": "string", "minLength": 1 },
-          "cusip": { "type": "string", "minLength": 1 },
-          "exchange": { "type": "string" },
-          "mic_code": { "type": "string" },
-          "country": { "type": "string" },
-          "type": { "type": "string" },
-          "format": { "type": "string", "enum": ["JSON", "CSV"] },
-          "delimiter": { "type": "string" },
-          "prepost": { "type": "boolean" },
-          "dp": { "type": "integer", "minimum": 0, "maximum": 11 }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
         },
         "additionalProperties": false
       },
@@ -208,17 +370,45 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "symbol": { "type": "string", "minLength": 1 },
-          "figi": { "type": "string", "minLength": 1 },
-          "isin": { "type": "string", "minLength": 1 },
-          "cusip": { "type": "string", "minLength": 1 },
-          "exchange": { "type": "string" },
-          "mic_code": { "type": "string" },
-          "country": { "type": "string" },
-          "type": { "type": "string" },
-          "date": { "type": "string" },
-          "prepost": { "type": "boolean" },
-          "dp": { "type": "integer", "minimum": 0, "maximum": 11 }
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "prepost": {
+            "type": "boolean"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
         },
         "additionalProperties": false
       },
@@ -242,17 +432,3482 @@
             "type": "string",
             "enum": ["stocks", "etf", "mutual_funds", "forex", "crypto"]
           },
-          "direction": { "type": "string", "enum": ["gainers", "losers"] },
-          "outputsize": { "type": "integer", "minimum": 1, "maximum": 50 },
-          "country": { "type": "string" },
-          "price_greater_than": { "type": "string" },
-          "dp": { "type": "string" }
+          "direction": {
+            "type": "string",
+            "enum": ["gainers", "losers"]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "country": {
+            "type": "string"
+          },
+          "price_greater_than": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       },
       "cache": {
         "mode": "ttl",
         "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "price_target",
+      "description": "Get price target from Twelve Data (GET /price_target). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "priceTarget",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "recommendations",
+      "description": "Get recommendations from Twelve Data (GET /recommendations). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "recommendations",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "symbol_search",
+      "description": "Get symbol search from Twelve Data (GET /symbol_search).",
+      "handler": "symbolSearch",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "show_plan": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_world",
+      "description": "Get eTF full data from Twelve Data (GET /etfs/world). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "etfsWorld",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_world_composition",
+      "description": "Get composition from Twelve Data (GET /etfs/world/composition). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "etfsWorldComposition",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_world_performance",
+      "description": "Get performance from Twelve Data (GET /etfs/world/performance). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "etfsWorldPerformance",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "balance_sheet",
+      "description": "Get balance sheet from Twelve Data (GET /balance_sheet). Provide at least one of symbol, figi, isin, or cusip. Requires the Pro plan or higher.",
+      "handler": "balanceSheet",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["annual", "quarterly"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "cash_flow",
+      "description": "Get cash flow from Twelve Data (GET /cash_flow). Provide at least one of symbol, figi, isin, or cusip. Requires the Pro plan or higher.",
+      "handler": "cashFlow",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["annual", "quarterly"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "income_statement",
+      "description": "Get income statement from Twelve Data (GET /income_statement). Provide at least one of symbol, figi, isin, or cusip. Requires the Pro plan or higher.",
+      "handler": "incomeStatement",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["annual", "quarterly"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "statistics",
+      "description": "Get statistics from Twelve Data (GET /statistics). Provide at least one of symbol, figi, isin, or cusip. Requires the Pro plan or higher.",
+      "handler": "statistics",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "exchanges",
+      "description": "Get exchanges from Twelve Data (GET /exchanges).",
+      "handler": "exchanges",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "show_plan": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world",
+      "description": "Get mF full data from Twelve Data (GET /mutual_funds/world). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorld",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_composition",
+      "description": "Get composition from Twelve Data (GET /mutual_funds/world/composition). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldComposition",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_performance",
+      "description": "Get performance from Twelve Data (GET /mutual_funds/world/performance). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldPerformance",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "analyst_ratings_light",
+      "description": "Get analyst ratings snapshot from Twelve Data (GET /analyst_ratings/light). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "analystRatingsLight",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "rating_change": {
+            "type": "string",
+            "enum": ["Maintains", "Upgrade", "Downgrade", "Initiates", "Reiterates"]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "analyst_ratings_us_equities",
+      "description": "Get analyst ratings US equities from Twelve Data (GET /analyst_ratings/us_equities). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "analystRatingsUsEquities",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "rating_change": {
+            "type": "string",
+            "enum": ["Maintains", "Upgrade", "Downgrade", "Initiates", "Reiterates"]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "earnings_estimate",
+      "description": "Get earnings estimate from Twelve Data (GET /earnings_estimate). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "earningsEstimate",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "eps_revisions",
+      "description": "Get ePS revisions from Twelve Data (GET /eps_revisions). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "epsRevisions",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "eps_trend",
+      "description": "Get ePS trend from Twelve Data (GET /eps_trend). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "epsTrend",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "growth_estimates",
+      "description": "Get growth estimates from Twelve Data (GET /growth_estimates). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "growthEstimates",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "revenue_estimate",
+      "description": "Get revenue estimate from Twelve Data (GET /revenue_estimate). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "revenueEstimate",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "bonds",
+      "description": "Get fixed income from Twelve Data (GET /bonds).",
+      "handler": "bonds",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "show_plan": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "commodities",
+      "description": "Get commodities from Twelve Data (GET /commodities).",
+      "handler": "commodities",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "cryptocurrencies",
+      "description": "Get cryptocurrency pairs from Twelve Data (GET /cryptocurrencies).",
+      "handler": "cryptocurrencies",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "currency_base": {
+            "type": "string"
+          },
+          "currency_quote": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs",
+      "description": "Get eTFs from Twelve Data (GET /etfs).",
+      "handler": "etfs",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cik": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "show_plan": {
+            "type": "boolean"
+          },
+          "include_delisted": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "forex_pairs",
+      "description": "Get forex pairs from Twelve Data (GET /forex_pairs).",
+      "handler": "forexPairs",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "currency_base": {
+            "type": "string"
+          },
+          "currency_quote": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "funds",
+      "description": "Get funds from Twelve Data (GET /funds).",
+      "handler": "funds",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cik": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "show_plan": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "stocks",
+      "description": "Get stocks from Twelve Data (GET /stocks).",
+      "handler": "stocks",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cik": {
+            "type": "string"
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "show_plan": {
+            "type": "boolean"
+          },
+          "include_delisted": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "currency_conversion",
+      "description": "Get currency conversion from Twelve Data (GET /currency_conversion).",
+      "handler": "currencyConversion",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol", "amount"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amount": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 30,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "exchange_rate",
+      "description": "Get exchange rate from Twelve Data (GET /exchange_rate).",
+      "handler": "exchangeRate",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 30,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "cross_listings",
+      "description": "Get cross listings from Twelve Data (GET /cross_listings). Requires the Grow plan or higher.",
+      "handler": "crossListings",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "earliest_timestamp",
+      "description": "Get earliest timestamp from Twelve Data (GET /earliest_timestamp). Provide at least one of symbol, figi, isin, or cusip.",
+      "handler": "earliestTimestamp",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["interval"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1min",
+              "5min",
+              "15min",
+              "30min",
+              "45min",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "1day",
+              "1week",
+              "1month"
+            ],
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_family",
+      "description": "Get eTFs families from Twelve Data (GET /etfs/family).",
+      "handler": "etfsFamily",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "fund_family": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_world_risk",
+      "description": "Get risk from Twelve Data (GET /etfs/world/risk). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "etfsWorldRisk",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_world_summary",
+      "description": "Get summary from Twelve Data (GET /etfs/world/summary). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "etfsWorldSummary",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_type",
+      "description": "Get eTFs types from Twelve Data (GET /etfs/type).",
+      "handler": "etfsType",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "fund_type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "etfs_list",
+      "description": "Get eTFs directory from Twelve Data (GET /etfs/list). Lower plans return up to 50 records; the full catalog requires the Ultra plan.",
+      "handler": "etfsList",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cik": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "fund_family": {
+            "type": "string"
+          },
+          "fund_type": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "balance_sheet_consolidated",
+      "description": "Get balance sheet consolidated from Twelve Data (GET /balance_sheet/consolidated). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "balanceSheetConsolidated",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["annual", "quarterly"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "cash_flow_consolidated",
+      "description": "Get cash flow consolidated from Twelve Data (GET /cash_flow/consolidated). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "cashFlowConsolidated",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["annual", "quarterly"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "dividends_calendar",
+      "description": "Get dividends calendar from Twelve Data (GET /dividends_calendar). Requires the Grow plan or higher.",
+      "handler": "dividendsCalendar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "dividends",
+      "description": "Get dividends from Twelve Data (GET /dividends). Provide at least one of symbol, figi, isin, or cusip. Requires the Grow plan or higher.",
+      "handler": "dividends",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string",
+            "enum": ["last", "next", "1m", "3m", "6m", "ytd", "1y", "2y", "5y", "full"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "adjust": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "earnings_calendar",
+      "description": "Get earnings calendar from Twelve Data (GET /earnings_calendar).",
+      "handler": "earningsCalendar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "earnings",
+      "description": "Get earnings from Twelve Data (GET /earnings). Provide at least one of symbol, figi, isin, or cusip. Requires the Grow plan or higher.",
+      "handler": "earnings",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "American Depositary Receipt",
+              "Bond",
+              "Bond Fund",
+              "Closed-end Fund",
+              "Common Stock",
+              "Depositary Receipt",
+              "Digital Currency",
+              "ETF",
+              "Exchange-Traded Note",
+              "Global Depositary Receipt",
+              "Limited Partnership",
+              "Mutual Fund",
+              "Physical Currency",
+              "Preferred Stock",
+              "REIT",
+              "Right",
+              "Structured Product",
+              "Trust",
+              "Unit",
+              "Warrant"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "enum": ["latest", "next"]
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "income_statement_consolidated",
+      "description": "Get income statement consolidated from Twelve Data (GET /income_statement/consolidated). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "incomeStatementConsolidated",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": ["annual", "quarterly"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "ipo_calendar",
+      "description": "Get iPO calendar from Twelve Data (GET /ipo_calendar). Requires the Grow plan or higher.",
+      "handler": "ipoCalendar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "key_executives",
+      "description": "Get key executives from Twelve Data (GET /key_executives). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "keyExecutives",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "last_change",
+      "description": "Get last changes from Twelve Data (GET /last_change/{endpoint}).",
+      "handler": "lastChange",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["endpoint"],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "price_target",
+              "recommendations",
+              "statistics",
+              "insider_transactions",
+              "profile",
+              "mutual_funds_world_summary",
+              "mutual_funds_world",
+              "institutional_holders",
+              "analyst_rating",
+              "income_statement",
+              "income_statement_quarterly",
+              "cash_flow",
+              "cash_flow_quarterly",
+              "balance_sheet",
+              "balance_sheet_quarterly",
+              "mutual_funds_list",
+              "mutual_funds_world_sustainability",
+              "mutual_funds_world_summary",
+              "mutual_funds_world_risk",
+              "mutual_funds_world_purchase_info",
+              "mutual_funds_world_composition",
+              "mutual_funds_world_performance",
+              "mutual_funds_world",
+              "etfs_list",
+              "etfs_world",
+              "etfs_world_summary",
+              "etfs_world_performance",
+              "etfs_world_risk",
+              "etfs_world_composition",
+              "dividends",
+              "splits",
+              "money_market_funds_world"
+            ],
+            "minLength": 1
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 60,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "logo",
+      "description": "Get logo from Twelve Data (GET /logo).",
+      "handler": "logo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "market_cap",
+      "description": "Get market capitalization from Twelve Data (GET /market_cap). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "marketCap",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "press_releases",
+      "description": "Get press releases from Twelve Data (GET /press_releases). Provide at least one of symbol, figi, isin, or cusip. Requires the Basic plan or higher.",
+      "handler": "pressReleases",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "profile",
+      "description": "Get profile from Twelve Data (GET /profile). Provide at least one of symbol, figi, isin, or cusip. Requires the Grow plan or higher.",
+      "handler": "profile",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "splits_calendar",
+      "description": "Get splits calendar from Twelve Data (GET /splits_calendar). Requires the Grow plan or higher.",
+      "handler": "splitsCalendar",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "splits",
+      "description": "Get splits from Twelve Data (GET /splits). Provide at least one of symbol, figi, isin, or cusip. Requires the Grow plan or higher.",
+      "handler": "splits",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string",
+            "enum": ["last", "1m", "3m", "6m", "ytd", "1y", "2y", "5y", "full"]
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "cryptocurrency_exchanges",
+      "description": "Get cryptocurrency exchanges from Twelve Data (GET /cryptocurrency_exchanges).",
+      "handler": "cryptocurrencyExchanges",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "exchange_schedule",
+      "description": "Get exchanges schedule from Twelve Data (GET /exchange_schedule). Requires the Ultra plan or higher.",
+      "handler": "exchangeSchedule",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "mic_name": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "market_state",
+      "description": "Get market state from Twelve Data (GET /market_state).",
+      "handler": "marketState",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 15,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "money_market_funds_world",
+      "description": "Get mMF full data from Twelve Data (GET /money_market_funds/world). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "moneyMarketFundsWorld",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "money_market_funds_list",
+      "description": "Get mMFs directory from Twelve Data (GET /money_market_funds/list). Lower plans return up to 50 records; the full catalog requires the Ultra plan.",
+      "handler": "moneyMarketFundsList",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": ["json", "csv"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_purchase_info",
+      "description": "Get purchase info from Twelve Data (GET /mutual_funds/world/purchase_info). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldPurchaseInfo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_ratings",
+      "description": "Get ratings from Twelve Data (GET /mutual_funds/world/ratings). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldRatings",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_risk",
+      "description": "Get risk from Twelve Data (GET /mutual_funds/world/risk). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldRisk",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_summary",
+      "description": "Get summary from Twelve Data (GET /mutual_funds/world/summary). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldSummary",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_world_sustainability",
+      "description": "Get sustainability from Twelve Data (GET /mutual_funds/world/sustainability). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "mutualFundsWorldSustainability",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_family",
+      "description": "Get mFs families from Twelve Data (GET /mutual_funds/family).",
+      "handler": "mutualFundsFamily",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "fund_family": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_type",
+      "description": "Get mFs types from Twelve Data (GET /mutual_funds/type).",
+      "handler": "mutualFundsType",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "fund_type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "mutual_funds_list",
+      "description": "Get mFs directory from Twelve Data (GET /mutual_funds/list). Lower plans return up to 50 records; the full catalog requires the Ultra plan.",
+      "handler": "mutualFundsList",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cik": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "fund_family": {
+            "type": "string"
+          },
+          "fund_type": {
+            "type": "string"
+          },
+          "performance_rating": {
+            "type": "integer"
+          },
+          "risk_rating": {
+            "type": "integer"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["JSON", "CSV"]
+          },
+          "delimiter": {
+            "type": "string"
+          },
+          "dp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outputsize": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "direct_holders",
+      "description": "Get direct holders from Twelve Data (GET /direct_holders). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "directHolders",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "edgar_filings_archive",
+      "description": "Get eDGAR fillings from Twelve Data (GET /edgar_filings/archive). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "edgarFilingsArchive",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "form_type": {
+            "type": "string"
+          },
+          "filled_from": {
+            "type": "string"
+          },
+          "filled_to": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page_size": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "fund_holders",
+      "description": "Get fund holders from Twelve Data (GET /fund_holders). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "fundHolders",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "insider_transactions",
+      "description": "Get insider transaction from Twelve Data (GET /insider_transactions). Provide at least one of symbol, figi, isin, or cusip. Requires the Pro plan or higher.",
+      "handler": "insiderTransactions",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "institutional_holders",
+      "description": "Get institutional holders from Twelve Data (GET /institutional_holders). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "institutionalHolders",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "sanctions",
+      "description": "Get sanctioned entities from Twelve Data (GET /sanctions/{source}). Requires the Ultra plan or higher.",
+      "handler": "sanctions",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["source"],
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["ofac", "uk", "eu", "au"],
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "tax_info",
+      "description": "Get tax information from Twelve Data (GET /tax_info). Provide at least one of symbol, figi, isin, or cusip. Requires the Ultra plan or higher.",
+      "handler": "taxInfo",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "figi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cusip": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exchange": {
+            "type": "string"
+          },
+          "mic_code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "countries",
+      "description": "Get countries from Twelve Data (GET /countries).",
+      "handler": "countries",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "instrument_type",
+      "description": "Get instrument type from Twelve Data (GET /instrument_type).",
+      "handler": "instrumentType",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
+        "tags": ["twelvedata"]
+      }
+    },
+    {
+      "name": "technical_indicators",
+      "description": "Get technical indicators from Twelve Data (GET /technical_indicators).",
+      "handler": "technicalIndicators",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 3600,
         "tags": ["twelvedata"]
       }
     }
