@@ -9,7 +9,7 @@ export function Input({ className = "", ...props }: InputProps) {
   return (
     <BaseInput
       {...props}
-      className={`h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 ${className}`}
+      className={`h-8 w-full px-2.5 rounded-md border border-input bg-background text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
     />
   );
 }

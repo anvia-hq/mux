@@ -11,7 +11,13 @@
     "./form": "./src/form.tsx",
     "./switch": "./src/switch.tsx",
     "./card": "./src/card.tsx",
-    "./badge": "./src/badge.tsx"
+    "./badge": "./src/badge.tsx",
+    "./sheet": "./src/sheet.tsx",
+    "./confirm-dialog": "./src/confirm-dialog.tsx",
+    "./tabs": "./src/tabs.tsx",
+    "./menu": "./src/menu.tsx",
+    "./toast": "./src/toast.tsx",
+    "./table": "./src/table.tsx"
   },
   "scripts": {
     "typecheck": "tsc"

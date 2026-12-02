@@ -13,13 +13,13 @@ export function CardHeader({ className = "", ...props }: HTMLAttributes<HTMLDivE
   return (
     <div
       {...props}
-      className={`flex flex-col gap-1 border-b border-border px-5 py-4 ${className}`}
+      className={`flex min-h-11 items-center justify-between gap-3 border-b border-border px-4 py-2.5 ${className}`}
     />
   );
 }
 
 export function CardTitle({ className = "", ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 {...props} className={`text-sm font-semibold tracking-tight ${className}`} />;
+  return <h2 {...props} className={`text-sm font-medium text-foreground ${className}`} />;
 }
 
 export function CardDescription({
@@ -30,5 +30,5 @@ export function CardDescription({
 }
 
 export function CardContent({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={`p-5 ${className}`} />;
+  return <div {...props} className={`p-4 ${className}`} />;
 }

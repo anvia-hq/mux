@@ -3,19 +3,26 @@ import type { ReactNode } from "react";
 
 export interface FieldProps {
   label: string;
-  hint?: string;
+  hint?: ReactNode;
+  error?: string;
   children: ReactNode;
   className?: string;
 }
 
-export function Field({ label, hint, children, className = "" }: FieldProps) {
+export function Field({ label, hint, error, children, className = "" }: FieldProps) {
   return (
-    <BaseField.Root className={`flex flex-col gap-1.5 ${className}`}>
-      <BaseField.Label className="text-xs font-medium text-muted-foreground">
-        {label}
-      </BaseField.Label>
+    <BaseField.Root
+      invalid={error ? true : undefined}
+      className={`flex flex-col gap-1.5 ${className}`}
+    >
+      <BaseField.Label className="text-xs font-medium text-foreground">{label}</BaseField.Label>
       {children}
-      {hint ? (
+      {error ? (
+        <BaseField.Error match role="alert" className="text-xs text-destructive">
+          {error}
+        </BaseField.Error>
+      ) : null}
+      {hint && !error ? (
         <BaseField.Description className="text-xs text-muted-foreground">
           {hint}
         </BaseField.Description>
