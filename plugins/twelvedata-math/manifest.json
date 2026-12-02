@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Twelve Data cycle indicators, price transforms and statistic functions",
   "entry": "./index.ts",
+  "icon": "./icon.png",
   "secrets": ["TWELVEDATA_API_KEY"],
   "timeoutMs": 15000,
   "tools": [

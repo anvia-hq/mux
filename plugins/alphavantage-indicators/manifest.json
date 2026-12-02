@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Alpha Vantage technical indicator APIs (moving averages, momentum, volume, volatility and Hilbert transform studies)",
   "entry": "./index.ts",
+  "icon": "./icon.png",
   "secrets": ["ALPHAVANTAGE_API_KEY"],
   "timeoutMs": 15000,
   "tools": [

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Tavily Web Search, Content Extraction, Crawling, Mapping, and AI Research APIs",
   "entry": "./index.ts",
+  "icon": "./icon.svg",
   "secrets": ["TAVILY_API_KEY"],
   "timeoutMs": 60000,
   "tools": [

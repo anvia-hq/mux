@@ -3,6 +3,7 @@
   "version": "1.2.0",
   "description": "Alpha Vantage APIs covering core stock data, options, alpha intelligence, fundamentals, forex, crypto, commodities, economic indicators and indices",
   "entry": "./index.ts",
+  "icon": "./icon.png",
   "secrets": ["ALPHAVANTAGE_API_KEY"],
   "timeoutMs": 15000,
   "tools": [

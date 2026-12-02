@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Bigdata.com by RavenPack: financial search, knowledge graph entity lookup and structured market, fundamentals, analyst, fund, private market and fixed income data",
   "entry": "./index.ts",
+  "icon": "./icon.png",
   "secrets": ["BIGDATA_API_KEY"],
   "timeoutMs": 30000,
   "tools": [
