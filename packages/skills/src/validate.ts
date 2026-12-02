@@ -74,6 +74,10 @@ const toFileRecord = (
     throw new SkillValidationError(`Skill file '${path}' content must be a string.`);
   }
 
+  if (!input.content.isWellFormed()) {
+    throw new SkillValidationError(`Skill file '${path}' must be valid Unicode text.`);
+  }
+
   if (input.content.includes("\0")) {
     throw new SkillValidationError(`Skill file '${path}' must be text without NUL bytes.`);
   }
@@ -87,6 +91,32 @@ const toFileRecord = (
   }
 
   return { path, content: input.content, sha256: sha256Hex(input.content), sizeBytes };
+};
+
+const assertNoPathCollisions = (files: readonly SkillFileRecord[]): void => {
+  const lowered = new Set<string>();
+
+  for (const file of files) {
+    const key = file.path.toLowerCase();
+
+    if (lowered.has(key)) {
+      throw new SkillValidationError(`Skill file path '${file.path}' collides with another path.`);
+    }
+
+    lowered.add(key);
+  }
+
+  for (const file of files) {
+    const prefix = `${file.path.toLowerCase()}/`;
+
+    for (const key of lowered) {
+      if (key.startsWith(prefix)) {
+        throw new SkillValidationError(
+          `Skill file '${file.path}' cannot also be a directory for other files.`,
+        );
+      }
+    }
+  }
 };
 
 export const computeSkillContentHash = (
@@ -131,6 +161,8 @@ export const validateSkillFiles = (
       `Skill is ${totalBytes} bytes, above the ${limits.maxTotalBytes} byte limit.`,
     );
   }
+
+  assertNoPathCollisions(files);
 
   const entry = files.find((file) => file.path === SKILL_ENTRY_PATH);
 

@@ -124,6 +124,18 @@ describe("validateSkillFiles", () => {
     ).toThrow("above the 20 byte limit");
   });
 
+  test("rejects lone surrogates and colliding paths", () => {
+    expect(() =>
+      validateSkillFiles([...baseFiles(), { path: "assets/bad.txt", content: "\ud800" }]),
+    ).toThrow("valid Unicode");
+    expect(() =>
+      validateSkillFiles([...baseFiles(), { path: "references/Guide.md", content: "x" }]),
+    ).toThrow("collides");
+    expect(() =>
+      validateSkillFiles([...baseFiles(), { path: "references/guide.md/inner.md", content: "x" }]),
+    ).toThrow("directory");
+  });
+
   test("enforces an immutable name when expectedName is given", () => {
     expect(() => validateSkillFiles(baseFiles(), { expectedName: "other-skill" })).toThrow(
       "immutable",
@@ -171,6 +183,10 @@ describe("selectVersionsToPrune", () => {
 
   test("prunes the oldest unpinned versions beyond the limit", () => {
     expect(selectVersionsToPrune(versions(6), "v6", 3)).toEqual(["v3", "v2", "v1"]);
+  });
+
+  test("pinned versions do not use up the limit for unpinned ones", () => {
+    expect(selectVersionsToPrune(versions(5, [3]), "v5", 3)).toEqual(["v1"]);
   });
 
   test("never prunes pinned or current versions", () => {
