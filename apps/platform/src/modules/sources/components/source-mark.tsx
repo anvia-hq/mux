@@ -79,12 +79,16 @@ const monogramOf = (name: string): string => {
   return initials.length > 0 ? initials : "?";
 };
 
+const BOX_SIZE = { sm: "size-6", md: "size-10", lg: "size-11" } as const;
+
+const BRAND_ICON_SIZE = { sm: 14, md: 22, lg: 24 } as const;
+
 interface SourceMarkProps {
   slug: string;
   name: string;
   hint?: string;
   iconUrl?: string | null;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   muted?: boolean;
 }
 
@@ -99,7 +103,7 @@ export function SourceMark({
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const haystack = `${slug} ${name} ${hint}`.toLowerCase();
   const brand = BRANDS.find((entry) => haystack.includes(entry.match));
-  const box = size === "lg" ? "size-11" : "size-10";
+  const box = BOX_SIZE[size];
 
   if (iconUrl && failedUrl !== iconUrl) {
     return (
@@ -121,14 +125,14 @@ export function SourceMark({
       <span
         className={`flex ${box} shrink-0 items-center justify-center rounded-md border border-border bg-background`}
       >
-        <BrandIcon size={size === "lg" ? 24 : 22} stroke={1.6} className="text-foreground" />
+        <BrandIcon size={BRAND_ICON_SIZE[size]} stroke={1.6} className="text-foreground" />
       </span>
     );
   }
 
   return (
     <span
-      className={`flex ${box} shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-sm font-semibold text-foreground`}
+      className={`flex ${box} shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono font-semibold text-foreground ${size === "sm" ? "text-[0.625rem]" : "text-sm"}`}
     >
       {monogramOf(name)}
     </span>

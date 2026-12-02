@@ -115,6 +115,8 @@ function NavList({ isAdmin, onNavigate }: { isAdmin: boolean; onNavigate?: () =>
   );
 }
 
+const FULL_BLEED_PATHS: ReadonlySet<string> = new Set(["/endpoints"]);
+
 function CurrentPageLabel() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
@@ -133,6 +135,7 @@ export function AppShell({ user, onSignOut, isSigningOut, children }: AppShellPr
   const isAdmin = user.role === "admin";
   const { theme, toggleTheme } = useTheme();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const ThemeIcon = theme === "dark" ? IconSun : IconMoon;
 
   const userMenu = (
@@ -206,9 +209,13 @@ export function AppShell({ user, onSignOut, isSigningOut, children }: AppShellPr
         </header>
 
         <main className="flex-1">
-          <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-            {children}
-          </div>
+          {FULL_BLEED_PATHS.has(pathname) ? (
+            children
+          ) : (
+            <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+              {children}
+            </div>
+          )}
         </main>
       </div>
 
