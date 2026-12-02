@@ -17,7 +17,8 @@
     "./tabs": "./src/tabs.tsx",
     "./menu": "./src/menu.tsx",
     "./toast": "./src/toast.tsx",
-    "./table": "./src/table.tsx"
+    "./table": "./src/table.tsx",
+    "./collapsible": "./src/collapsible.tsx"
   },
   "scripts": {
     "typecheck": "tsc"
