@@ -6,7 +6,8 @@
     "./types": "./src/types.ts",
     "./frontmatter": "./src/frontmatter.ts",
     "./validate": "./src/validate.ts",
-    "./edit": "./src/edit.ts"
+    "./edit": "./src/edit.ts",
+    "./retention": "./src/retention.ts"
   },
   "scripts": {
     "typecheck": "tsc",

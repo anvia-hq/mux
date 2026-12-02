@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { putSkillFile, removeSkillFile } from "./edit";
 import { parseSkillDocument } from "./frontmatter";
+import { selectVersionsToPrune } from "./retention";
 import {
   computeSkillContentHash,
   normalizeSkillFilePath,
@@ -153,5 +154,26 @@ describe("skill file edits", () => {
     expect(removed.files.map((file) => file.path)).toEqual(["SKILL.md", "references/guide.md"]);
     expect(() => removeSkillFile(current(), "SKILL.md")).toThrow("cannot be deleted");
     expect(() => removeSkillFile(current(), "scripts/missing.sh")).toThrow("does not exist");
+  });
+});
+
+describe("selectVersionsToPrune", () => {
+  const versions = (count: number, pinnedSeqs: number[] = []) =>
+    Array.from({ length: count }, (_, index) => ({
+      id: `v${index + 1}`,
+      seq: index + 1,
+      pinned: pinnedSeqs.includes(index + 1),
+    }));
+
+  test("keeps everything at or under the limit", () => {
+    expect(selectVersionsToPrune(versions(3), "v3", 3)).toEqual([]);
+  });
+
+  test("prunes the oldest unpinned versions beyond the limit", () => {
+    expect(selectVersionsToPrune(versions(6), "v6", 3)).toEqual(["v3", "v2", "v1"]);
+  });
+
+  test("never prunes pinned or current versions", () => {
+    expect(selectVersionsToPrune(versions(6, [1]), "v3", 3)).toEqual(["v4", "v2"]);
   });
 });
