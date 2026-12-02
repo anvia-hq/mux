@@ -1,0 +1,122 @@
+{
+  "name": "exa",
+  "version": "1.0.0",
+  "description": "Exa neural web search, page contents and cited answers",
+  "entry": "./index.ts",
+  "icon": "./icon.png",
+  "secrets": ["EXA_API_KEY"],
+  "timeoutMs": 60000,
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search the web with Exa, optionally returning page text, highlights or summaries for each result",
+      "handler": "exaSearch",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["auto", "lite", "deep-lite", "deep"] },
+          "numResults": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "category": {
+            "type": "string",
+            "enum": [
+              "company",
+              "publication",
+              "news",
+              "personal site",
+              "financial report",
+              "people"
+            ]
+          },
+          "includeDomains": { "type": "array", "items": { "type": "string" }, "maxItems": 1200 },
+          "excludeDomains": { "type": "array", "items": { "type": "string" }, "maxItems": 1200 },
+          "startPublishedDate": { "type": "string" },
+          "endPublishedDate": { "type": "string" },
+          "userLocation": { "type": "string", "minLength": 2, "maxLength": 2 },
+          "additionalQueries": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "systemPrompt": { "type": "string" },
+          "contents": {
+            "type": "object",
+            "properties": {
+              "text": { "type": ["boolean", "object"] },
+              "highlights": { "type": ["boolean", "object"] },
+              "summary": { "type": "object" },
+              "maxAgeHours": { "type": "integer", "minimum": -1, "maximum": 720 },
+              "livecrawlTimeout": { "type": "integer", "minimum": 1, "maximum": 90000 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["exa"]
+      }
+    },
+    {
+      "name": "contents",
+      "description": "Fetch clean text, highlights or summaries for up to 100 URLs",
+      "handler": "exaContents",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["urls"],
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1, "maxLength": 2048 },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "text": { "type": ["boolean", "object"] },
+          "highlights": { "type": ["boolean", "object"] },
+          "summary": { "type": "object" },
+          "maxAgeHours": { "type": "integer", "minimum": -1, "maximum": 720 },
+          "livecrawlTimeout": { "type": "integer", "minimum": 1, "maximum": 90000 }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 86400,
+        "tags": ["exa"]
+      }
+    },
+    {
+      "name": "answer",
+      "description": "Answer a question from a live web search, with citations",
+      "handler": "exaAnswer",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "minLength": 1 },
+          "model": { "type": "string", "enum": ["exa", "exa-pro", "exa-fast"] },
+          "systemPrompt": { "type": "string" },
+          "text": { "type": "boolean" },
+          "userLocation": { "type": "string", "minLength": 2, "maxLength": 2 },
+          "outputSchema": { "type": "object" }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["exa"]
+      }
+    }
+  ]
+}
