@@ -58,6 +58,16 @@ export const createMcpSourceBodySchema = z.object({
   autoSync: z.boolean().default(true),
 });
 
+export const createSkillsSourceBodySchema = z.object({
+  slug: z
+    .string()
+    .regex(SOURCE_SLUG_PATTERN, "Source slug must be lowercase without double underscores."),
+  name: z.string().trim().min(1).max(120),
+  description: z.string().max(1000).nullable().optional(),
+  manageEnabled: z.boolean().default(false),
+  maxVersions: z.number().int().min(1).max(100).default(20),
+});
+
 export const registerLocalPluginBodySchema = z.object({
   directoryName: z
     .string()
@@ -118,6 +128,8 @@ export const updateSourceBodySchema = z
     timeoutMs: z.number().int().min(500).max(60_000).optional(),
     headers: safeHeadersSchema.nullable().optional(),
     secrets: pluginSecretsRecordSchema.nullable().optional(),
+    manageEnabled: z.boolean().optional(),
+    maxVersions: z.number().int().min(1).max(100).optional(),
   })
   .refine(
     (data) =>
@@ -128,6 +140,8 @@ export const updateSourceBodySchema = z
       data.transport !== undefined ||
       data.timeoutMs !== undefined ||
       data.headers !== undefined ||
-      data.secrets !== undefined,
+      data.secrets !== undefined ||
+      data.manageEnabled !== undefined ||
+      data.maxVersions !== undefined,
     { message: "At least one field must be provided for update." },
   );

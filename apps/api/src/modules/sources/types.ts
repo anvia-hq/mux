@@ -63,6 +63,14 @@ export interface CreateMcpSourceInput {
   autoSync?: boolean;
 }
 
+export interface CreateSkillsSourceInput {
+  slug: string;
+  name: string;
+  description?: string | null;
+  manageEnabled?: boolean;
+  maxVersions?: number;
+}
+
 export interface RegisterLocalPluginInput {
   directoryName: string;
   slug?: string;
@@ -89,6 +97,8 @@ export interface UpdateSourceInput {
   timeoutMs?: number;
   headers?: Record<string, string> | null;
   secrets?: Record<string, string> | null;
+  manageEnabled?: boolean;
+  maxVersions?: number;
 }
 
 export interface InsertSourceData {
@@ -146,6 +156,10 @@ export interface SourcesService {
     actor: AuthenticatedUser,
     input: CreateMcpSourceInput,
   ) => Promise<CreateMcpSourceResult>;
+  createSkillsSource: (
+    actor: AuthenticatedUser,
+    input: CreateSkillsSourceInput,
+  ) => Promise<RegisterPluginResult>;
   registerLocalPlugin: (
     actor: AuthenticatedUser,
     input: RegisterLocalPluginInput,

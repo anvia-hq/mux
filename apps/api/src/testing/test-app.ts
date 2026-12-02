@@ -11,6 +11,10 @@ import type {
 import type { DiscoveredMcpTool, UpstreamMcpClient, UpstreamMcpTarget } from "@mux/mcp/types";
 import { createPluginRuntime } from "@mux/plugins/runtime";
 import { createApp } from "../app";
+import { createSkillsSourceExecutor } from "../modules/skills/executor";
+import { createSkillScopeResolver } from "../modules/skills/scope";
+import { createSkillsService } from "../modules/skills/service";
+import { createMemorySkillsRepository } from "./memory-skills-repository";
 import type { AuthenticatedUser, SessionResolver } from "../auth";
 import { createApiKeysService } from "../modules/api-keys/service";
 import type { ApiKeyRecord, ApiKeysRepository, InsertApiKeyData } from "../modules/api-keys/types";
@@ -722,6 +726,15 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
       backgroundErrors.push(error);
     },
   });
+  const skillsService = createSkillsService({
+    skillsRepo: createMemorySkillsRepository(),
+    onChange: async (sourceId) => {
+      const sourceTools = await toolsRepo.list(sourceId);
+
+      await Promise.allSettled(sourceTools.map((tool) => toolCache.invalidateTool(tool.id)));
+    },
+  });
+  const resolveSkillScope = createSkillScopeResolver(sourcesRepo);
   const executionService = createToolExecutionService({
     executionsRepo,
     sourcesRepo,
@@ -730,6 +743,7 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
     executors: {
       mcp_remote: createMcpSourceExecutor({ mcpClient, secretVault }),
       plugin_code: createPluginSourceExecutor({ pluginRuntime, secretVault }),
+      skills: createSkillsSourceExecutor({ skillsService }),
     },
     now,
     onAuditError: (error) => {
@@ -749,6 +763,8 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
     apiKeysService,
     endpointsService,
     sourcesService,
+    skillsService,
+    resolveSkillScope,
     toolsService,
     toolsRepo,
     toolCache,

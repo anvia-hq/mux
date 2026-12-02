@@ -10,6 +10,8 @@ import type { EndpointsService } from "./modules/endpoints/types";
 import { createExecutionsRouter } from "./modules/executions/router";
 import type { ToolExecutionService } from "./modules/executions/types";
 import { createGatewayRouter } from "./modules/gateway/router";
+import { createSkillsRouter } from "./modules/skills/router";
+import type { SkillScope, SkillsService } from "./modules/skills/types";
 import { createSourcesRouter } from "./modules/sources/router";
 import type { SourcesService } from "./modules/sources/types";
 import { createToolsRouter } from "./modules/tools/router";
@@ -25,6 +27,8 @@ export interface AppDeps {
   apiKeysService: ApiKeysService;
   endpointsService: EndpointsService;
   sourcesService: SourcesService;
+  skillsService: SkillsService;
+  resolveSkillScope: (sourceId: string) => Promise<SkillScope>;
   toolsService: ToolsService;
   toolsRepo: Pick<ToolsRepository, "listCanonicalToolsForEndpoint">;
   toolCache: Pick<ToolCache, "getEndpointCatalog" | "setEndpointCatalog">;
@@ -68,6 +72,13 @@ export const createApp = (deps: AppDeps) =>
       createSourcesRouter({
         sessionResolver: deps.sessionResolver,
         sourcesService: deps.sourcesService,
+      }),
+    )
+    .use(
+      createSkillsRouter({
+        sessionResolver: deps.sessionResolver,
+        skillsService: deps.skillsService,
+        resolveScope: deps.resolveSkillScope,
       }),
     )
     .use(

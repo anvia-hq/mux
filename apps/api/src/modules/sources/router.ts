@@ -2,6 +2,7 @@ import { Elysia } from "elysia";
 import { requireAdmin, requireSession } from "../../middleware/auth-guard";
 import {
   createMcpSourceBodySchema,
+  createSkillsSourceBodySchema,
   registerLocalPluginBodySchema,
   sourceIdParamSchema,
   updateSourceBodySchema,
@@ -50,6 +51,20 @@ export const createSourcesRouter = ({ sessionResolver, sourcesService }: Sources
       },
       {
         body: createMcpSourceBodySchema,
+      },
+    )
+    .post(
+      "/skills",
+      async ({ request, body, set }) => {
+        const user = await requireAdmin(sessionResolver, request.headers);
+        const result = await sourcesService.createSkillsSource(user, body);
+
+        set.status = 201;
+
+        return result;
+      },
+      {
+        body: createSkillsSourceBodySchema,
       },
     )
     .post(

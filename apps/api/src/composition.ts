@@ -17,6 +17,10 @@ import {
   createPluginSourceExecutor,
   createToolExecutionService,
 } from "./modules/executions/service";
+import { createSkillsSourceExecutor } from "./modules/skills/executor";
+import { createDrizzleSkillsRepository } from "./modules/skills/repository";
+import { createSkillScopeResolver } from "./modules/skills/scope";
+import { createSkillsService } from "./modules/skills/service";
 import { createDrizzleSourcesRepository } from "./modules/sources/repository";
 import { createSourcesService } from "./modules/sources/service";
 import { createDrizzleToolsRepository } from "./modules/tools/repository";
@@ -55,6 +59,7 @@ export const createComposition = (env: Record<string, string | undefined> = proc
   const apiKeysRepo = createDrizzleApiKeysRepository(db);
   const sourcesRepo = createDrizzleSourcesRepository(db);
   const toolsRepo = createDrizzleToolsRepository(db);
+  const skillsRepo = createDrizzleSkillsRepository(db);
   const executionsRepo = createDrizzleExecutionsRepository(db);
 
   const usersService = createUsersService(usersRepo);
@@ -90,6 +95,15 @@ export const createComposition = (env: Record<string, string | undefined> = proc
       console.error(`Failed to invalidate cache for ${key}:`, error);
     },
   });
+  const skillsService = createSkillsService({
+    skillsRepo,
+    onChange: async (sourceId) => {
+      const sourceTools = await toolsRepo.list(sourceId);
+
+      await Promise.allSettled(sourceTools.map((tool) => toolCache.invalidateTool(tool.id)));
+    },
+  });
+  const resolveSkillScope = createSkillScopeResolver(sourcesRepo);
   const executionService = createToolExecutionService({
     executionsRepo,
     sourcesRepo,
@@ -98,6 +112,7 @@ export const createComposition = (env: Record<string, string | undefined> = proc
     executors: {
       mcp_remote: createMcpSourceExecutor({ mcpClient, secretVault }),
       plugin_code: createPluginSourceExecutor({ pluginRuntime, secretVault }),
+      skills: createSkillsSourceExecutor({ skillsService }),
     },
     onAuditError: (error) => {
       console.error("Failed to record tool execution audit log:", error);
@@ -147,6 +162,8 @@ export const createComposition = (env: Record<string, string | undefined> = proc
     endpointsService,
     apiKeysService,
     sourcesService,
+    skillsService,
+    resolveSkillScope,
     toolsService,
     toolsRepo,
     executionService,

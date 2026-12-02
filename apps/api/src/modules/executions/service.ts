@@ -22,7 +22,7 @@ import type {
 } from "./types";
 
 const SENSITIVE_KEY_PATTERN =
-  /(?:token|secret|password|passwd|api[-_]?key|access[-_]?key|signing[-_]?key|bearer|jwt|session|auth|authorization|cookie|credential|private)/i;
+  /(?:token|secret|password|passwd|api[-_]?key|access[-_]?key|signing[-_]?key|bearer|jwt|session|auth|authorization|cookie|credential|private)|^(?:content|files)$/i;
 const BEARER_VALUE_PATTERN = /^Bearer\s+\S+/i;
 const EMBEDDED_CREDS_URL_PATTERN = /^https?:\/\/[^/\s@]+:[^/\s@]+@/i;
 const MAX_SUMMARY_DEPTH = 4;

@@ -1,17 +1,20 @@
 import { createDefaultCachePolicy } from "@mux/core/cache/schema";
 import { computeSchemaHash } from "@mux/core/canonical-json";
 import { buildToolSlug } from "@mux/core/manifest";
-import type { McpRemoteConfig, PluginCodeConfig } from "@mux/core/types";
+import type { McpRemoteConfig, PluginCodeConfig, SkillsConfig } from "@mux/core/types";
+import { DEFAULT_MAX_SKILL_VERSIONS } from "@mux/skills/retention";
 import { assertSafeUpstreamUrl } from "@mux/mcp/upstream-client";
 import { PluginValidationError } from "@mux/plugins/path-safety";
 import type { LoadedPlugin } from "@mux/plugins/types";
 import type { AuthenticatedUser } from "../../auth";
 import { ConflictError, NotFoundError, UnavailableError, UnprocessableError } from "../../errors";
+import { buildSkillsSyncedTools } from "../skills/tools";
 import type { UpsertSyncedToolInput } from "../tools/types";
 import { decryptMcpHeaders } from "./secrets";
 import type {
   CreateMcpSourceInput,
   CreateMcpSourceResult,
+  CreateSkillsSourceInput,
   DiscoverableLocalPlugin,
   PublicToolSource,
   RegisterLocalPluginInput,
@@ -287,6 +290,34 @@ export const createSourcesService = ({
     }
   };
 
+  const syncSkillsSourceInternal = async (source: ToolSourceRecord): Promise<SyncSourceResult> => {
+    if (source.config.kind !== "skills") {
+      throw new UnprocessableError("Source is not a skills collection.");
+    }
+
+    const affectedEndpoints = await sourcesRepo.listAffectedEndpointIds(source.id);
+    const existingTools = await toolsRepo.list(source.id);
+    const syncedItems = buildSkillsSyncedTools(source.slug, source.config.manageEnabled);
+    const keptNames = new Set(syncedItems.map((item) => item.name));
+
+    await toolsRepo.syncSourceTools(source.id, syncedItems);
+
+    const updated = await sourcesRepo.update(source.id, {
+      lastSyncedAt: new Date(),
+      lastError: null,
+    });
+
+    await invalidateTools(
+      existingTools.flatMap((tool) => (keptNames.has(tool.name) ? [] : [tool.id])),
+    );
+    await invalidateEndpoints(affectedEndpoints);
+
+    return {
+      source: toPublicToolSource(updated ?? source),
+      syncedToolsCount: syncedItems.length,
+    };
+  };
+
   const syncLocalPluginInternal = async (source: ToolSourceRecord): Promise<SyncSourceResult> => {
     if (source.config.kind !== "plugin_code") {
       throw new UnprocessableError("Source is not a code plugin.");
@@ -430,6 +461,47 @@ export const createSourcesService = ({
       }
     },
 
+    createSkillsSource: async (
+      actor: AuthenticatedUser,
+      input: CreateSkillsSourceInput,
+    ): Promise<RegisterPluginResult> => {
+      const existing = await sourcesRepo.findBySlug(input.slug);
+
+      if (existing) {
+        throw new ConflictError(`Tool source slug '${input.slug}' already exists.`);
+      }
+
+      const config: SkillsConfig = {
+        kind: "skills",
+        manageEnabled: input.manageEnabled ?? false,
+        maxVersions: input.maxVersions ?? DEFAULT_MAX_SKILL_VERSIONS,
+      };
+      const created = await sourcesRepo.insert({
+        slug: input.slug,
+        name: input.name,
+        description: input.description ?? null,
+        kind: "skills",
+        status: "active",
+        config,
+        encryptedSecrets: null,
+        createdById: actor.id,
+      });
+
+      try {
+        const synced = await syncSkillsSourceInternal(created);
+
+        return { source: synced.source, syncedToolsCount: synced.syncedToolsCount };
+      } catch (error) {
+        try {
+          await sourcesRepo.remove(created.id);
+        } catch {
+          void created.id;
+        }
+
+        throw error;
+      }
+    },
+
     registerLocalPlugin: async (
       actor: AuthenticatedUser,
       input: RegisterLocalPluginInput,
@@ -565,6 +637,23 @@ export const createSourcesService = ({
         patch.config = nextConfig;
       }
 
+      let skillsConfigChanged = false;
+
+      if (input.manageEnabled !== undefined || input.maxVersions !== undefined) {
+        if (existing.config.kind !== "skills") {
+          throw new UnprocessableError("Skills settings apply only to skills sources.");
+        }
+
+        const nextSkillsConfig: SkillsConfig = {
+          kind: "skills",
+          manageEnabled: input.manageEnabled ?? existing.config.manageEnabled,
+          maxVersions: input.maxVersions ?? existing.config.maxVersions,
+        };
+
+        skillsConfigChanged = nextSkillsConfig.manageEnabled !== existing.config.manageEnabled;
+        patch.config = nextSkillsConfig;
+      }
+
       if (input.headers !== undefined) {
         if (existing.config.kind !== "mcp_remote") {
           throw new UnprocessableError("HTTP headers apply only to remote MCP sources.");
@@ -598,6 +687,12 @@ export const createSourcesService = ({
 
       if (!updated) {
         throw new NotFoundError("Tool source not found.");
+      }
+
+      if (skillsConfigChanged) {
+        const resynced = await syncSkillsSourceInternal(updated);
+
+        return resynced.source;
       }
 
       if (upstreamChanged) {
@@ -645,6 +740,10 @@ export const createSourcesService = ({
 
       if (source.kind === "plugin_code") {
         return syncLocalPluginInternal(source);
+      }
+
+      if (source.kind === "skills") {
+        return syncSkillsSourceInternal(source);
       }
 
       return syncMcpSourceInternal(source);
