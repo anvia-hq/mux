@@ -9,6 +9,8 @@ import type {
 
 export const ENDPOINTS_QUERY_KEY = ["endpoints"] as const;
 
+const BULK_CONCURRENCY = 6;
+
 export const useEndpoints = (selectedEndpointId: string | null) => {
   const queryClient = useQueryClient();
 
@@ -83,17 +85,51 @@ export const useEndpoints = (selectedEndpointId: string | null) => {
     },
   });
 
+  const setToolsAttached = useMutation({
+    mutationFn: async (input: { endpointId: string; toolIds: string[]; attach: boolean }) => {
+      const queue = [...input.toolIds];
+      let failed = 0;
+
+      const worker = async () => {
+        for (let toolId = queue.shift(); toolId !== undefined; toolId = queue.shift()) {
+          try {
+            await apiRequest(
+              `/v1/endpoints/${input.endpointId}/tools/${toolId}`,
+              input.attach ? { method: "PUT", body: { enabled: true } } : { method: "DELETE" },
+            );
+          } catch {
+            failed += 1;
+          }
+        }
+      };
+
+      await Promise.all(Array.from({ length: Math.min(BULK_CONCURRENCY, queue.length) }, worker));
+
+      if (failed > 0) {
+        throw new Error(
+          `${failed} of ${input.toolIds.length} tools could not be ${input.attach ? "attached" : "detached"}.`,
+        );
+      }
+
+      return { changed: input.toolIds.length };
+    },
+    onSettled: async (_data, _error, vars) => {
+      await queryClient.invalidateQueries({ queryKey: ["endpoint-tools", vars.endpointId] });
+    },
+  });
+
   return {
     endpoints: endpointsQuery.data ?? [],
     isLoading: endpointsQuery.isPending,
     error: endpointsQuery.error,
     bindings: bindingsQuery.data ?? [],
-    isLoadingBindings: bindingsQuery.isPending || bindingsQuery.isFetching,
+    isLoadingBindings: bindingsQuery.isPending,
     bindingsError: bindingsQuery.error,
     createEndpoint,
     updateEndpoint,
     deleteEndpoint,
     attachTool,
     detachTool,
+    setToolsAttached,
   };
 };
