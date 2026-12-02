@@ -1,0 +1,150 @@
+{
+  "name": "perplexity",
+  "version": "1.0.0",
+  "description": "Perplexity web search, cited answers and background deep research",
+  "entry": "./index.ts",
+  "icon": "./icon.png",
+  "secrets": ["PERPLEXITY_API_KEY"],
+  "timeoutMs": 60000,
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search the web with Perplexity and return ranked results with snippets",
+      "handler": "perplexitySearch",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 },
+                "minItems": 1,
+                "maxItems": 5
+              }
+            ]
+          },
+          "max_results": { "type": "integer", "minimum": 1, "maximum": 50 },
+          "search_type": { "type": "string", "enum": ["web", "fast", "people"] },
+          "country": { "type": "string", "minLength": 2, "maxLength": 2 },
+          "search_language_filter": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 2, "maxLength": 2 },
+            "maxItems": 20
+          },
+          "search_domain_filter": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 253 },
+            "maxItems": 200
+          },
+          "search_recency_filter": {
+            "type": "string",
+            "enum": ["hour", "day", "week", "month", "year"]
+          },
+          "search_after_date_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" },
+          "search_before_date_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" },
+          "last_updated_after_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" },
+          "last_updated_before_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["perplexity"]
+      }
+    },
+    {
+      "name": "ask",
+      "description": "Answer a question with Perplexity's web-grounded agent, returning the answer, citations and sources",
+      "handler": "perplexityAsk",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "minLength": 1 },
+          "effort": { "type": "string", "enum": ["fast", "low", "medium"] },
+          "instructions": { "type": "string" },
+          "max_output_tokens": { "type": "integer", "minimum": 1 },
+          "language_preference": { "type": "string", "minLength": 2, "maxLength": 2 },
+          "search_type": { "type": "string", "enum": ["web", "fast"] },
+          "max_results": { "type": "integer", "minimum": 1, "maximum": 50 },
+          "search_domain_filter": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 253 },
+            "maxItems": 200
+          },
+          "search_recency_filter": {
+            "type": "string",
+            "enum": ["hour", "day", "week", "month", "year"]
+          },
+          "search_after_date_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" },
+          "search_before_date_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "ttl",
+        "ttlSeconds": 300,
+        "tags": ["perplexity"]
+      }
+    },
+    {
+      "name": "research",
+      "description": "Start a background deep-research run; poll it with research_get using the returned id",
+      "handler": "perplexityResearch",
+      "readOnly": false,
+      "idempotent": false,
+      "inputSchema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "minLength": 1 },
+          "effort": { "type": "string", "enum": ["high", "xhigh"] },
+          "instructions": { "type": "string" },
+          "max_output_tokens": { "type": "integer", "minimum": 1 },
+          "language_preference": { "type": "string", "minLength": 2, "maxLength": 2 },
+          "search_domain_filter": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 253 },
+            "maxItems": 200
+          },
+          "search_recency_filter": {
+            "type": "string",
+            "enum": ["hour", "day", "week", "month", "year"]
+          },
+          "search_after_date_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" },
+          "search_before_date_filter": { "type": "string", "pattern": "^\\d{2}/\\d{2}/\\d{4}$" }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "off"
+      }
+    },
+    {
+      "name": "research_get",
+      "description": "Get the status and, once completed, the answer, citations and sources of a research run",
+      "handler": "perplexityResearchGet",
+      "readOnly": true,
+      "idempotent": true,
+      "inputSchema": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      },
+      "cache": {
+        "mode": "off"
+      }
+    }
+  ]
+}
