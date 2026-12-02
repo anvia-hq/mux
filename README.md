@@ -60,11 +60,11 @@ Update `.env` with strong secrets (`32+` characters each for `MUX_MASTER_KEY` an
 ```env
 DATABASE_URL=postgres://postgres@localhost:5432/mux
 REDIS_URL=redis://localhost:6379
-PORT=3000
+PORT=3011
 MUX_MASTER_KEY=replace-with-at-least-32-character-random-secret-key
 BETTER_AUTH_SECRET=replace-with-at-least-32-character-better-auth-secret
-BETTER_AUTH_URL=http://localhost:3000
-CORS_ORIGIN=http://localhost:5173
+BETTER_AUTH_URL=http://localhost:3010
+CORS_ORIGIN=http://localhost:3010
 PLUGINS_DIR=./plugins
 PLUGINS_DATA_DIR=./.data/plugins
 ```
@@ -82,17 +82,17 @@ bun --filter @mux/db migrate
 bun run dev
 ```
 
-- **API & MCP Gateway:** `http://localhost:3000` (health check: `GET /health`)
-- **Platform Dashboard:** `http://localhost:5173`
+- **API & MCP Gateway:** `http://localhost:3011` (health check: `GET /health`), also proxied through the dashboard origin
+- **Platform Dashboard:** `http://localhost:3010` (proxies `/api/auth`, `/v1`, `/mcp`, `/health` to the API)
 
-Open `http://localhost:5173` and create your first account—the first registered user is automatically promoted to workspace `admin`.
+Open `http://localhost:3010` and create your first account—the first registered user is automatically promoted to workspace `admin`.
 
 ## Connecting an MCP Client
 
 1. Register an external MCP source or rescan/upload a code plugin in **Sources**.
 2. Create an endpoint (e.g., `default`) in **Endpoints** and attach the tools you want to expose.
 3. Generate an API key in **API Keys** (scoped to an endpoint or workspace-wide for admins).
-4. Point your MCP client at `http://localhost:3000/mcp/<slug>` with:
+4. Point your MCP client at `http://localhost:3010/mcp/<slug>` with:
 
 ```http
 Authorization: Bearer <your-api-key>
@@ -142,7 +142,7 @@ Handler functions receive `(args, ctx)` where `ctx.env` is a frozen object popul
 
 | Command                         | Description                                               |
 | ------------------------------- | --------------------------------------------------------- |
-| `bun run dev`                   | Run API (`:3000`) and Platform UI (`:5173`) concurrently  |
+| `bun run dev`                   | Run API (`:3011`) and Platform UI (`:3010`) concurrently  |
 | `bun run dev:api`               | Run `@mux/api` in watch mode                              |
 | `bun run dev:platform`          | Run `@mux/platform` Vite dev server                       |
 | `bun run build`                 | Build `@mux/api` bundle and `@mux/platform` static assets |

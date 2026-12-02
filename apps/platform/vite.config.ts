@@ -4,7 +4,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const API_TARGET = process.env.VITE_API_TARGET ?? "http://localhost:3000";
+const API_TARGET = process.env.VITE_API_TARGET ?? "http://localhost:3011";
 
 export default defineConfig({
   plugins: [tanstackRouter({ target: "react", autoCodeSplitting: true }), react(), tailwindcss()],
@@ -14,7 +14,8 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: 3010,
+    strictPort: true,
     proxy: {
       "/api/auth": { target: API_TARGET, changeOrigin: true },
       "/v1": { target: API_TARGET, changeOrigin: true },

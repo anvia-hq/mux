@@ -67,7 +67,7 @@ const parseAndValidateCorsOrigins = (raw: string, ctx: z.RefinementCtx): string[
 
 const envSchema = z.object({
   NODE_ENV: z.string().trim().optional(),
-  PORT: z.coerce.number().int().min(1).max(65_535).default(3000),
+  PORT: z.coerce.number().int().min(1).max(65_535).default(3011),
   DATABASE_URL: z.string().trim().min(1).default("postgres://postgres@localhost:5432/mux"),
   REDIS_URL: z.string().trim().min(1).default("redis://localhost:6379"),
   MUX_MASTER_KEY: z.string().trim().min(32, "MUX_MASTER_KEY must be at least 32 characters."),
@@ -75,10 +75,10 @@ const envSchema = z.object({
     .string()
     .trim()
     .min(32, "BETTER_AUTH_SECRET must be at least 32 characters."),
-  BETTER_AUTH_URL: z.url().default("http://localhost:3000"),
+  BETTER_AUTH_URL: z.url().default("http://localhost:3010"),
   CORS_ORIGIN: z
     .string()
-    .default("http://localhost:5173")
+    .default("http://localhost:3010")
     .transform((raw, ctx) => parseAndValidateCorsOrigins(raw, ctx)),
   PLUGINS_DIR: z.string().trim().min(1).default(DEFAULT_PLUGINS_DIR),
   PLUGINS_DATA_DIR: z.string().trim().min(1).default(DEFAULT_PLUGINS_DATA_DIR),
