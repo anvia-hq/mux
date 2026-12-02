@@ -95,6 +95,16 @@
         "typescript": "latest",
       },
     },
+    "packages/skills": {
+      "name": "@mux/skills",
+      "dependencies": {
+        "@mux/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+        "typescript": "latest",
+      },
+    },
     "packages/ui": {
       "name": "@mux/ui",
       "dependencies": {
@@ -259,6 +269,8 @@
     "@mux/platform": ["@mux/platform@workspace:apps/platform"],
 
     "@mux/plugins": ["@mux/plugins@workspace:packages/plugins"],
+
+    "@mux/skills": ["@mux/skills@workspace:packages/skills"],
 
     "@mux/ui": ["@mux/ui@workspace:packages/ui"],
 
