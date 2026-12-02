@@ -1,19 +1,54 @@
-import type { ToolCacheMode, ToolCachePolicy } from "@mux/core/types";
 import { Badge } from "@mux/ui/badge";
 import { Button } from "@mux/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@mux/ui/card";
+import { Card } from "@mux/ui/card";
 import { Field } from "@mux/ui/field";
 import { Form } from "@mux/ui/form";
 import { Input } from "@mux/ui/input";
+import { Menu } from "@mux/ui/menu";
 import { Select } from "@mux/ui/select";
+import { Sheet } from "@mux/ui/sheet";
 import { Switch } from "@mux/ui/switch";
-import { IconDatabaseOff } from "@tabler/icons-react";
+import { notify } from "@mux/ui/toast";
+import {
+  IconAdjustments,
+  IconDatabaseOff,
+  IconDots,
+  IconSearch,
+  IconTool,
+} from "@tabler/icons-react";
+import { useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { parseCommaTags } from "@/lib/format";
+import { errorMessage } from "@/lib/errors";
+import { EmptyState } from "@/modules/shell/components/empty-state";
+import { Notice } from "@/modules/shell/components/notice";
+import { PageHeader } from "@/modules/shell/components/page-header";
+import { SourceMark } from "@/modules/sources/components/source-mark";
+import { useSources } from "@/modules/sources/hooks/use-sources";
+import { describeSourceTarget } from "@/modules/sources/source-meta";
+import type { SourceItem } from "@/modules/sources/types";
 import { useTools } from "../hooks/use-tools";
 import type { ToolItem } from "../types";
+import { CachePolicySheet } from "./cache-policy-sheet";
 
-export function ToolsPanel({ isAdmin }: { isAdmin: boolean }) {
+const cacheLabel = (tool: ToolItem): string => {
+  if (tool.cachePolicy.mode === "off") {
+    return "no cache";
+  }
+
+  if (tool.cachePolicy.mode === "stale_while_revalidate") {
+    return `swr ${tool.cachePolicy.ttlSeconds}s`;
+  }
+
+  return `ttl ${tool.cachePolicy.ttlSeconds}s`;
+};
+
+interface ToolsPanelProps {
+  isAdmin: boolean;
+  sourceFilter: string;
+}
+
+export function ToolsPanel({ isAdmin, sourceFilter }: ToolsPanelProps) {
+  const navigate = useNavigate();
   const {
     tools,
     isLoading,
@@ -22,141 +57,61 @@ export function ToolsPanel({ isAdmin }: { isAdmin: boolean }) {
     invalidateToolCache,
     invalidateTagCache,
   } = useTools();
+  const { sources } = useSources(false);
   const [search, setSearch] = useState("");
-  const [selectedToolId, setSelectedToolId] = useState<string | null>(null);
-  const [cacheMode, setCacheMode] = useState<ToolCacheMode>("off");
-  const [ttlSeconds, setTtlSeconds] = useState("60");
-  const [staleSeconds, setStaleSeconds] = useState("60");
-  const [allowBypass, setAllowBypass] = useState(true);
-  const [tagsInput, setTagsInput] = useState("");
+  const [editingTool, setEditingTool] = useState<ToolItem | null>(null);
+  const [purgeOpen, setPurgeOpen] = useState(false);
   const [purgeTag, setPurgeTag] = useState("");
-  const [feedback, setFeedback] = useState<{ kind: "ok" | "err"; message: string } | null>(null);
 
-  const filteredTools = tools.filter((tool) => {
-    const q = search.trim().toLowerCase();
+  const q = search.trim().toLowerCase();
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const groups = new Map<string, ToolItem[]>();
+  let visibleCount = 0;
 
-    if (q.length === 0) {
-      return true;
+  for (const tool of tools) {
+    if (sourceFilter && tool.sourceId !== sourceFilter) {
+      continue;
     }
 
-    return tool.slug.toLowerCase().includes(q) || tool.description.toLowerCase().includes(q);
-  });
-
-  const startEditing = (tool: ToolItem) => {
-    setSelectedToolId(tool.id);
-    setCacheMode(tool.cachePolicy.mode);
-    setTtlSeconds(String(tool.cachePolicy.ttlSeconds));
-    setStaleSeconds(String(tool.cachePolicy.staleSeconds ?? tool.cachePolicy.ttlSeconds));
-    setAllowBypass(tool.cachePolicy.allowBypass !== false);
-    setTagsInput((tool.cachePolicy.tags ?? []).join(", "));
-    setFeedback(null);
-  };
-
-  const handleSaveCachePolicy = async (event: FormEvent) => {
-    event.preventDefault();
-    setFeedback(null);
-
-    if (!selectedToolId) {
-      return;
+    if (q && !`${tool.slug} ${tool.description}`.toLowerCase().includes(q)) {
+      continue;
     }
 
-    const existingTool = tools.find((tool) => tool.id === selectedToolId);
-    const parsedTtl = Number.parseInt(ttlSeconds, 10);
+    const list = groups.get(tool.sourceId) ?? [];
 
-    if (!Number.isInteger(parsedTtl) || parsedTtl < 1 || parsedTtl > 86_400) {
-      setFeedback({ kind: "err", message: "TTL must be an integer between 1 and 86400 seconds." });
+    list.push(tool);
+    groups.set(tool.sourceId, list);
+    visibleCount += 1;
+  }
 
-      return;
-    }
+  const orderedGroups = [...groups.entries()].sort(([a], [b]) =>
+    (sourceById.get(a)?.name ?? a).localeCompare(sourceById.get(b)?.name ?? b),
+  );
 
-    let parsedStale: number | undefined;
-
-    if (cacheMode === "stale_while_revalidate") {
-      const candidate = Number.parseInt(staleSeconds, 10);
-
-      if (!Number.isInteger(candidate) || candidate < 0 || candidate > 86_400) {
-        setFeedback({
-          kind: "err",
-          message: "Stale window must be an integer between 0 and 86400 seconds.",
-        });
-
-        return;
-      }
-
-      parsedStale = candidate;
-    }
-
-    const tags = parseCommaTags(tagsInput);
-    const nextPolicy: ToolCachePolicy = {
-      mode: cacheMode,
-      ttlSeconds: parsedTtl,
-      allowBypass,
-    };
-
-    if (parsedStale !== undefined) {
-      nextPolicy.staleSeconds = parsedStale;
-    }
-
-    if (existingTool?.cachePolicy.maxPayloadBytes !== undefined) {
-      nextPolicy.maxPayloadBytes = existingTool.cachePolicy.maxPayloadBytes;
-    }
-
-    if (tags.length > 0) {
-      nextPolicy.tags = tags;
-    }
-
-    try {
-      await updateTool.mutateAsync({
-        id: selectedToolId,
-        cachePolicy: nextPolicy,
-      });
-      setFeedback({
-        kind: "ok",
-        message: "Updated Redis cache policy and invalidated stale entries.",
-      });
-      setSelectedToolId(null);
-    } catch (error) {
-      setFeedback({
-        kind: "err",
-        message: error instanceof Error ? error.message : "Failed to update cache policy.",
-      });
-    }
+  const setSourceFilter = (value: string) => {
+    void navigate({ to: "/tools", search: value ? { source: value } : {} });
   };
 
   const handleToggleTool = async (tool: ToolItem, enabled: boolean) => {
-    setFeedback(null);
-
     try {
       await updateTool.mutateAsync({ id: tool.id, enabled });
     } catch (error) {
-      setFeedback({
-        kind: "err",
-        message: error instanceof Error ? error.message : "Failed to toggle tool state.",
-      });
+      notify("error", "Could not update tool", errorMessage(error, "Unknown error"));
     }
   };
 
   const handlePurgeTool = async (tool: ToolItem) => {
-    setFeedback(null);
-
     try {
       const res = await invalidateToolCache.mutateAsync(tool.id);
 
-      setFeedback({
-        kind: "ok",
-        message: `Purged ${res.deleted} cached entries for ${tool.slug}.`,
-      });
+      notify("success", "Cache purged", `${res.deleted} entries removed for ${tool.slug}.`);
     } catch (error) {
-      setFeedback({
-        kind: "err",
-        message: error instanceof Error ? error.message : "Failed to purge tool cache.",
-      });
+      notify("error", "Could not purge cache", errorMessage(error, "Unknown error"));
     }
   };
 
   const handlePurgeTag = async (event: FormEvent) => {
     event.preventDefault();
-    setFeedback(null);
 
     const tag = purgeTag.trim();
 
@@ -167,215 +122,235 @@ export function ToolsPanel({ isAdmin }: { isAdmin: boolean }) {
     try {
       const res = await invalidateTagCache.mutateAsync(tag);
 
-      setFeedback({
-        kind: "ok",
-        message: `Purged ${res.deleted} cached entries for tag '${tag}'.`,
-      });
+      notify("success", "Cache purged", `${res.deleted} entries removed for tag '${tag}'.`);
       setPurgeTag("");
+      setPurgeOpen(false);
     } catch (error) {
-      setFeedback({
-        kind: "err",
-        message: error instanceof Error ? error.message : "Failed to purge tag cache.",
-      });
+      notify("error", "Could not purge tag", errorMessage(error, "Unknown error"));
     }
   };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">Tools &amp; Redis Cache</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Normalized catalog across all MCP servers and code plugins with per-tool cache policies.
-          </p>
-        </div>
-        <div className="w-64">
-          <Input
-            aria-label="Filter tools by slug or description"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Filter tools by slug or description..."
-          />
-        </div>
-      </div>
+      <PageHeader
+        title="Tools & cache"
+        description="One catalog of every tool across sources, with per-tool Redis cache policies."
+        actions={
+          isAdmin ? (
+            <Button variant="secondary" onClick={() => setPurgeOpen(true)}>
+              <IconDatabaseOff size={15} stroke={1.75} />
+              Purge by tag
+            </Button>
+          ) : null
+        }
+      />
 
       {queryError ? (
-        <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
-          Failed to load tools: {queryError instanceof Error ? queryError.message : "Unknown error"}
+        <Notice>Failed to load tools: {errorMessage(queryError, "Unknown error")}</Notice>
+      ) : null}
+
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative w-full sm:w-72">
+          <IconSearch
+            size={14}
+            stroke={1.75}
+            className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            aria-label="Filter tools by name or description"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Filter tools"
+            className="pl-8"
+          />
+        </div>
+        <div className="w-full sm:w-56">
+          <Select
+            aria-label="Filter by source"
+            value={sourceFilter}
+            onChange={(event) => setSourceFilter(event.target.value)}
+          >
+            <option value="">All sources</option>
+            {sources.map((source) => (
+              <option key={source.id} value={source.id}>
+                {source.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <span className="ml-auto font-mono text-xs text-muted-foreground tabular-nums">
+          {visibleCount} of {tools.length} tools
+        </span>
+      </div>
+
+      {isLoading ? (
+        <div className="space-y-3">
+          {["a", "b"].map((key) => (
+            <div key={key} className="h-40 animate-pulse rounded-lg border border-border bg-card" />
+          ))}
         </div>
       ) : null}
 
-      {feedback ? (
-        <div
-          className={`rounded-md border px-3.5 py-2.5 text-xs ${
-            feedback.kind === "ok"
-              ? "border-success/30 bg-success/10 text-success"
-              : "border-destructive/30 bg-destructive/10 text-destructive"
-          }`}
-        >
-          {feedback.message}
-        </div>
+      {!isLoading && !queryError && visibleCount === 0 ? (
+        <EmptyState
+          icon={IconTool}
+          title={tools.length === 0 ? "No tools discovered yet" : "No tools match"}
+          description={
+            tools.length === 0
+              ? "Tools appear here once a source is connected and synced."
+              : "Try another search or source filter."
+          }
+        />
       ) : null}
 
-      {isAdmin ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Purge Cache by Tag</CardTitle>
-            <CardDescription>
-              Invalidate all Redis tool results associated with a shared tag.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Form onSubmit={handlePurgeTag} className="flex max-w-md gap-2">
-              <Input
-                aria-label="Cache tag to purge"
-                value={purgeTag}
-                onChange={(event) => setPurgeTag(event.target.value)}
-                placeholder="e.g. github:issues"
-              />
-              <Button type="submit" variant="secondary" disabled={invalidateTagCache.isPending}>
-                <IconDatabaseOff size={15} stroke={1.75} />
-                <span>Purge Tag</span>
-              </Button>
-            </Form>
-          </CardContent>
-        </Card>
-      ) : null}
+      {!isLoading
+        ? orderedGroups.map(([sourceId, groupTools]) => (
+            <ToolGroup
+              key={sourceId}
+              source={sourceById.get(sourceId)}
+              tools={groupTools}
+              isAdmin={isAdmin}
+              togglePending={updateTool.isPending}
+              purgePending={invalidateToolCache.isPending}
+              onToggle={(tool, enabled) => void handleToggleTool(tool, enabled)}
+              onEdit={setEditingTool}
+              onPurge={(tool) => void handlePurgeTool(tool)}
+            />
+          ))
+        : null}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Canonical Tool Catalog ({filteredTools.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? <p className="text-xs text-muted-foreground">Loading tools...</p> : null}
-          {!isLoading && !queryError && filteredTools.length === 0 ? (
-            <p className="text-xs text-muted-foreground">No tools discovered yet.</p>
-          ) : null}
-          {!isLoading && filteredTools.length > 0 ? (
-            <div className="divide-y divide-border">
-              {filteredTools.map((tool) => {
-                const isEditing = selectedToolId === tool.id;
+      <CachePolicySheet tool={editingTool} onClose={() => setEditingTool(null)} />
 
-                return (
-                  <div key={tool.id} className="py-4 first:pt-0 last:pb-0">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-sm font-medium text-foreground">
-                            {tool.slug}
-                          </span>
-                          <Badge variant={tool.cachePolicy.mode === "off" ? "muted" : "success"}>
-                            cache: {tool.cachePolicy.mode}
-                            {tool.cachePolicy.mode !== "off"
-                              ? ` (${tool.cachePolicy.ttlSeconds}s)`
-                              : ""}
-                          </Badge>
-                          {tool.annotations.readOnlyHint ? (
-                            <Badge variant="default">read-only</Badge>
-                          ) : null}
-                        </div>
-                        <p className="text-xs text-muted-foreground">
-                          {tool.description || "No description"}
-                        </p>
-                        <p className="font-mono text-[11px] text-muted-foreground">
-                          schema: {tool.schemaHash.slice(0, 12)}
-                        </p>
-                      </div>
-
-                      {isAdmin ? (
-                        <div className="flex items-center gap-2.5">
-                          <Switch
-                            aria-label={`Enable or disable ${tool.slug}`}
-                            disabled={updateTool.isPending}
-                            checked={tool.enabled}
-                            onCheckedChange={(checked) => void handleToggleTool(tool, checked)}
-                          />
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            onClick={() =>
-                              isEditing ? setSelectedToolId(null) : startEditing(tool)
-                            }
-                          >
-                            {isEditing ? "Cancel" : "Cache Policy"}
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            aria-label={`Purge cached entries for ${tool.slug}`}
-                            disabled={invalidateToolCache.isPending}
-                            onClick={() => void handlePurgeTool(tool)}
-                          >
-                            <IconDatabaseOff size={15} stroke={1.75} />
-                          </Button>
-                        </div>
-                      ) : null}
-                    </div>
-
-                    {isEditing ? (
-                      <Form
-                        onSubmit={handleSaveCachePolicy}
-                        className="mt-4 grid gap-3 rounded-md border border-border bg-muted/40 p-4 md:grid-cols-5"
-                      >
-                        <Field label="Cache Mode">
-                          <Select
-                            value={cacheMode}
-                            onChange={(event) => setCacheMode(event.target.value as ToolCacheMode)}
-                          >
-                            <option value="off">Off</option>
-                            <option value="ttl">TTL</option>
-                            <option value="stale_while_revalidate">Stale-While-Revalidate</option>
-                          </Select>
-                        </Field>
-                        <Field label="TTL (seconds)">
-                          <Input
-                            type="number"
-                            min={1}
-                            max={86400}
-                            value={ttlSeconds}
-                            onChange={(event) => setTtlSeconds(event.target.value)}
-                          />
-                        </Field>
-                        {cacheMode === "stale_while_revalidate" ? (
-                          <Field label="Stale Window (seconds)">
-                            <Input
-                              type="number"
-                              min={0}
-                              max={86400}
-                              value={staleSeconds}
-                              onChange={(event) => setStaleSeconds(event.target.value)}
-                            />
-                          </Field>
-                        ) : null}
-                        <Field label="Tags (comma-separated)">
-                          <Input
-                            value={tagsInput}
-                            onChange={(event) => setTagsInput(event.target.value)}
-                            placeholder="github:issues"
-                          />
-                        </Field>
-                        <div className="flex flex-col justify-between gap-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs text-muted-foreground">Allow bypass</span>
-                            <Switch
-                              aria-label="Allow cache bypass"
-                              checked={allowBypass}
-                              onCheckedChange={setAllowBypass}
-                            />
-                          </div>
-                          <Button type="submit" size="sm" disabled={updateTool.isPending}>
-                            Save Policy
-                          </Button>
-                        </div>
-                      </Form>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          ) : null}
-        </CardContent>
-      </Card>
+      <Sheet
+        open={purgeOpen}
+        onOpenChange={setPurgeOpen}
+        title="Purge cache by tag"
+        description="Removes every cached result carrying this tag, across all tools."
+      >
+        <Form onSubmit={handlePurgeTag} className="space-y-4">
+          <Field label="Tag">
+            <Input
+              required
+              value={purgeTag}
+              onChange={(event) => setPurgeTag(event.target.value)}
+              placeholder="github:issues"
+              className="font-mono"
+            />
+          </Field>
+          <div className="flex justify-end gap-2 border-t border-border pt-4">
+            <Button type="button" variant="secondary" onClick={() => setPurgeOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="destructive" disabled={invalidateTagCache.isPending}>
+              Purge tag
+            </Button>
+          </div>
+        </Form>
+      </Sheet>
     </div>
+  );
+}
+
+interface ToolGroupProps {
+  source: SourceItem | undefined;
+  tools: ToolItem[];
+  isAdmin: boolean;
+  togglePending: boolean;
+  purgePending: boolean;
+  onToggle: (tool: ToolItem, enabled: boolean) => void;
+  onEdit: (tool: ToolItem) => void;
+  onPurge: (tool: ToolItem) => void;
+}
+
+function ToolGroup({
+  source,
+  tools,
+  isAdmin,
+  togglePending,
+  purgePending,
+  onToggle,
+  onEdit,
+  onPurge,
+}: ToolGroupProps) {
+  const name = source?.name ?? "Unknown source";
+  const slug = source?.slug ?? "unknown";
+  const hint = source?.config.kind === "mcp_remote" ? source.config.url : "";
+  const enabledCount = tools.filter((tool) => tool.enabled).length;
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center gap-3 border-b border-border bg-muted/40 px-4 py-2.5">
+        <span className="scale-75 -m-1.5">
+          <SourceMark slug={slug} name={name} hint={hint} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-foreground">{name}</p>
+        </div>
+        {source ? (
+          <span className="hidden truncate font-mono text-xs text-muted-foreground sm:block">
+            {describeSourceTarget(source.config)}
+          </span>
+        ) : null}
+        <Badge variant="muted">
+          {enabledCount}/{tools.length} on
+        </Badge>
+      </div>
+      <ul className="divide-y divide-border">
+        {tools.map((tool) => (
+          <li
+            key={tool.id}
+            className={`flex items-center gap-4 px-4 py-3 transition-colors hover:bg-accent/30 ${tool.enabled ? "" : "opacity-60"}`}
+          >
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-sm font-medium text-foreground">{tool.name}</span>
+                {tool.annotations.readOnlyHint ? <Badge variant="muted">read-only</Badge> : null}
+              </div>
+              <p className="line-clamp-1 text-xs text-muted-foreground">
+                {tool.description || "No description"}
+              </p>
+            </div>
+            <Badge
+              variant={tool.cachePolicy.mode === "off" ? "muted" : "default"}
+              className="hidden sm:inline-flex"
+            >
+              {cacheLabel(tool)}
+            </Badge>
+            {isAdmin ? (
+              <div className="flex items-center gap-1.5">
+                <Switch
+                  aria-label={`${tool.enabled ? "Disable" : "Enable"} ${tool.slug}`}
+                  disabled={togglePending}
+                  checked={tool.enabled}
+                  onCheckedChange={(checked) => onToggle(tool, checked)}
+                />
+                <Menu
+                  trigger={
+                    <Button variant="ghost" size="icon" aria-label={`Actions for ${tool.slug}`}>
+                      <IconDots size={15} stroke={1.75} />
+                    </Button>
+                  }
+                  items={[
+                    {
+                      key: "policy",
+                      label: "Edit cache policy",
+                      icon: <IconAdjustments size={14} stroke={1.75} />,
+                      onSelect: () => onEdit(tool),
+                    },
+                    {
+                      key: "purge",
+                      label: "Purge cached results",
+                      icon: <IconDatabaseOff size={14} stroke={1.75} />,
+                      onSelect: () => onPurge(tool),
+                      disabled: purgePending,
+                    },
+                  ]}
+                />
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
