@@ -1,19 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSession } from "@/modules/auth/hooks/use-session";
 import { UsersPanel } from "@/modules/users/components/users-panel";
+import { AdminRequired } from "@/modules/shell/components/admin-required";
 
-function UsersPage() {
+function Page() {
   const { user } = useSession();
 
   if (user?.role !== "admin") {
-    return (
-      <div className="rounded-md border border-border bg-card p-6 text-sm text-muted-foreground">
-        Admin access is required to manage workspace users.
-      </div>
-    );
+    return <AdminRequired what="manage workspace users" />;
   }
 
   return <UsersPanel />;
 }
 
-export const Route = createFileRoute("/users")({ component: UsersPage });
+export const Route = createFileRoute("/users")({ component: Page });
