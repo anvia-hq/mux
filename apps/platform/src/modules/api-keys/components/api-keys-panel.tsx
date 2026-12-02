@@ -1,22 +1,29 @@
-import { Badge } from "@mux/ui/badge";
+import { Badge, type BadgeVariant } from "@mux/ui/badge";
 import { Button } from "@mux/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@mux/ui/card";
+import { Card } from "@mux/ui/card";
+import { ConfirmDialog } from "@mux/ui/confirm-dialog";
 import { Field } from "@mux/ui/field";
 import { Form } from "@mux/ui/form";
 import { Input } from "@mux/ui/input";
 import { Select } from "@mux/ui/select";
-import { IconCheck, IconCopy, IconTrash } from "@tabler/icons-react";
+import { Sheet } from "@mux/ui/sheet";
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@mux/ui/table";
+import { notify } from "@mux/ui/toast";
+import { IconAlertTriangle, IconKey, IconPlus } from "@tabler/icons-react";
 import { useState, type FormEvent } from "react";
+import { errorMessage } from "@/lib/errors";
 import { formatTimestamp } from "@/lib/format";
 import { useEndpoints } from "@/modules/endpoints/hooks/use-endpoints";
+import { CopyButton } from "@/modules/shell/components/copy-button";
+import { EmptyState } from "@/modules/shell/components/empty-state";
+import { Notice } from "@/modules/shell/components/notice";
+import { PageHeader } from "@/modules/shell/components/page-header";
 import { useApiKeys } from "../hooks/use-api-keys";
 import type { ApiKeyItem } from "../types";
 
-const getKeyStatus = (
-  key: ApiKeyItem,
-): { label: string; variant: "destructive" | "warning" | "success" } => {
+const getKeyStatus = (key: ApiKeyItem): { label: string; variant: BadgeVariant } => {
   if (key.revokedAt) {
-    return { label: "revoked", variant: "destructive" };
+    return { label: "revoked", variant: "muted" };
   }
 
   if (key.expiresAt && new Date(key.expiresAt).getTime() <= Date.now()) {
@@ -29,11 +36,12 @@ const getKeyStatus = (
 export function ApiKeysPanel({ isAdmin }: { isAdmin: boolean }) {
   const { apiKeys, isLoading, error: queryError, createKey, revokeKey } = useApiKeys();
   const { endpoints } = useEndpoints(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [name, setName] = useState("");
   const [endpointId, setEndpointId] = useState("");
   const [revealedKey, setRevealedKey] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [pendingRevoke, setPendingRevoke] = useState<ApiKeyItem | null>(null);
 
   const selectedExists = endpoints.some((ep) => ep.id === endpointId);
   let effectiveEndpointId = "";
@@ -44,14 +52,31 @@ export function ApiKeysPanel({ isAdmin }: { isAdmin: boolean }) {
     effectiveEndpointId = endpoints[0]?.id ?? "";
   }
 
-  const endpointNameById = new Map(endpoints.map((ep) => [ep.id, ep.slug]));
+  const endpointSlugById = new Map(endpoints.map((ep) => [ep.id, ep.slug]));
   const memberHasNoEndpoints = !isAdmin && endpoints.length === 0;
+
+  let sheetDescription = "Members issue keys scoped to one endpoint.";
+
+  if (revealedKey) {
+    sheetDescription = "This is the only time the key is shown.";
+  } else if (isAdmin) {
+    sheetDescription = "Scope it to one endpoint, or leave it global.";
+  }
+
+  const closeSheet = () => {
+    setSheetOpen(false);
+    setRevealedKey(null);
+  };
+
+  const openSheet = () => {
+    setRevealedKey(null);
+    setFormError(null);
+    setSheetOpen(true);
+  };
 
   const handleCreate = async (event: FormEvent) => {
     event.preventDefault();
-    setErrorMsg(null);
-    setRevealedKey(null);
-    setCopied(false);
+    setFormError(null);
 
     try {
       const scopedEndpointId = effectiveEndpointId.length > 0 ? effectiveEndpointId : null;
@@ -68,81 +93,176 @@ export function ApiKeysPanel({ isAdmin }: { isAdmin: boolean }) {
       setName("");
       setRevealedKey(created.rawKey);
     } catch (error) {
-      setErrorMsg(error instanceof Error ? error.message : "Failed to create API key.");
+      setFormError(errorMessage(error, "Failed to create API key."));
     }
   };
 
-  const handleCopy = async () => {
-    if (!revealedKey) {
+  const handleRevoke = async () => {
+    if (!pendingRevoke) {
       return;
     }
 
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Clipboard unavailable in this browser context.");
-      }
-
-      await navigator.clipboard.writeText(revealedKey);
-      setCopied(true);
-    } catch (error) {
-      setErrorMsg(error instanceof Error ? error.message : "Failed to copy key to clipboard.");
-    }
-  };
-
-  const handleRevoke = async (id: string) => {
-    setErrorMsg(null);
+    const target = pendingRevoke;
 
     try {
-      await revokeKey.mutateAsync(id);
+      await revokeKey.mutateAsync(target.id);
+      setPendingRevoke(null);
+      notify("success", `Revoked ${target.name}`);
     } catch (error) {
-      setErrorMsg(error instanceof Error ? error.message : "Failed to revoke API key.");
+      notify("error", "Could not revoke key", errorMessage(error, "Unknown error"));
     }
   };
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">Gateway API Keys</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Issue bearer tokens for AI agents connecting to{" "}
-          <code className="font-mono">/mcp/:slug</code>.
-        </p>
-      </div>
+      <PageHeader
+        title="API keys"
+        description={
+          <>
+            Bearer tokens agents send to{" "}
+            <code className="font-mono text-foreground">/mcp/:slug</code>. Keys are hashed; the raw
+            value is shown once.
+          </>
+        }
+        actions={
+          <Button onClick={openSheet} disabled={memberHasNoEndpoints}>
+            <IconPlus size={15} stroke={2} />
+            Issue key
+          </Button>
+        }
+      />
 
       {queryError ? (
-        <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
-          Failed to load API keys:{" "}
-          {queryError instanceof Error ? queryError.message : "Unknown error"}
-        </div>
+        <Notice>Failed to load API keys: {errorMessage(queryError, "Unknown error")}</Notice>
       ) : null}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Create API Key</CardTitle>
-          <CardDescription>
-            {isAdmin
-              ? "Create global keys or keys scoped to a single virtual MCP endpoint."
-              : "Members can issue keys scoped to an existing virtual endpoint."}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Form onSubmit={handleCreate} className="grid gap-4 md:grid-cols-3">
-            <Field label="Key Name">
+      {memberHasNoEndpoints ? (
+        <Notice tone="info">
+          Members can only issue endpoint-scoped keys, and no endpoint exists yet.
+        </Notice>
+      ) : null}
+
+      {isLoading ? (
+        <div className="h-48 animate-pulse rounded-lg border border-border bg-card" />
+      ) : null}
+
+      {!isLoading && !queryError && apiKeys.length === 0 ? (
+        <EmptyState
+          icon={IconKey}
+          title="No keys issued"
+          description="Issue a key for each agent or machine so you can revoke them one at a time."
+        />
+      ) : null}
+
+      {!isLoading && apiKeys.length > 0 ? (
+        <Card className="overflow-hidden">
+          <Table>
+            <TableHead>
+              <tr>
+                <TableHeaderCell>Name</TableHeaderCell>
+                <TableHeaderCell>Key</TableHeaderCell>
+                <TableHeaderCell>Scope</TableHeaderCell>
+                <TableHeaderCell>Status</TableHeaderCell>
+                <TableHeaderCell>Last used</TableHeaderCell>
+                <TableHeaderCell>
+                  <span className="sr-only">Actions</span>
+                </TableHeaderCell>
+              </tr>
+            </TableHead>
+            <TableBody>
+              {apiKeys.map((key) => {
+                const status = getKeyStatus(key);
+
+                return (
+                  <TableRow key={key.id} className={key.revokedAt ? "opacity-55" : ""}>
+                    <TableCell className="font-medium text-foreground">{key.name}</TableCell>
+                    <TableCell>
+                      <code className="font-mono text-xs text-muted-foreground">
+                        {key.keyPrefix}…
+                      </code>
+                    </TableCell>
+                    <TableCell>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {key.endpointId
+                          ? `/mcp/${endpointSlugById.get(key.endpointId) ?? key.endpointId}`
+                          : "all endpoints"}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={status.variant} dot>
+                        {status.label}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-xs whitespace-nowrap text-muted-foreground">
+                      {formatTimestamp(key.lastUsedAt)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {key.revokedAt ? null : (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => setPendingRevoke(key)}
+                        >
+                          Revoke
+                        </Button>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </Card>
+      ) : null}
+
+      <Sheet
+        open={sheetOpen}
+        locked={revealedKey !== null}
+        onOpenChange={(next) => {
+          if (next) {
+            setSheetOpen(true);
+          } else {
+            closeSheet();
+          }
+        }}
+        title={revealedKey ? "Copy your key" : "Issue API key"}
+        description={sheetDescription}
+      >
+        {revealedKey ? (
+          <div className="space-y-4">
+            <div className="flex items-start gap-2.5 rounded-md border border-warning/25 bg-warning/[0.06] px-3 py-2.5 text-xs text-warning">
+              <IconAlertTriangle size={15} stroke={1.75} className="mt-px shrink-0" />
+              Store it in your agent's config or a secret manager now. Mux only keeps a hash.
+            </div>
+            <div className="flex items-center gap-2 rounded-md border border-border bg-card py-1 pr-1 pl-3">
+              <code className="min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-foreground">
+                {revealedKey}
+              </code>
+              <CopyButton value={revealedKey} label="Copy" variant="secondary" />
+            </div>
+            <div className="flex justify-end border-t border-border pt-4">
+              <Button onClick={closeSheet}>I've stored it</Button>
+            </div>
+          </div>
+        ) : (
+          <Form onSubmit={handleCreate} className="space-y-4">
+            {formError ? <Notice>{formError}</Notice> : null}
+            <Field label="Name" hint="Who or what uses it, e.g. Cursor on Ada's laptop">
               <Input
                 required
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="Cursor Local Agent"
+                placeholder="Cursor local agent"
               />
             </Field>
-            <Field label="Endpoint Scope">
+            <Field label="Endpoint scope">
               <Select
                 disabled={memberHasNoEndpoints}
                 value={effectiveEndpointId}
                 onChange={(event) => setEndpointId(event.target.value)}
               >
-                {isAdmin ? <option value="">Global (all endpoints)</option> : null}
-                {memberHasNoEndpoints ? <option value="">No endpoints available yet</option> : null}
+                {isAdmin ? <option value="">All endpoints (global)</option> : null}
                 {endpoints.map((ep) => (
                   <option key={ep.id} value={ep.id}>
                     /mcp/{ep.slug}
@@ -150,114 +270,31 @@ export function ApiKeysPanel({ isAdmin }: { isAdmin: boolean }) {
                 ))}
               </Select>
             </Field>
-            <div className="flex items-end">
-              <Button
-                type="submit"
-                disabled={createKey.isPending || memberHasNoEndpoints}
-                className="w-full"
-              >
-                Issue Key
+            <div className="flex justify-end gap-2 border-t border-border pt-4">
+              <Button type="button" variant="secondary" onClick={closeSheet}>
+                Cancel
+              </Button>
+              <Button type="submit" disabled={createKey.isPending || memberHasNoEndpoints}>
+                {createKey.isPending ? "Issuing..." : "Issue key"}
               </Button>
             </div>
           </Form>
+        )}
+      </Sheet>
 
-          {errorMsg ? <p className="text-xs text-destructive">{errorMsg}</p> : null}
-
-          {revealedKey ? (
-            <div className="rounded-md border border-success/30 bg-success/10 p-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-medium text-success">
-                  Copy this key now — it will not be shown again:
-                </p>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    setRevealedKey(null);
-                    setCopied(false);
-                  }}
-                >
-                  Dismiss
-                </Button>
-              </div>
-              <div className="mt-2 flex items-center gap-2">
-                <code className="flex-1 overflow-x-auto rounded bg-background px-2.5 py-1.5 font-mono text-xs text-foreground">
-                  {revealedKey}
-                </code>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => void handleCopy()}
-                >
-                  {copied ? (
-                    <IconCheck size={14} stroke={1.75} />
-                  ) : (
-                    <IconCopy size={14} stroke={1.75} />
-                  )}
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </Button>
-              </div>
-            </div>
-          ) : null}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Issued Keys ({apiKeys.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? <p className="text-xs text-muted-foreground">Loading API keys...</p> : null}
-          {!isLoading && !queryError && apiKeys.length === 0 ? (
-            <p className="text-xs text-muted-foreground">No API keys issued yet.</p>
-          ) : null}
-          {!isLoading && apiKeys.length > 0 ? (
-            <div className="divide-y divide-border">
-              {apiKeys.map((key) => {
-                const scopeLabel = key.endpointId
-                  ? `/mcp/${endpointNameById.get(key.endpointId) ?? key.endpointId}`
-                  : "global";
-                const status = getKeyStatus(key);
-
-                return (
-                  <div
-                    key={key.id}
-                    className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-foreground">{key.name}</span>
-                        <code className="font-mono text-xs text-muted-foreground">
-                          {key.keyPrefix}...
-                        </code>
-                        <Badge variant={status.variant}>{status.label}</Badge>
-                        <Badge variant="muted">{scopeLabel}</Badge>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground">
-                        Last used: {formatTimestamp(key.lastUsedAt)}
-                      </p>
-                    </div>
-                    {!key.revokedAt ? (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="destructive"
-                        disabled={revokeKey.isPending}
-                        onClick={() => void handleRevoke(key.id)}
-                      >
-                        <IconTrash size={14} stroke={1.75} />
-                        <span>Revoke</span>
-                      </Button>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          ) : null}
-        </CardContent>
-      </Card>
+      <ConfirmDialog
+        open={pendingRevoke !== null}
+        onOpenChange={(next) => {
+          if (!next) {
+            setPendingRevoke(null);
+          }
+        }}
+        title={`Revoke ${pendingRevoke?.name ?? "key"}?`}
+        description="Agents using this key are rejected immediately. This cannot be undone."
+        confirmLabel="Revoke key"
+        pending={revokeKey.isPending}
+        onConfirm={() => void handleRevoke()}
+      />
     </div>
   );
 }
