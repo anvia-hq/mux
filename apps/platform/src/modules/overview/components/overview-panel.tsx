@@ -11,6 +11,7 @@ import { CopyButton } from "@/modules/shell/components/copy-button";
 import { PageHeader } from "@/modules/shell/components/page-header";
 import { SourceMark } from "@/modules/sources/components/source-mark";
 import { useSources } from "@/modules/sources/hooks/use-sources";
+import { sourceIconUrl } from "@/modules/sources/source-meta";
 import { useTools } from "@/modules/tools/hooks/use-tools";
 
 const STATUS_DOT = {
@@ -245,6 +246,7 @@ export function OverviewPanel() {
                       slug={source.slug}
                       name={source.name}
                       hint={source.config.kind === "mcp_remote" ? source.config.url : ""}
+                      iconUrl={sourceIconUrl(source)}
                     />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm text-foreground">

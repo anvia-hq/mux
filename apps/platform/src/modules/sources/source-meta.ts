@@ -81,3 +81,11 @@ export const SOURCE_STATUS: Record<SourceItem["status"], { label: string; varian
     error: { label: "error", variant: "destructive" },
     disabled: { label: "disabled", variant: "muted" },
   };
+
+export const localPluginIconUrl = (directoryName: string): string =>
+  `/v1/sources/plugins/local/${encodeURIComponent(directoryName)}/icon`;
+
+export const sourceIconUrl = (source: SourceItem): string | null =>
+  source.config.kind === "plugin_code" && source.config.origin === "local"
+    ? localPluginIconUrl(source.config.directoryName)
+    : null;

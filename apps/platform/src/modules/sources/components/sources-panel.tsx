@@ -26,6 +26,7 @@ import { useSources } from "../hooks/use-sources";
 import {
   categoryOf,
   isSyncableSource,
+  localPluginIconUrl,
   SOURCE_CATEGORIES,
   type SourceCategory,
 } from "../source-meta";
@@ -33,6 +34,7 @@ import type { LocalPluginItem, SourceItem } from "../types";
 import { AddSourceSheet, type AddSourceTab } from "./add-source-sheet";
 import { GhostCard, SourceCard } from "./source-card";
 import { SourceDetailSheet } from "./source-detail-sheet";
+import { SourceMark } from "./source-mark";
 
 type Filter = "all" | SourceCategory;
 
@@ -391,7 +393,7 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                         {category.description}
                       </p>
                     </div>
-                    {items.length === 0 && extras.length === 0 && !ghost ? (
+                    {items.length === 0 && !ghost && extras.length === 0 ? (
                       <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-xs text-muted-foreground">
                         {normalizedQuery ? "No sources match your search." : "Nothing here yet."}
                       </p>
@@ -409,19 +411,38 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                             }}
                           />
                         ))}
-                        {extras.map((plugin) => (
-                          <GhostCard
-                            key={plugin.directoryName}
-                            icon={<IconCode size={18} stroke={1.6} />}
-                            title={plugin.name}
-                            subtitle={`plugins/${plugin.directoryName} · ${plugin.toolCount} tools · not registered`}
-                            actionLabel={`Register local plugin ${plugin.directoryName}`}
-                            onClick={() => openAdd("local", plugin.directoryName)}
-                          />
-                        ))}
                         {ghost}
                       </div>
                     )}
+                    {extras.length > 0 ? (
+                      <div className="space-y-2.5 pt-2">
+                        <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
+                          Available in plugins/ · {extras.length}
+                        </p>
+                        <div className={GRID}>
+                          {extras.map((plugin) => (
+                            <GhostCard
+                              key={plugin.directoryName}
+                              icon={<IconCode size={18} stroke={1.6} />}
+                              mark={
+                                plugin.hasIcon ? (
+                                  <SourceMark
+                                    slug={plugin.directoryName}
+                                    name={plugin.name}
+                                    iconUrl={localPluginIconUrl(plugin.directoryName)}
+                                    muted
+                                  />
+                                ) : undefined
+                              }
+                              title={plugin.name}
+                              subtitle={`plugins/${plugin.directoryName} · ${plugin.toolCount} tools`}
+                              actionLabel={`Register local plugin ${plugin.directoryName}`}
+                              onClick={() => openAdd("local", plugin.directoryName)}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
                   </section>
                 );
               })

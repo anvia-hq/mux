@@ -8,7 +8,12 @@ import { formatTimestamp } from "@/lib/format";
 import { CopyButton } from "@/modules/shell/components/copy-button";
 import { Notice } from "@/modules/shell/components/notice";
 import type { ToolItem } from "@/modules/tools/types";
-import { describeSourceConfig, isSyncableSource, SOURCE_STATUS } from "../source-meta";
+import {
+  describeSourceConfig,
+  isSyncableSource,
+  SOURCE_STATUS,
+  sourceIconUrl,
+} from "../source-meta";
 import type { SourceItem } from "../types";
 import { SourceMark } from "./source-mark";
 
@@ -104,7 +109,13 @@ export function SourceDetailSheet({
     >
       <div className="space-y-6">
         <div className="flex items-center gap-3">
-          <SourceMark slug={source.slug} name={source.name} hint={hint} size="lg" />
+          <SourceMark
+            slug={source.slug}
+            name={source.name}
+            hint={hint}
+            iconUrl={sourceIconUrl(source)}
+            size="lg"
+          />
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant={status.variant} dot>
               {status.label}

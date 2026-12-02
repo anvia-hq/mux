@@ -30,6 +30,7 @@ import {
   IconBrandZoom,
   type Icon,
 } from "@tabler/icons-react";
+import { useState } from "react";
 
 const BRANDS: ReadonlyArray<{ match: string; icon: Icon }> = [
   { match: "github", icon: IconBrandGithub },
@@ -82,13 +83,36 @@ interface SourceMarkProps {
   slug: string;
   name: string;
   hint?: string;
+  iconUrl?: string | null;
   size?: "md" | "lg";
+  muted?: boolean;
 }
 
-export function SourceMark({ slug, name, hint = "", size = "md" }: SourceMarkProps) {
+export function SourceMark({
+  slug,
+  name,
+  hint = "",
+  iconUrl = null,
+  size = "md",
+  muted = false,
+}: SourceMarkProps) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const haystack = `${slug} ${name} ${hint}`.toLowerCase();
   const brand = BRANDS.find((entry) => haystack.includes(entry.match));
   const box = size === "lg" ? "size-11" : "size-10";
+
+  if (iconUrl && failedUrl !== iconUrl) {
+    return (
+      <img
+        src={iconUrl}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailedUrl(iconUrl)}
+        className={`${box} shrink-0 rounded-md object-contain transition-[filter,opacity] duration-300 ${muted ? "opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0" : ""}`}
+      />
+    );
+  }
 
   if (brand) {
     const BrandIcon = brand.icon;

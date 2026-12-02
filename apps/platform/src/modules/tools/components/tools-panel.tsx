@@ -24,7 +24,7 @@ import { Notice } from "@/modules/shell/components/notice";
 import { PageHeader } from "@/modules/shell/components/page-header";
 import { SourceMark } from "@/modules/sources/components/source-mark";
 import { useSources } from "@/modules/sources/hooks/use-sources";
-import { describeSourceTarget } from "@/modules/sources/source-meta";
+import { describeSourceTarget, sourceIconUrl } from "@/modules/sources/source-meta";
 import type { SourceItem } from "@/modules/sources/types";
 import { useTools } from "../hooks/use-tools";
 import type { ToolItem } from "../types";
@@ -281,7 +281,12 @@ function ToolGroup({
     <Card className="overflow-hidden">
       <div className="flex items-center gap-3 border-b border-border bg-muted/40 px-4 py-2.5">
         <span className="scale-75 -m-1.5">
-          <SourceMark slug={slug} name={name} hint={hint} />
+          <SourceMark
+            slug={slug}
+            name={name}
+            hint={hint}
+            iconUrl={source ? sourceIconUrl(source) : null}
+          />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium text-foreground">{name}</p>

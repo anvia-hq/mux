@@ -19,6 +19,7 @@ import { Notice } from "@/modules/shell/components/notice";
 import { PageHeader } from "@/modules/shell/components/page-header";
 import { SourceMark } from "@/modules/sources/components/source-mark";
 import { useSources } from "@/modules/sources/hooks/use-sources";
+import { sourceIconUrl } from "@/modules/sources/source-meta";
 import { useTools } from "@/modules/tools/hooks/use-tools";
 import type { ToolItem } from "@/modules/tools/types";
 import { useEndpoints } from "../hooks/use-endpoints";
@@ -431,7 +432,11 @@ export function EndpointsPanel({ isAdmin }: { isAdmin: boolean }) {
                         <div key={sourceId}>
                           <div className="flex items-center gap-2 border-y border-border bg-muted/40 px-4 py-1.5 first:border-t-0">
                             <span className="-m-2 scale-[0.6]">
-                              <SourceMark slug={source?.slug ?? sourceId} name={groupName} />
+                              <SourceMark
+                                slug={source?.slug ?? sourceId}
+                                name={groupName}
+                                iconUrl={source ? sourceIconUrl(source) : null}
+                              />
                             </span>
                             <span className="text-xs font-medium text-foreground">{groupName}</span>
                           </div>

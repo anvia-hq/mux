@@ -22,6 +22,7 @@ export interface LocalPluginItem {
   entry: string;
   requiredSecrets: string[];
   toolCount: number;
+  hasIcon: boolean;
 }
 
 export interface RegisterMcpInput {
