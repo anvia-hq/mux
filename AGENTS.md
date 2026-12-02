@@ -80,4 +80,10 @@ Run the full verification suite before committing or finishing a task:
 bun run fmt && bun run lint && bun run typecheck && bun run test && bun run build
 ```
 
+Repository integration tests that need a real database (for example `apps/api/src/modules/skills/repository.integration.test.ts`) are skipped unless `MUX_TEST_DATABASE_URL` points at a disposable, migrated Postgres database:
+
+```bash
+MUX_TEST_DATABASE_URL=postgres://postgres@localhost:5432/mux_test bun --filter @mux/api test
+```
+
 Note: Do not commit `.changes-verification-receipt.json` or `.env`.
