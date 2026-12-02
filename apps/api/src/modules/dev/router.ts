@@ -5,7 +5,7 @@ export interface DevRouterDeps {
 }
 
 export const createDevRouter = (deps: DevRouterDeps) => {
-  const router = new Elysia({ name: "mux-dev-router" });
+  const router = new Elysia({ name: "alphax-dev-router" });
   const { devLogin } = deps;
 
   if (!devLogin) {

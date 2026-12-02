@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Instructions and repository conventions for AI coding agents working in **Mux**.
+Instructions and repository conventions for AI coding agents working in **alphax**.
 
 ## Repository Overview
 
-Mux is a Bun TypeScript monorepo implementing a single-workspace MCP & Code Plugin Gateway with Redis tool caching, Better Auth RBAC (`admin` / `member`), and a React dashboard.
+alphax is a Bun TypeScript monorepo implementing a single-workspace MCP & Code Plugin Gateway with Redis tool caching, Better Auth RBAC (`admin` / `member`), and a React dashboard.
 
 - `apps/api` (`@mux/api`) — Elysia HTTP API, Better Auth integration, control-plane routes (`/v1/*`), and Streamable HTTP MCP gateway (`/mcp/:slug`).
 - `apps/platform` (`@mux/platform`) — Vite + React + TanStack Router + TanStack Query + Tailwind v4 frontend dashboard.

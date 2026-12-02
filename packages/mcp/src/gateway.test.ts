@@ -122,14 +122,18 @@ describe("handleMcpJsonRpcRequest", () => {
       listed.body as { result: { tools: Array<{ name: string }> } }
     ).result.tools.map((t) => t.name);
 
-    expect(metaNames).toEqual(["mux__search_tools", "mux__describe_tool", "mux__execute_tool"]);
+    expect(metaNames).toEqual([
+      "alphax__search_tools",
+      "alphax__describe_tool",
+      "alphax__execute_tool",
+    ]);
 
     const searchAll = await handleMcpJsonRpcRequest(
       {
         jsonrpc: "2.0",
         id: 2,
         method: "tools/call",
-        params: { name: "mux__search_tools", arguments: {} },
+        params: { name: "alphax__search_tools", arguments: {} },
       },
       context,
     );
@@ -145,7 +149,7 @@ describe("handleMcpJsonRpcRequest", () => {
         id: 4,
         method: "tools/call",
         params: {
-          name: "mux__execute_tool",
+          name: "alphax__execute_tool",
           arguments: { slug: "stripe__get_customer", arguments: { email: "a@b.c" } },
           _meta: { bypassCache: true },
         },

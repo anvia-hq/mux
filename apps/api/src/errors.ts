@@ -49,7 +49,7 @@ export class UnavailableError extends DomainError {
 }
 
 export const createErrorPlugin = (onUnexpectedError?: (error: unknown) => void) =>
-  new Elysia({ name: "mux-errors" }).onError({ as: "global" }, ({ code, error, set }) => {
+  new Elysia({ name: "alphax-errors" }).onError({ as: "global" }, ({ code, error, set }) => {
     if (error instanceof DomainError) {
       set.status = error.statusCode;
 

@@ -1,4 +1,4 @@
-export function MuxMark({ size = 22 }: { size?: number }) {
+export function AlphaxMark({ size = 22 }: { size?: number }) {
   return (
     <svg
       width={size}

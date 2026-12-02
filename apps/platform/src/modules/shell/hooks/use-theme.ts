@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
 
-const STORAGE_KEY = "mux-theme";
+const STORAGE_KEY = "alphax-theme";
 const listeners = new Set<() => void>();
 
 const readTheme = (): Theme =>

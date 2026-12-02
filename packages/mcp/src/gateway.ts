@@ -40,7 +40,7 @@ const executeRouterToolArgsSchema = z.object({
 
 const ROUTER_META_TOOLS = [
   {
-    name: "mux__search_tools",
+    name: "alphax__search_tools",
     description: "Search available tools on this endpoint by keyword.",
     inputSchema: {
       type: "object",
@@ -59,14 +59,14 @@ const ROUTER_META_TOOLS = [
     },
   },
   {
-    name: "mux__describe_tool",
+    name: "alphax__describe_tool",
     description: "Inspect the full JSON Schema and metadata for a specific tool slug.",
     inputSchema: {
       type: "object",
       properties: {
         slug: {
           type: "string",
-          description: "Canonical tool slug returned by mux__search_tools.",
+          description: "Canonical tool slug returned by alphax__search_tools.",
         },
       },
       required: ["slug"],
@@ -78,7 +78,7 @@ const ROUTER_META_TOOLS = [
     },
   },
   {
-    name: "mux__execute_tool",
+    name: "alphax__execute_tool",
     description: "Execute any enabled tool on this endpoint by slug.",
     inputSchema: {
       type: "object",
@@ -200,11 +200,11 @@ const handleRouterMetaCall = async (
   metaBypassCache: boolean,
   context: McpGatewayContext,
 ): Promise<McpGatewayHttpResult> => {
-  if (toolName === "mux__search_tools") {
+  if (toolName === "alphax__search_tools") {
     const parsed = searchToolsArgsSchema.safeParse(rawArgs);
 
     if (!parsed.success) {
-      return errorResponse(id, -32602, "Invalid arguments for mux__search_tools.");
+      return errorResponse(id, -32602, "Invalid arguments for alphax__search_tools.");
     }
 
     const matches = searchTools(context.tools, parsed.data.query, parsed.data.limit);
@@ -215,11 +215,11 @@ const handleRouterMetaCall = async (
     });
   }
 
-  if (toolName === "mux__describe_tool") {
+  if (toolName === "alphax__describe_tool") {
     const parsed = describeToolArgsSchema.safeParse(rawArgs);
 
     if (!parsed.success) {
-      return errorResponse(id, -32602, "Invalid arguments for mux__describe_tool.");
+      return errorResponse(id, -32602, "Invalid arguments for alphax__describe_tool.");
     }
 
     const tool = context.tools.find((item) => item.slug === parsed.data.slug);
@@ -245,11 +245,11 @@ const handleRouterMetaCall = async (
     });
   }
 
-  if (toolName === "mux__execute_tool") {
+  if (toolName === "alphax__execute_tool") {
     const parsed = executeRouterToolArgsSchema.safeParse(rawArgs);
 
     if (!parsed.success) {
-      return errorResponse(id, -32602, "Invalid arguments for mux__execute_tool.");
+      return errorResponse(id, -32602, "Invalid arguments for alphax__execute_tool.");
     }
 
     return safeExecuteTool(id, context, {
@@ -289,7 +289,7 @@ export const handleMcpJsonRpcRequest = async (
         },
       },
       serverInfo: {
-        name: `mux-${context.endpointSlug}`,
+        name: `alphax-${context.endpointSlug}`,
         version: "0.1.0",
       },
     });

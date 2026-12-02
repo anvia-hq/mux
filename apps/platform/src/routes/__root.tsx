@@ -6,7 +6,7 @@ import { errorMessage } from "@/lib/errors";
 import { AuthScreen } from "@/modules/auth/components/auth-screen";
 import { useSession } from "@/modules/auth/hooks/use-session";
 import { AppShell } from "@/modules/shell/components/app-shell";
-import { MuxMark } from "@/modules/shell/components/mux-mark";
+import { AlphaxMark } from "@/modules/shell/components/alphax-mark";
 
 function RootContent() {
   const { user, isLoading, error, refetch, signOut } = useSession();
@@ -16,7 +16,7 @@ function RootContent() {
       <div className="flex min-h-dvh items-center justify-center bg-background">
         <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
           <span className="animate-pulse">
-            <MuxMark />
+            <AlphaxMark />
           </span>
           Loading workspace...
         </div>
@@ -27,9 +27,9 @@ function RootContent() {
   if (error) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-background p-6 text-center">
-        <MuxMark size={32} />
+        <AlphaxMark size={32} />
         <div className="space-y-1">
-          <p className="text-sm font-medium text-foreground">Can't reach the Mux API</p>
+          <p className="text-sm font-medium text-foreground">Can't reach the alphax API</p>
           <p className="max-w-sm font-mono text-xs text-muted-foreground">
             {errorMessage(error, "Unknown error")}
           </p>

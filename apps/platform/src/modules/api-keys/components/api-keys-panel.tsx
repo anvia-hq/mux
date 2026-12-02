@@ -233,7 +233,7 @@ export function ApiKeysPanel({ isAdmin }: { isAdmin: boolean }) {
           <div className="space-y-4">
             <div className="flex items-start gap-2.5 rounded-md border border-warning/25 bg-warning/[0.06] px-3 py-2.5 text-xs text-warning">
               <IconAlertTriangle size={15} stroke={1.75} className="mt-px shrink-0" />
-              Store it in your agent's config or a secret manager now. Mux only keeps a hash.
+              Store it in your agent's config or a secret manager now. alphax only keeps a hash.
             </div>
             <div className="flex items-center gap-2 rounded-md border border-border bg-card py-1 pr-1 pl-3">
               <code className="min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-foreground">

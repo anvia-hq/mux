@@ -384,7 +384,7 @@ export const createUpstreamMcpClient = (
         protocolVersion: MCP_PROTOCOL_VERSION,
         capabilities: {},
         clientInfo: {
-          name: "mux-client",
+          name: "alphax-client",
           version: "0.1.0",
         },
       },

@@ -3,7 +3,7 @@ import { Field } from "@mux/ui/field";
 import { Form } from "@mux/ui/form";
 import { Input } from "@mux/ui/input";
 import { useState, type FormEvent } from "react";
-import { MuxMark } from "@/modules/shell/components/mux-mark";
+import { AlphaxMark } from "@/modules/shell/components/alphax-mark";
 import { Notice } from "@/modules/shell/components/notice";
 import { ThemeToggle } from "@/modules/shell/components/theme-toggle";
 import { useSession } from "../hooks/use-session";
@@ -44,15 +44,15 @@ export function AuthScreen() {
     <div className="grid min-h-dvh bg-background lg:grid-cols-[1fr_1.1fr]">
       <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-border bg-sidebar p-10 lg:flex">
         <div className="relative flex items-center gap-2.5">
-          <MuxMark size={26} />
-          <span className="font-mono text-sm font-semibold tracking-tight">mux</span>
+          <AlphaxMark size={26} />
+          <span className="font-mono text-sm font-semibold tracking-tight">alphax</span>
         </div>
         <div className="relative max-w-md space-y-6">
           <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground">
             One MCP endpoint for every tool your agents use.
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Mux merges remote MCP servers and sandboxed code plugins into one catalog, caches
+            alphax merges remote MCP servers and sandboxed code plugins into one catalog, caches
             results in Redis, and serves scoped endpoints behind revocable API keys.
           </p>
           <pre className="rounded-lg border border-border bg-background/80 p-4 font-mono text-xs leading-relaxed text-muted-foreground backdrop-blur">
@@ -71,7 +71,7 @@ export function AuthScreen() {
         <div className="w-full max-w-sm space-y-7">
           <div className="space-y-2">
             <div className="mb-5 lg:hidden">
-              <MuxMark size={28} />
+              <AlphaxMark size={28} />
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-foreground">
               {isSignIn ? "Sign in to your workspace" : "Create your account"}

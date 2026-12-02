@@ -21,7 +21,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import type { SessionUser } from "@/modules/auth/types";
 import { useTheme } from "../hooks/use-theme";
-import { MuxMark } from "./mux-mark";
+import { AlphaxMark } from "./alphax-mark";
 import { ThemeToggle } from "./theme-toggle";
 
 interface AppShellProps {
@@ -181,8 +181,8 @@ export function AppShell({ user, onSignOut, isSigningOut, children }: AppShellPr
     <div className="flex min-h-dvh bg-background text-foreground">
       <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-border bg-sidebar lg:flex">
         <div className="flex h-12 items-center gap-2 px-4">
-          <MuxMark />
-          <span className="font-mono text-sm font-semibold tracking-tight">mux</span>
+          <AlphaxMark />
+          <span className="font-mono text-sm font-semibold tracking-tight">alphax</span>
           <ThemeToggle className="-mr-1.5 ml-auto" />
         </div>
         <div className="flex-1 overflow-y-auto px-2 pt-3 pb-4">
@@ -203,7 +203,7 @@ export function AppShell({ user, onSignOut, isSigningOut, children }: AppShellPr
           >
             <IconMenu2 size={18} stroke={1.75} />
           </Button>
-          <MuxMark />
+          <AlphaxMark />
           <CurrentPageLabel />
           <ThemeToggle className="ml-auto size-9" />
         </header>
@@ -219,7 +219,7 @@ export function AppShell({ user, onSignOut, isSigningOut, children }: AppShellPr
         </main>
       </div>
 
-      <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} title="mux">
+      <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen} title="alphax">
         <div className="flex h-full flex-col gap-6">
           <NavList isAdmin={isAdmin} onNavigate={() => setMobileNavOpen(false)} />
           <div className="mt-auto border-t border-border pt-3">{userMenu}</div>

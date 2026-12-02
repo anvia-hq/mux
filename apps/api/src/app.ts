@@ -42,7 +42,7 @@ export interface AppDeps {
 }
 
 export const createApp = (deps: AppDeps) =>
-  new Elysia({ name: "mux-api" })
+  new Elysia({ name: "alphax-api" })
     .use(
       cors({
         origin: deps.corsOrigins,
@@ -52,7 +52,7 @@ export const createApp = (deps: AppDeps) =>
       }),
     )
     .use(deps.onUnexpectedError ? createErrorPlugin(deps.onUnexpectedError) : errorPlugin)
-    .get("/", () => ({ name: "mux-api" }))
+    .get("/", () => ({ name: "alphax-api" }))
     .get("/health", () => ({ ok: true }))
     .all("/api/auth/*", ({ request }) => deps.authHandler(request))
     .use(createDevRouter({ devLogin: deps.devLogin }))

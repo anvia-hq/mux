@@ -126,7 +126,7 @@ export function OverviewPanel() {
   const snippet = JSON.stringify(
     {
       mcpServers: {
-        [snippetEndpoint?.slug ?? "mux"]: {
+        [snippetEndpoint?.slug ?? "alphax"]: {
           url: `${window.location.origin}/mcp/${snippetEndpoint?.slug ?? "<endpoint-slug>"}`,
           headers: { Authorization: "Bearer ax_live_..." },
         },

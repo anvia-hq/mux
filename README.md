@@ -1,6 +1,6 @@
-# Mux
+# alphax
 
-**Mux** is a self-hosted **MCP & Code Plugin Gateway** with two-layer Redis tool caching, Better Auth RBAC (`admin` / `member`), scoped Bearer API keys, and a management dashboard.
+**alphax** is a self-hosted **MCP & Code Plugin Gateway** with two-layer Redis tool caching, Better Auth RBAC (`admin` / `member`), scoped Bearer API keys, and a management dashboard.
 
 Register external remote MCP servers or drop in `manifest.json` TypeScript/JavaScript code plugins, configure per-tool caching policies, bind curated tool sets to `/mcp/:slug` endpoints, and expose them cleanly to any MCP client or AI agent.
 
