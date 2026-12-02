@@ -17,6 +17,7 @@
         "@mux/db": "workspace:*",
         "@mux/mcp": "workspace:*",
         "@mux/plugins": "workspace:*",
+        "@mux/skills": "workspace:*",
         "better-auth": "latest",
         "drizzle-orm": "latest",
         "elysia": "latest",
