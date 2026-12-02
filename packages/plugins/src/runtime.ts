@@ -20,6 +20,7 @@ import type {
   PluginRuntime,
   PluginRuntimeOptions,
   UploadedPluginFile,
+  PluginIcon,
 } from "./types";
 
 const DEFAULT_MAX_BUNDLE_BYTES = 1024 * 1024;
@@ -118,6 +119,16 @@ const collectLocalPluginFiles = async (
   return collected;
 };
 
+const MAX_ICON_BYTES = 256 * 1024;
+
+const ICON_CONTENT_TYPES: Record<string, string> = {
+  svg: "image/svg+xml",
+  png: "image/png",
+  webp: "image/webp",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+};
+
 export const createPluginRuntime = (options: PluginRuntimeOptions): PluginRuntime => {
   const localPluginsRoot = resolve(options.localPluginsRoot);
   const uploadedPluginsRoot = resolve(options.uploadedPluginsRoot);
@@ -150,6 +161,37 @@ export const createPluginRuntime = (options: PluginRuntimeOptions): PluginRuntim
     } catch (error) {
       throw formatManifestError(error);
     }
+  };
+
+  const readLocalPluginIcon = async (directoryName: string): Promise<PluginIcon | null> => {
+    if (!isSafePluginSlug(directoryName)) {
+      throw new PluginValidationError(`Invalid local plugin directory name '${directoryName}'.`);
+    }
+
+    const realPluginDir = await resolveExistingPathWithinRoot(localPluginsRoot, directoryName);
+    const manifestPath = await resolveExistingPathWithinRoot(realPluginDir, "manifest.json");
+    const manifest = parsePluginManifest(JSON.parse(await readFile(manifestPath, "utf8")));
+
+    if (!manifest.icon) {
+      return null;
+    }
+
+    const relativeIcon = manifest.icon.startsWith("./") ? manifest.icon.slice(2) : manifest.icon;
+    const extension = relativeIcon.slice(relativeIcon.lastIndexOf(".") + 1).toLowerCase();
+    const contentType = ICON_CONTENT_TYPES[extension];
+
+    if (!contentType) {
+      return null;
+    }
+
+    const iconPath = await resolveExistingPathWithinRoot(realPluginDir, relativeIcon);
+    const info = await lstat(iconPath);
+
+    if (!info.isFile() || info.size > MAX_ICON_BYTES) {
+      throw new PluginValidationError(`Plugin icon for '${directoryName}' is not a small file.`);
+    }
+
+    return { bytes: new Uint8Array(await readFile(iconPath)), contentType };
   };
 
   const listLocalPlugins = async (): Promise<LoadedPlugin[]> => {
@@ -326,6 +368,7 @@ export const createPluginRuntime = (options: PluginRuntimeOptions): PluginRuntim
   return {
     loadLocalPlugin,
     listLocalPlugins,
+    readLocalPluginIcon,
     installUploadedPlugin,
     removeUploadedPlugin,
     executeTool,

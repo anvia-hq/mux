@@ -45,6 +45,10 @@ export const sourceIdParamSchema = z.object({
   id: z.uuid(),
 });
 
+export const localPluginDirectoryParamSchema = z.object({
+  directoryName: z.string().min(1).max(64),
+});
+
 export const createMcpSourceBodySchema = z.object({
   slug: z
     .string()

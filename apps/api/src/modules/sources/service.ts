@@ -16,6 +16,7 @@ import type {
   CreateMcpSourceResult,
   CreateSkillsSourceInput,
   DiscoverableLocalPlugin,
+  LocalPluginIcon,
   PublicToolSource,
   RegisterLocalPluginInput,
   RegisterPluginResult,
@@ -392,7 +393,24 @@ export const createSourcesService = ({
         entry: item.manifest.entry,
         requiredSecrets: item.manifest.secrets,
         toolCount: item.manifest.tools.length,
+        hasIcon: item.manifest.icon !== undefined,
       }));
+    },
+
+    getLocalPluginIcon: async (directoryName: string): Promise<LocalPluginIcon> => {
+      let icon: LocalPluginIcon | null = null;
+
+      try {
+        icon = await pluginRuntime.readLocalPluginIcon(directoryName);
+      } catch {
+        icon = null;
+      }
+
+      if (!icon) {
+        throw new NotFoundError("Plugin icon not found.");
+      }
+
+      return icon;
     },
 
     createMcpSource: async (

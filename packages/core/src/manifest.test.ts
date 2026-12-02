@@ -28,6 +28,22 @@ const createValidManifest = () => ({
 });
 
 describe("parsePluginManifest", () => {
+  test("accepts a safe relative icon path and rejects unsafe ones", () => {
+    expect(parsePluginManifest({ ...createValidManifest(), icon: "./assets/icon.svg" }).icon).toBe(
+      "./assets/icon.svg",
+    );
+
+    for (const icon of [
+      "../icon.svg",
+      "/etc/icon.png",
+      ".hidden/icon.svg",
+      "icon.html",
+      "a//b.png",
+    ]) {
+      expect(() => parsePluginManifest({ ...createValidManifest(), icon })).toThrow();
+    }
+  });
+
   test("parses valid manifest and applies safe defaults", () => {
     const parsed = parsePluginManifest(createValidManifest());
 

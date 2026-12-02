@@ -1,6 +1,6 @@
-import { mkdtemp, mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { afterEach, describe, expect, test } from "bun:test";
 import { createTestHarness } from "./testing/test-app";
 
@@ -296,31 +296,115 @@ describe("Code plugin sources (local + uploaded) over unified /mcp/:slug gateway
     await expect(stat(join(uploadedRoot, "greeter"))).rejects.toThrow();
   });
 
-  test("discovers and executes built-in example-utils plugin from repo plugins directory", async () => {
-    const repoPluginsDir = resolve(import.meta.dir, "../../../plugins");
-    const harness = createTestHarness({ localPluginsRoot: repoPluginsDir });
+  test("discovers, serves the icon of, registers and executes a local plugin", async () => {
+    const tempRoot = await mkdtemp(join(tmpdir(), "mux-api-plugins-"));
+
+    tempDirs.push(tempRoot);
+
+    const localRoot = join(tempRoot, "local");
+    const slugDir = join(localRoot, "slugger");
+    const plainDir = join(localRoot, "plain");
+    const escapeDir = join(localRoot, "escaper");
+    const toolManifest = {
+      version: "1.0.0",
+      entry: "./index.ts",
+      tools: [
+        {
+          name: "slugify",
+          description: "Convert text into a URL-safe slug",
+          handler: "slugifyText",
+          readOnly: true,
+          inputSchema: {
+            type: "object",
+            required: ["text"],
+            properties: { text: { type: "string" } },
+          },
+        },
+      ],
+    };
+    const handler =
+      'export const slugifyText = ({ text }: { text: string }) => ({ slug: text.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") });\n';
+
+    for (const dir of [slugDir, plainDir, escapeDir]) {
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, "index.ts"), handler);
+    }
+
+    await writeFile(
+      join(slugDir, "manifest.json"),
+      JSON.stringify({ name: "slugger", icon: "./icon.svg", ...toolManifest }),
+    );
+    await writeFile(
+      join(slugDir, "icon.svg"),
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>',
+    );
+    await writeFile(
+      join(plainDir, "manifest.json"),
+      JSON.stringify({ name: "plain", ...toolManifest }),
+    );
+    await writeFile(
+      join(escapeDir, "manifest.json"),
+      JSON.stringify({ name: "escaper", icon: "icon.svg", ...toolManifest }),
+    );
+    await writeFile(join(tempRoot, "outside.svg"), "<svg/>");
+    await symlink(join(tempRoot, "outside.svg"), join(escapeDir, "icon.svg"));
+
+    const harness = createTestHarness({ localPluginsRoot: localRoot });
     const admin = harness.seedUser({
       id: "admin-ex",
       email: "admin@mux.dev",
       name: "Admin",
       role: "admin",
     });
+    const member = harness.seedUser({
+      id: "member-ex",
+      email: "member@mux.dev",
+      name: "Member",
+      role: "member",
+    });
 
     const localList = (
       await (await harness.request("/v1/sources/plugins/local", { userId: admin.id })).json()
-    ).plugins as Array<{ directoryName: string }>;
+    ).plugins as Array<{ directoryName: string; hasIcon: boolean }>;
 
-    expect(localList.some((p) => p.directoryName === "example-utils")).toBe(true);
+    expect(localList.find((p) => p.directoryName === "slugger")?.hasIcon).toBe(true);
+    expect(localList.find((p) => p.directoryName === "plain")?.hasIcon).toBe(false);
+
+    const iconRes = await harness.request("/v1/sources/plugins/local/slugger/icon", {
+      userId: member.id,
+    });
+
+    expect(iconRes.status).toBe(200);
+    expect(iconRes.headers.get("content-type")).toBe("image/svg+xml");
+    expect(iconRes.headers.get("content-security-policy")).toContain("sandbox");
+    expect(iconRes.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(await iconRes.text()).toContain("<svg");
+
+    const anonymousIcon = await harness.request("/v1/sources/plugins/local/slugger/icon");
+
+    expect(anonymousIcon.status).toBe(401);
+
+    const missingIcon = await harness.request("/v1/sources/plugins/local/plain/icon", {
+      userId: member.id,
+    });
+
+    expect(missingIcon.status).toBe(404);
+
+    const escapingIcon = await harness.request("/v1/sources/plugins/local/escaper/icon", {
+      userId: member.id,
+    });
+
+    expect(escapingIcon.status).toBe(404);
 
     await harness.request("/v1/sources/plugins/local", {
       method: "POST",
       userId: admin.id,
-      body: { directoryName: "example-utils" },
+      body: { directoryName: "slugger" },
     });
 
     const tools = (await (await harness.request("/v1/tools", { userId: admin.id })).json())
       .tools as Array<{ id: string; slug: string }>;
-    const slugify = tools.find((t) => t.slug === "example-utils__slugify");
+    const slugify = tools.find((t) => t.slug === "slugger__slugify");
 
     const execRes = await harness.request(`/v1/tools/${slugify?.id}/execute`, {
       method: "POST",

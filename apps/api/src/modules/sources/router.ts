@@ -3,6 +3,7 @@ import { requireAdmin, requireSession } from "../../middleware/auth-guard";
 import {
   createMcpSourceBodySchema,
   createSkillsSourceBodySchema,
+  localPluginDirectoryParamSchema,
   registerLocalPluginBodySchema,
   sourceIdParamSchema,
   updateSourceBodySchema,
@@ -27,6 +28,25 @@ export const createSourcesRouter = ({ sessionResolver, sourcesService }: Sources
 
       return { plugins };
     })
+    .get(
+      "/plugins/local/:directoryName/icon",
+      async ({ request, params }) => {
+        await requireSession(sessionResolver, request.headers);
+        const icon = await sourcesService.getLocalPluginIcon(params.directoryName);
+
+        return new Response(icon.bytes, {
+          headers: {
+            "content-type": icon.contentType,
+            "cache-control": "private, max-age=3600",
+            "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+            "x-content-type-options": "nosniff",
+          },
+        });
+      },
+      {
+        params: localPluginDirectoryParamSchema,
+      },
+    )
     .get(
       "/:id",
       async ({ request, params }) => {

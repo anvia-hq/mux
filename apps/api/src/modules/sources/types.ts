@@ -50,6 +50,12 @@ export interface DiscoverableLocalPlugin {
   entry: string;
   requiredSecrets: string[];
   toolCount: number;
+  hasIcon: boolean;
+}
+
+export interface LocalPluginIcon {
+  bytes: Uint8Array<ArrayBuffer>;
+  contentType: string;
 }
 
 export interface CreateMcpSourceInput {
@@ -152,6 +158,7 @@ export interface SourcesService {
   list: () => Promise<PublicToolSource[]>;
   getById: (id: string) => Promise<PublicToolSource>;
   listLocalPlugins: () => Promise<DiscoverableLocalPlugin[]>;
+  getLocalPluginIcon: (directoryName: string) => Promise<LocalPluginIcon>;
   createMcpSource: (
     actor: AuthenticatedUser,
     input: CreateMcpSourceInput,

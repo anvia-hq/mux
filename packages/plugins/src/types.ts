@@ -45,9 +45,15 @@ export interface PluginRuntimeOptions {
   maxOutputBytes?: number;
 }
 
+export interface PluginIcon {
+  bytes: Uint8Array<ArrayBuffer>;
+  contentType: string;
+}
+
 export interface PluginRuntime {
   loadLocalPlugin: (directoryName: string) => Promise<LoadedPlugin>;
   listLocalPlugins: () => Promise<LoadedPlugin[]>;
+  readLocalPluginIcon: (directoryName: string) => Promise<PluginIcon | null>;
   installUploadedPlugin: (
     slug: string,
     manifestRaw: unknown,

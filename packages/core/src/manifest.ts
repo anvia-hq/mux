@@ -7,6 +7,8 @@ const SEMVER_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$
 const ENV_NAME_PATTERN = /^[A-Z][A-Z0-9_]{0,63}$/;
 const SAFE_ENTRY_PATTERN =
   /^(?:\.\/)?(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:ts|mts|js|mjs)$/;
+const SAFE_ICON_PATTERN =
+  /^(?:\.\/)?(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:svg|png|webp|jpg|jpeg)$/;
 const RESERVED_HANDLER_NAMES = new Set(["__proto__", "constructor", "prototype"]);
 const RESERVED_ENV_NAMES = new Set([
   "PATH",
@@ -44,12 +46,8 @@ export const isReservedSecretEnvName = (name: string): boolean => {
 export const isValidSecretName = (name: string): boolean =>
   ENV_NAME_PATTERN.test(name) && !isReservedSecretEnvName(name);
 
-const isSafeRelativeEntry = (entry: string): boolean => {
-  if (!SAFE_ENTRY_PATTERN.test(entry)) {
-    return false;
-  }
-
-  const normalized = entry.startsWith("./") ? entry.slice(2) : entry;
+const hasSafeSegments = (path: string): boolean => {
+  const normalized = path.startsWith("./") ? path.slice(2) : path;
   const segments = normalized.split("/");
 
   for (const segment of segments) {
@@ -60,6 +58,12 @@ const isSafeRelativeEntry = (entry: string): boolean => {
 
   return true;
 };
+
+const isSafeRelativeEntry = (entry: string): boolean =>
+  SAFE_ENTRY_PATTERN.test(entry) && hasSafeSegments(entry);
+
+const isSafeRelativeIcon = (icon: string): boolean =>
+  SAFE_ICON_PATTERN.test(icon) && hasSafeSegments(icon);
 
 export const jsonSchemaObjectSchema = z
   .record(z.string(), z.unknown())
@@ -95,6 +99,12 @@ export const pluginManifestSchema = z
     entry: z.string().refine(isSafeRelativeEntry, {
       message: "Plugin entry must be a safe non-hidden relative .ts/.mts/.js/.mjs path.",
     }),
+    icon: z
+      .string()
+      .refine(isSafeRelativeIcon, {
+        message: "Plugin icon must be a safe non-hidden relative .svg/.png/.webp/.jpg path.",
+      })
+      .optional(),
     secrets: z
       .array(
         z
