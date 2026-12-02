@@ -1,5 +1,5 @@
 import type { ToolExecutionResult } from "@mux/core/types";
-import { NotFoundError, UnprocessableError } from "../../errors";
+import { DomainError, NotFoundError, UnprocessableError } from "../../errors";
 import type { ToolSourceExecutor } from "../executions/types";
 import { SKILL_TOOL_DEFINITIONS } from "./tools";
 import type { BundleOptions, SkillScope, SkillsService } from "./types";
@@ -49,6 +49,91 @@ const includeArg = (args: Record<string, unknown>): BundleOptions["include"] => 
   );
 };
 
+const runSkillTool = async (
+  skillsService: SkillsService,
+  scope: SkillScope,
+  toolName: string,
+  args: Record<string, unknown>,
+): Promise<ToolExecutionResult> => {
+  switch (toolName) {
+    case "list_skills":
+      return jsonResult({ skills: await skillsService.list(scope) });
+    case "read_skill":
+      return jsonResult(
+        await skillsService.get(scope, stringArg(args, "name"), optionalNumber(args, "version")),
+      );
+    case "read_skill_file":
+      return jsonResult(
+        await skillsService.readFile(scope, stringArg(args, "name"), stringArg(args, "path"), {
+          version: optionalNumber(args, "version"),
+          offset: optionalNumber(args, "offset"),
+          limit: optionalNumber(args, "limit"),
+        }),
+      );
+    case "get_skill_bundle":
+      return jsonResult(
+        await skillsService.getBundle(scope, stringArg(args, "name"), {
+          version: optionalNumber(args, "version"),
+          include: includeArg(args),
+        }),
+      );
+    case "put_skill_file":
+      return jsonResult(
+        await skillsService.putFile(
+          null,
+          scope,
+          stringArg(args, "name"),
+          stringArg(args, "path"),
+          stringArg(args, "content"),
+          writeOptions(args),
+        ),
+      );
+    case "delete_skill_file":
+      return jsonResult(
+        await skillsService.deleteFile(
+          null,
+          scope,
+          stringArg(args, "name"),
+          stringArg(args, "path"),
+          writeOptions(args),
+        ),
+      );
+    case "set_skill_enabled":
+      return jsonResult(
+        await skillsService.setEnabled(scope, stringArg(args, "name"), args.enabled === true),
+      );
+    case "list_skill_versions":
+      return jsonResult({
+        versions: await skillsService.listVersions(scope, stringArg(args, "name")),
+      });
+    case "rollback_skill":
+      return jsonResult(
+        await skillsService.rollback(
+          null,
+          scope,
+          stringArg(args, "name"),
+          Number(args.version),
+          writeOptions(args),
+        ),
+      );
+    case "pin_skill_version":
+      await skillsService.setPinned(
+        scope,
+        stringArg(args, "name"),
+        Number(args.version),
+        args.pinned === true,
+      );
+
+      return jsonResult({ ok: true });
+    case "delete_skill":
+      await skillsService.remove(scope, stringArg(args, "name"));
+
+      return jsonResult({ ok: true });
+    default:
+      throw new NotFoundError(`Skills tool '${toolName}' is not available.`);
+  }
+};
+
 export const createSkillsSourceExecutor = ({
   skillsService,
 }: {
@@ -67,82 +152,14 @@ export const createSkillsSourceExecutor = ({
 
     const scope: SkillScope = { sourceId: source.id, maxVersions: source.config.maxVersions };
 
-    switch (toolName) {
-      case "list_skills":
-        return jsonResult({ skills: await skillsService.list(scope) });
-      case "read_skill":
-        return jsonResult(
-          await skillsService.get(scope, stringArg(args, "name"), optionalNumber(args, "version")),
-        );
-      case "read_skill_file":
-        return jsonResult(
-          await skillsService.readFile(scope, stringArg(args, "name"), stringArg(args, "path"), {
-            version: optionalNumber(args, "version"),
-            offset: optionalNumber(args, "offset"),
-            limit: optionalNumber(args, "limit"),
-          }),
-        );
-      case "get_skill_bundle":
-        return jsonResult(
-          await skillsService.getBundle(scope, stringArg(args, "name"), {
-            version: optionalNumber(args, "version"),
-            include: includeArg(args),
-          }),
-        );
-      case "put_skill_file":
-        return jsonResult(
-          await skillsService.putFile(
-            null,
-            scope,
-            stringArg(args, "name"),
-            stringArg(args, "path"),
-            stringArg(args, "content"),
-            writeOptions(args),
-          ),
-        );
-      case "delete_skill_file":
-        return jsonResult(
-          await skillsService.deleteFile(
-            null,
-            scope,
-            stringArg(args, "name"),
-            stringArg(args, "path"),
-            writeOptions(args),
-          ),
-        );
-      case "set_skill_enabled":
-        return jsonResult(
-          await skillsService.setEnabled(scope, stringArg(args, "name"), args.enabled === true),
-        );
-      case "list_skill_versions":
-        return jsonResult({
-          versions: await skillsService.listVersions(scope, stringArg(args, "name")),
-        });
-      case "rollback_skill":
-        return jsonResult(
-          await skillsService.rollback(
-            null,
-            scope,
-            stringArg(args, "name"),
-            Number(args.version),
-            writeOptions(args),
-          ),
-        );
-      case "pin_skill_version":
-        await skillsService.setPinned(
-          scope,
-          stringArg(args, "name"),
-          Number(args.version),
-          args.pinned === true,
-        );
+    try {
+      return await runSkillTool(skillsService, scope, toolName, args);
+    } catch (error) {
+      if (error instanceof DomainError) {
+        return { content: [{ type: "text", text: error.message }], isError: true };
+      }
 
-        return jsonResult({ ok: true });
-      case "delete_skill":
-        await skillsService.remove(scope, stringArg(args, "name"));
-
-        return jsonResult({ ok: true });
-      default:
-        throw new NotFoundError(`Skills tool '${toolName}' is not available.`);
+      throw error;
     }
   },
 });

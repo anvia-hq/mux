@@ -199,7 +199,9 @@ export const createDrizzleSkillsRepository = (db: Database): SkillsRepository =>
       );
 
       if (prunable.length > 0) {
-        await tx.delete(skillVersions).where(inArray(skillVersions.id, prunable));
+        await tx
+          .delete(skillVersions)
+          .where(and(inArray(skillVersions.id, prunable), eq(skillVersions.pinned, false)));
       }
 
       return { skill: activated, version, created: true };

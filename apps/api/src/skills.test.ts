@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { createSkillsSourceExecutor } from "./modules/skills/executor";
+import type { ToolSourceRecord } from "./modules/sources/types";
 import { createTestHarness } from "./testing/test-app";
 
 const skillMd = `---\nname: pdf-tools\ndescription: Handle PDFs\n---\n\n# PDF tools\n`;
@@ -202,7 +204,7 @@ describe("skills source", () => {
     const put = await callTool(context, "put_skill_file", {
       name: "pdf-tools",
       path: "references/extra.md",
-      content: "extra",
+      content: "extra SENTINEL-9f3a",
       expected_version: 1,
     });
     const file = await callTool(context, "read_skill_file", {
@@ -218,7 +220,81 @@ describe("skills source", () => {
     const auditText = await audit.text();
 
     expect(auditText).toContain("references/extra.md");
-    expect(auditText).not.toContain('"content":"extra"');
+    expect(auditText).not.toContain("SENTINEL-9f3a");
     expect(auditText).toContain("[redacted]");
+  });
+
+  test("domain errors come back to the agent as readable tool errors", async () => {
+    const context = await setup(true);
+    const path = `/v1/sources/${context.sourceId}/skills`;
+
+    await context.harness.request(path, {
+      method: "POST",
+      userId: context.admin.id,
+      body: uploadBody,
+    });
+    await callTool(context, "put_skill_file", {
+      name: "pdf-tools",
+      path: "references/a.md",
+      content: "a",
+    });
+
+    const stale = await callTool(context, "put_skill_file", {
+      name: "pdf-tools",
+      path: "references/b.md",
+      content: "b",
+      expected_version: 1,
+    });
+    const invalid = await callTool(context, "delete_skill_file", {
+      name: "pdf-tools",
+      path: "SKILL.md",
+    });
+    const missing = await callTool(context, "read_skill", { name: "nope" });
+
+    expect(JSON.stringify(stale.json)).toContain("is at version 2, not 1");
+    expect(JSON.stringify(invalid.json)).toContain("cannot be deleted");
+    expect(JSON.stringify(missing.json)).toContain("not found");
+  });
+
+  test("delete_skill needs confirm and the executor refuses manage tools when they are off", async () => {
+    const context = await setup(true);
+    const path = `/v1/sources/${context.sourceId}/skills`;
+
+    await context.harness.request(path, {
+      method: "POST",
+      userId: context.admin.id,
+      body: uploadBody,
+    });
+
+    const unconfirmed = await callTool(context, "delete_skill", { name: "pdf-tools" });
+    const stillThere = await callTool(context, "list_skills", {});
+
+    expect(unconfirmed.status).not.toBe(200);
+    expect(JSON.stringify(stillThere.json)).toContain("pdf-tools");
+
+    const executor = createSkillsSourceExecutor({ skillsService: context.harness.skillsService });
+    const source: ToolSourceRecord = {
+      id: context.sourceId,
+      slug: "skills",
+      name: "Skills",
+      description: null,
+      kind: "skills",
+      status: "active",
+      config: { kind: "skills", manageEnabled: false, maxVersions: 3 },
+      encryptedSecrets: null,
+      lastSyncedAt: null,
+      lastError: null,
+      createdById: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    await expect(
+      executor.execute({
+        source,
+        toolName: "delete_skill",
+        args: { name: "pdf-tools", confirm: true },
+      }),
+    ).rejects.toThrow("not available");
   });
 });

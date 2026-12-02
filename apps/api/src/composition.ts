@@ -98,9 +98,13 @@ export const createComposition = (env: Record<string, string | undefined> = proc
   const skillsService = createSkillsService({
     skillsRepo,
     onChange: async (sourceId) => {
-      const sourceTools = await toolsRepo.list(sourceId);
+      try {
+        const sourceTools = await toolsRepo.list(sourceId);
 
-      await Promise.allSettled(sourceTools.map((tool) => toolCache.invalidateTool(tool.id)));
+        await Promise.allSettled(sourceTools.map((tool) => toolCache.invalidateTool(tool.id)));
+      } catch (error) {
+        console.error(`Failed to invalidate skills cache for source ${sourceId}:`, error);
+      }
     },
   });
   const resolveSkillScope = createSkillScopeResolver(sourcesRepo);

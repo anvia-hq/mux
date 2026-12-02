@@ -821,6 +821,7 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
     apiKeysRepo,
     endpointsService,
     sourcesService,
+    skillsService,
     toolsService,
     executionService,
     usersService,
