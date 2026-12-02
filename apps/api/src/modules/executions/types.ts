@@ -114,6 +114,7 @@ export interface McpExecutorDeps {
 export interface PluginExecutorDeps {
   pluginRuntime: PluginRuntime;
   secretVault: SecretVault;
+  sharedSecrets: { resolve: (names: string[]) => Promise<Record<string, string>> };
 }
 
 export interface ExecutionsRouterDeps {

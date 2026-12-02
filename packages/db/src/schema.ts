@@ -10,6 +10,7 @@ import { toolSourceKindEnum, toolSourceStatusEnum, toolSources } from "./schema/
 import { tools } from "./schema/tools";
 import { userRoleEnum, users } from "./schema/users";
 import { verifications } from "./schema/verifications";
+import { workspaceSecrets } from "./schema/workspace-secrets";
 
 export const schema = {
   userRoleEnum,
@@ -30,4 +31,5 @@ export const schema = {
   toolExecutions,
   skills,
   skillVersions,
+  workspaceSecrets,
 };

@@ -11,6 +11,8 @@ import type { EndpointsService } from "./modules/endpoints/types";
 import { createExecutionsRouter } from "./modules/executions/router";
 import type { ToolExecutionService } from "./modules/executions/types";
 import { createGatewayRouter } from "./modules/gateway/router";
+import { createSharedSecretsRouter } from "./modules/secrets/router";
+import type { SharedSecretsService } from "./modules/secrets/types";
 import { createSkillsRouter } from "./modules/skills/router";
 import type { SkillScope, SkillsService } from "./modules/skills/types";
 import { createSourcesRouter } from "./modules/sources/router";
@@ -30,6 +32,7 @@ export interface AppDeps {
   endpointsService: EndpointsService;
   sourcesService: SourcesService;
   skillsService: SkillsService;
+  secretsService: SharedSecretsService;
   resolveSkillScope: (sourceId: string) => Promise<SkillScope>;
   toolsService: ToolsService;
   toolsRepo: Pick<ToolsRepository, "listCanonicalToolsForEndpoint">;
@@ -75,6 +78,12 @@ export const createApp = (deps: AppDeps) =>
       createSourcesRouter({
         sessionResolver: deps.sessionResolver,
         sourcesService: deps.sourcesService,
+      }),
+    )
+    .use(
+      createSharedSecretsRouter({
+        sessionResolver: deps.sessionResolver,
+        secretsService: deps.secretsService,
       }),
     )
     .use(

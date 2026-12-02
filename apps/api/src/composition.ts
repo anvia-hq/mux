@@ -21,6 +21,8 @@ import { createSkillsSourceExecutor } from "./modules/skills/executor";
 import { createDrizzleSkillsRepository } from "./modules/skills/repository";
 import { createSkillScopeResolver } from "./modules/skills/scope";
 import { createSkillsService } from "./modules/skills/service";
+import { createDrizzleSharedSecretsRepository } from "./modules/secrets/repository";
+import { createSharedSecretsService } from "./modules/secrets/service";
 import { createDrizzleSourcesRepository } from "./modules/sources/repository";
 import { createSourcesService } from "./modules/sources/service";
 import { createDrizzleToolsRepository } from "./modules/tools/repository";
@@ -70,6 +72,7 @@ export const createComposition = (env: Record<string, string | undefined> = proc
   const toolsRepo = createDrizzleToolsRepository(db);
   const skillsRepo = createDrizzleSkillsRepository(db);
   const executionsRepo = createDrizzleExecutionsRepository(db);
+  const secretsRepo = createDrizzleSharedSecretsRepository(db);
 
   const usersService = createUsersService(usersRepo);
   const endpointsService = createEndpointsService({
@@ -116,6 +119,7 @@ export const createComposition = (env: Record<string, string | undefined> = proc
       }
     },
   });
+  const secretsService = createSharedSecretsService({ secretsRepo, sourcesRepo, secretVault });
   const resolveSkillScope = createSkillScopeResolver(sourcesRepo);
   const executionService = createToolExecutionService({
     executionsRepo,
@@ -124,7 +128,11 @@ export const createComposition = (env: Record<string, string | undefined> = proc
     toolCache,
     executors: {
       mcp_remote: createMcpSourceExecutor({ mcpClient, secretVault }),
-      plugin_code: createPluginSourceExecutor({ pluginRuntime, secretVault }),
+      plugin_code: createPluginSourceExecutor({
+        pluginRuntime,
+        secretVault,
+        sharedSecrets: secretsService,
+      }),
       skills: createSkillsSourceExecutor({ skillsService }),
     },
     onAuditError: (error) => {
@@ -177,6 +185,7 @@ export const createComposition = (env: Record<string, string | undefined> = proc
     apiKeysService,
     sourcesService,
     skillsService,
+    secretsService,
     resolveSkillScope,
     toolsService,
     toolsRepo,

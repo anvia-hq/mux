@@ -12,6 +12,8 @@ import type { DiscoveredMcpTool, UpstreamMcpClient, UpstreamMcpTarget } from "@m
 import { createPluginRuntime } from "@mux/plugins/runtime";
 import { createApp } from "../app";
 import { createSkillsSourceExecutor } from "../modules/skills/executor";
+import { createSharedSecretsService } from "../modules/secrets/service";
+import type { SharedSecretRecord } from "../modules/secrets/types";
 import { createSkillScopeResolver } from "../modules/skills/scope";
 import { createSkillsService } from "../modules/skills/service";
 import { createMemorySkillsRepository } from "./memory-skills-repository";
@@ -734,6 +736,36 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
       await Promise.allSettled(sourceTools.map((tool) => toolCache.invalidateTool(tool.id)));
     },
   });
+  const sharedSecretRows = new Map<string, SharedSecretRecord>();
+  const secretsService = createSharedSecretsService({
+    sourcesRepo,
+    secretVault,
+    secretsRepo: {
+      list: async () => [...sharedSecretRows.values()].sort((a, b) => a.name.localeCompare(b.name)),
+      findByNames: async (names) =>
+        names.flatMap((name) => {
+          const row = sharedSecretRows.get(name);
+
+          return row ? [row] : [];
+        }),
+      upsert: async (name, encryptedValue, actorId) => {
+        const existing = sharedSecretRows.get(name);
+        const row: SharedSecretRecord = {
+          name,
+          encryptedValue,
+          createdById: existing?.createdById ?? actorId,
+          updatedById: actorId,
+          createdAt: existing?.createdAt ?? new Date(now()),
+          updatedAt: new Date(now()),
+        };
+
+        sharedSecretRows.set(name, row);
+
+        return row;
+      },
+      remove: async (name) => sharedSecretRows.delete(name),
+    },
+  });
   const resolveSkillScope = createSkillScopeResolver(sourcesRepo);
   const executionService = createToolExecutionService({
     executionsRepo,
@@ -742,7 +774,11 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
     toolCache,
     executors: {
       mcp_remote: createMcpSourceExecutor({ mcpClient, secretVault }),
-      plugin_code: createPluginSourceExecutor({ pluginRuntime, secretVault }),
+      plugin_code: createPluginSourceExecutor({
+        pluginRuntime,
+        secretVault,
+        sharedSecrets: secretsService,
+      }),
       skills: createSkillsSourceExecutor({ skillsService }),
     },
     now,
@@ -764,6 +800,7 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
     endpointsService,
     sourcesService,
     skillsService,
+    secretsService,
     resolveSkillScope,
     toolsService,
     toolsRepo,
@@ -822,6 +859,8 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
     endpointsService,
     sourcesService,
     skillsService,
+    secretsService,
+    sharedSecretRows,
     toolsService,
     executionService,
     usersService,

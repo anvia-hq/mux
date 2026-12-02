@@ -107,6 +107,7 @@ export const createMcpSourceExecutor = ({
 export const createPluginSourceExecutor = ({
   pluginRuntime,
   secretVault,
+  sharedSecrets,
 }: PluginExecutorDeps): ToolSourceExecutor => ({
   execute: async ({ source, toolName, args }): Promise<ToolExecutionResult> => {
     if (source.config.kind !== "plugin_code") {
@@ -120,7 +121,11 @@ export const createPluginSourceExecutor = ({
     }
 
     const handlerName = toolHandlers[toolName];
-    const secrets = decryptPluginSecrets(secretVault, source.encryptedSecrets);
+    const ownSecrets = decryptPluginSecrets(secretVault, source.encryptedSecrets) ?? {};
+    const missingNames = source.config.requiredSecrets.filter(
+      (name) => !Object.hasOwn(ownSecrets, name),
+    );
+    const secrets = { ...(await sharedSecrets.resolve(missingNames)), ...ownSecrets };
 
     return pluginRuntime.executeTool({
       origin: source.config.origin,

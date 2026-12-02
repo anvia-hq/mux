@@ -41,6 +41,9 @@ export const isReservedSecretEnvName = (name: string): boolean => {
   return false;
 };
 
+export const isValidSecretName = (name: string): boolean =>
+  ENV_NAME_PATTERN.test(name) && !isReservedSecretEnvName(name);
+
 const isSafeRelativeEntry = (entry: string): boolean => {
   if (!SAFE_ENTRY_PATTERN.test(entry)) {
     return false;
