@@ -9,20 +9,20 @@ import { Input } from "@mux/ui/input";
 import { Select } from "@mux/ui/select";
 import { Sheet } from "@mux/ui/sheet";
 import { Switch } from "@mux/ui/switch";
+import { Tabs } from "@mux/ui/tabs";
 import { notify } from "@mux/ui/toast";
-import { IconApi, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
+import { IconApi, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { errorMessage } from "@/lib/errors";
 import { CopyButton } from "@/modules/shell/components/copy-button";
 import { EmptyState } from "@/modules/shell/components/empty-state";
 import { Notice } from "@/modules/shell/components/notice";
 import { PageHeader } from "@/modules/shell/components/page-header";
-import { SourceMark } from "@/modules/sources/components/source-mark";
 import { useSources } from "@/modules/sources/hooks/use-sources";
-import { sourceIconUrl } from "@/modules/sources/source-meta";
 import { useTools } from "@/modules/tools/hooks/use-tools";
-import type { ToolItem } from "@/modules/tools/types";
 import { useEndpoints } from "../hooks/use-endpoints";
+import { EndpointSidebar } from "./endpoint-sidebar";
+import { EndpointTools } from "./endpoint-tools";
 
 const MODES: ReadonlyArray<{ value: EndpointMode; label: string; hint: string }> = [
   { value: "direct", label: "Direct", hint: "Every attached tool is listed to the client." },
@@ -61,7 +61,6 @@ export function EndpointsPanel({ isAdmin }: { isAdmin: boolean }) {
   const [editName, setEditName] = useState("");
   const [editMode, setEditMode] = useState<EndpointMode>("direct");
   const [editEnabled, setEditEnabled] = useState(true);
-  const [toolQuery, setToolQuery] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
@@ -91,35 +90,10 @@ export function EndpointsPanel({ isAdmin }: { isAdmin: boolean }) {
   }, [activeEndpoint]);
 
   const attachedToolIds = new Set(bindings.map((b) => b.toolId));
-  const sourceById = new Map(sources.map((source) => [source.id, source]));
-  const q = toolQuery.trim().toLowerCase();
-  const toolGroups = new Map<string, ToolItem[]>();
-
-  for (const tool of tools) {
-    if (q && !`${tool.slug} ${tool.description}`.toLowerCase().includes(q)) {
-      continue;
-    }
-
-    const list = toolGroups.get(tool.sourceId) ?? [];
-
-    list.push(tool);
-    toolGroups.set(tool.sourceId, list);
-  }
-
-  const visibleToolIds = [...toolGroups.values()].flat().map((tool) => tool.id);
-  const toAttach = visibleToolIds.filter((toolId) => !attachedToolIds.has(toolId));
-  const toDetach = visibleToolIds.filter((toolId) => attachedToolIds.has(toolId));
-  const bulkScope = q ? " shown" : "";
   const togglesBusy = attachTool.isPending || detachTool.isPending || setToolsAttached.isPending;
 
-  const handleBulk = async (attach: boolean) => {
-    if (!activeEndpoint) {
-      return;
-    }
-
-    const toolIds = attach ? toAttach : toDetach;
-
-    if (toolIds.length === 0) {
+  const handleBulk = async (toolIds: string[], attach: boolean) => {
+    if (!activeEndpoint || toolIds.length === 0) {
       return;
     }
 
@@ -207,115 +181,115 @@ export function EndpointsPanel({ isAdmin }: { isAdmin: boolean }) {
 
   const endpointUrl = activeEndpoint ? `${window.location.origin}/mcp/${activeEndpoint.slug}` : "";
 
+  const modeHint = MODES.find((option) => option.value === editMode)?.hint;
+
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Endpoints"
-        description="Bundle tools into scoped MCP URLs. Each endpoint is what one agent connects to."
-        actions={
-          isAdmin ? (
-            <Button onClick={() => setCreateOpen(true)}>
-              <IconPlus size={15} stroke={2} />
-              New endpoint
-            </Button>
-          ) : null
-        }
+    <div className="flex min-h-[calc(100dvh-3rem)] lg:min-h-dvh">
+      <EndpointSidebar
+        endpoints={endpoints}
+        selectedId={selectedId}
+        onSelect={setSelectedId}
+        isAdmin={isAdmin}
+        isLoading={isLoading}
+        onCreate={() => setCreateOpen(true)}
       />
 
-      {queryError ? (
-        <Notice>Failed to load endpoints: {errorMessage(queryError, "Unknown error")}</Notice>
-      ) : null}
+      <div className="min-w-0 flex-1">
+        <div className="mx-auto w-full max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="space-y-3 lg:hidden">
+            <PageHeader
+              title="Endpoints"
+              actions={
+                isAdmin ? (
+                  <Button size="sm" onClick={() => setCreateOpen(true)}>
+                    <IconPlus size={14} stroke={2} />
+                    New
+                  </Button>
+                ) : null
+              }
+            />
+            {endpoints.length > 0 ? (
+              <Select
+                aria-label="Endpoint"
+                value={selectedId ?? ""}
+                onChange={(event) => setSelectedId(event.target.value)}
+              >
+                {endpoints.map((ep) => (
+                  <option key={ep.id} value={ep.id}>
+                    {ep.name} · /mcp/{ep.slug}
+                  </option>
+                ))}
+              </Select>
+            ) : null}
+          </div>
 
-      {!isLoading && !queryError && endpoints.length === 0 ? (
-        <EmptyState
-          icon={IconApi}
-          title="No endpoints yet"
-          description="Create an endpoint, attach tools, then point an MCP client at its URL."
-          action={
-            isAdmin ? (
-              <Button onClick={() => setCreateOpen(true)}>
-                <IconPlus size={15} stroke={2} />
-                New endpoint
-              </Button>
-            ) : null
-          }
-        />
-      ) : null}
+          {queryError ? (
+            <Notice>Failed to load endpoints: {errorMessage(queryError, "Unknown error")}</Notice>
+          ) : null}
 
-      {isLoading ? (
-        <div className="h-64 animate-pulse rounded-lg border border-border bg-card" />
-      ) : null}
+          {isLoading ? (
+            <div className="h-64 animate-pulse rounded-lg border border-border bg-card" />
+          ) : null}
 
-      {endpoints.length > 0 ? (
-        <div className="grid gap-5 lg:grid-cols-[16rem_1fr]">
-          <nav aria-label="Endpoints" className="flex flex-col gap-1">
-            {endpoints.map((ep) => {
-              const isActive = ep.id === selectedId;
-
-              return (
-                <Button
-                  key={ep.id}
-                  variant="ghost"
-                  aria-current={isActive ? "true" : undefined}
-                  onClick={() => setSelectedId(ep.id)}
-                  className={`h-auto flex-col items-start gap-0.5 border px-3 py-2 text-left ${
-                    isActive
-                      ? "border-border bg-card text-foreground hover:bg-card"
-                      : "border-transparent"
-                  }`}
-                >
-                  <span className="flex w-full items-center gap-2">
-                    <span
-                      className={`size-1.5 shrink-0 rounded-full ${ep.enabled ? "bg-success" : "bg-muted-foreground/50"}`}
-                    />
-                    <span className="truncate text-sm font-medium text-foreground">{ep.name}</span>
-                    <span className="ml-auto font-mono text-xs text-muted-foreground">
-                      {ep.mode}
-                    </span>
-                  </span>
-                  <span className="pl-3.5 font-mono text-xs text-muted-foreground">
-                    /mcp/{ep.slug}
-                  </span>
-                </Button>
-              );
-            })}
-          </nav>
+          {!isLoading && !queryError && endpoints.length === 0 ? (
+            <EmptyState
+              icon={IconApi}
+              title="No endpoints yet"
+              description="Create an endpoint, attach tools, then point an MCP client at its URL."
+              action={
+                isAdmin ? (
+                  <Button onClick={() => setCreateOpen(true)}>
+                    <IconPlus size={15} stroke={2} />
+                    New endpoint
+                  </Button>
+                ) : null
+              }
+            />
+          ) : null}
 
           {activeEndpoint ? (
-            <div className="min-w-0 space-y-4">
-              <Card>
-                <CardHeader>
-                  <div className="flex min-w-0 items-center gap-2">
-                    <CardTitle className="truncate">{activeEndpoint.name}</CardTitle>
-                    <Badge variant={activeEndpoint.enabled ? "success" : "muted"} dot>
-                      {activeEndpoint.enabled ? "live" : "disabled"}
-                    </Badge>
-                  </div>
+            <>
+              <header className="space-y-3 border-b border-border pb-5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <h2 className="truncate text-lg font-semibold tracking-tight text-foreground">
+                    {activeEndpoint.name}
+                  </h2>
+                  <Badge variant={activeEndpoint.enabled ? "success" : "muted"} dot>
+                    {activeEndpoint.enabled ? "live" : "disabled"}
+                  </Badge>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {activeEndpoint.mode}
+                  </span>
                   {isAdmin ? (
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-destructive hover:text-destructive"
+                      className="ml-auto text-destructive hover:text-destructive"
                       onClick={() => setConfirmDelete(true)}
                     >
                       <IconTrash size={14} stroke={1.75} />
                       Delete
                     </Button>
                   ) : null}
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center gap-2 rounded-md border border-border bg-background py-1 pr-1 pl-3">
-                    <span className="font-mono text-xs font-medium text-primary">POST</span>
-                    <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
-                      {endpointUrl}
-                    </code>
-                    <CopyButton value={endpointUrl} />
-                  </div>
+                </div>
+                <div className="flex max-w-2xl items-center gap-2 rounded-md border border-border bg-card py-1 pr-1 pl-3">
+                  <span className="font-mono text-xs font-medium text-muted-foreground">POST</span>
+                  <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
+                    {endpointUrl}
+                  </code>
+                  <CopyButton value={endpointUrl} />
+                </div>
+              </header>
 
+              <Card>
+                <CardHeader>
+                  <CardTitle>Settings</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
                   {isAdmin ? (
                     <Form
                       onSubmit={handleUpdate}
-                      className="grid items-end gap-4 sm:grid-cols-[1fr_10rem_auto_auto]"
+                      className="grid items-end gap-4 sm:grid-cols-[1fr_auto_auto_auto]"
                     >
                       <Field label="Name">
                         <Input
@@ -325,20 +299,14 @@ export function EndpointsPanel({ isAdmin }: { isAdmin: boolean }) {
                         />
                       </Field>
                       <Field label="Mode">
-                        <Select
+                        <Tabs<EndpointMode>
                           value={editMode}
-                          onChange={(event) => {
-                            if (isMode(event.target.value)) {
-                              setEditMode(event.target.value);
-                            }
-                          }}
-                        >
-                          {MODES.map((option) => (
-                            <option key={option.value} value={option.value}>
-                              {option.label}
-                            </option>
-                          ))}
-                        </Select>
+                          onValueChange={setEditMode}
+                          items={MODES.map((option) => ({
+                            value: option.value,
+                            label: option.label,
+                          }))}
+                        />
                       </Field>
                       <div className="flex h-8 items-center gap-2">
                         <Switch
@@ -357,129 +325,27 @@ export function EndpointsPanel({ isAdmin }: { isAdmin: boolean }) {
                       </Button>
                     </Form>
                   ) : null}
-                  <p className="text-xs text-muted-foreground">
-                    {MODES.find((option) => option.value === editMode)?.hint}
-                  </p>
+                  <p className="text-xs text-muted-foreground">{modeHint}</p>
                 </CardContent>
               </Card>
 
-              <Card className="overflow-hidden">
-                <CardHeader>
-                  <CardTitle>
-                    Attached tools{" "}
-                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                      {attachedToolIds.size}/{tools.length}
-                    </span>
-                  </CardTitle>
-                  <div className="flex flex-wrap items-center justify-end gap-1.5">
-                    {isAdmin ? (
-                      <>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          disabled={togglesBusy || toAttach.length === 0}
-                          onClick={() => void handleBulk(true)}
-                        >
-                          Enable all{bulkScope}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={togglesBusy || toDetach.length === 0}
-                          onClick={() => void handleBulk(false)}
-                        >
-                          Disable all{bulkScope}
-                        </Button>
-                      </>
-                    ) : null}
-                    <div className="relative w-44">
-                      <IconSearch
-                        size={13}
-                        stroke={1.75}
-                        className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
-                      />
-                      <Input
-                        aria-label="Filter tools"
-                        value={toolQuery}
-                        onChange={(event) => setToolQuery(event.target.value)}
-                        placeholder="Filter"
-                        className="h-7 pl-7 text-xs"
-                      />
-                    </div>
-                  </div>
-                </CardHeader>
-                {bindingsError ? (
-                  <div className="p-4">
-                    <Notice>
-                      Failed to load attached tools: {errorMessage(bindingsError, "Unknown error")}
-                    </Notice>
-                  </div>
-                ) : null}
-                {isLoadingBindings ? (
-                  <p className="p-4 text-xs text-muted-foreground">Loading attached tools...</p>
-                ) : null}
-                {!isLoadingBindings && tools.length === 0 ? (
-                  <p className="p-4 text-xs text-muted-foreground">
-                    Connect a source first to discover tools.
-                  </p>
-                ) : null}
-                {!isLoadingBindings
-                  ? [...toolGroups.entries()].map(([sourceId, groupTools]) => {
-                      const source = sourceById.get(sourceId);
-                      const groupName = source?.name ?? "Unknown source";
-
-                      return (
-                        <div key={sourceId}>
-                          <div className="flex items-center gap-2 border-y border-border bg-muted/40 px-4 py-1.5 first:border-t-0">
-                            <span className="-m-2 scale-[0.6]">
-                              <SourceMark
-                                slug={source?.slug ?? sourceId}
-                                name={groupName}
-                                iconUrl={source ? sourceIconUrl(source) : null}
-                              />
-                            </span>
-                            <span className="text-xs font-medium text-foreground">{groupName}</span>
-                          </div>
-                          <ul className="divide-y divide-border">
-                            {groupTools.map((tool) => {
-                              const attached = attachedToolIds.has(tool.id);
-
-                              return (
-                                <li
-                                  key={tool.id}
-                                  className="flex items-center justify-between gap-3 px-4 py-2.5"
-                                >
-                                  <div className="min-w-0">
-                                    <p
-                                      className={`font-mono text-xs ${attached ? "text-foreground" : "text-muted-foreground"}`}
-                                    >
-                                      {tool.slug}
-                                    </p>
-                                    <p className="truncate text-xs text-muted-foreground">
-                                      {tool.description}
-                                    </p>
-                                  </div>
-                                  <Switch
-                                    aria-label={`${attached ? "Detach" : "Attach"} ${tool.slug}`}
-                                    disabled={!isAdmin || togglesBusy}
-                                    checked={attached}
-                                    onCheckedChange={(checked) =>
-                                      void handleToggleTool(activeEndpoint.id, tool.id, checked)
-                                    }
-                                  />
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-                      );
-                    })
-                  : null}
-              </Card>
-            </div>
+              <EndpointTools
+                isAdmin={isAdmin}
+                tools={tools}
+                sources={sources}
+                attachedToolIds={attachedToolIds}
+                isLoading={isLoadingBindings}
+                error={bindingsError}
+                busy={togglesBusy}
+                onToggle={(toolId, attach) =>
+                  void handleToggleTool(activeEndpoint.id, toolId, attach)
+                }
+                onSetAttached={(toolIds, attach) => void handleBulk(toolIds, attach)}
+              />
+            </>
           ) : null}
         </div>
-      ) : null}
+      </div>
 
       <Sheet
         open={createOpen}
