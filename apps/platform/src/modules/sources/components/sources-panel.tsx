@@ -108,6 +108,17 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
 
   const [selectedLocalDir, setSelectedLocalDir] = useState("");
   const [localSecrets, setLocalSecrets] = useState("");
+  const activeLocalDir = selectedLocalDir || localPlugins[0]?.directoryName || "";
+  const activeLocalPlugin = localPlugins.find((plugin) => plugin.directoryName === activeLocalDir);
+  const requiredLocalSecrets = activeLocalPlugin?.requiredSecrets ?? [];
+  const localSecretsPlaceholder =
+    requiredLocalSecrets.length > 0
+      ? requiredLocalSecrets.map((name) => `${name}=`).join("\n")
+      : "This plugin does not need any secrets";
+  const localSecretsHint =
+    requiredLocalSecrets.length > 0
+      ? `Required by this plugin: ${requiredLocalSecrets.join(", ")}. One per line: SECRET_NAME=value`
+      : "One per line: SECRET_NAME=value";
 
   const [uploadManifest, setUploadManifest] = useState(DEFAULT_MANIFEST_JSON);
   const [uploadEntryPath, setUploadEntryPath] = useState("index.ts");
@@ -373,7 +384,7 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                   hint="Loaded from the workspace plugins/ directory"
                 >
                   <Select
-                    value={selectedLocalDir || localPlugins[0]?.directoryName || ""}
+                    value={activeLocalDir}
                     onChange={(event) => setSelectedLocalDir(event.target.value)}
                   >
                     {localPlugins.length === 0 ? (
@@ -388,14 +399,18 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                   </Select>
                 </Field>
                 <Field
-                  label="Plugin Secrets (optional, encrypted at rest)"
-                  hint="One per line: SECRET_NAME=value"
+                  label={
+                    requiredLocalSecrets.length > 0
+                      ? "Plugin Secrets (required, encrypted at rest)"
+                      : "Plugin Secrets (optional, encrypted at rest)"
+                  }
+                  hint={localSecretsHint}
                 >
                   <Textarea
-                    rows={3}
+                    rows={Math.max(3, requiredLocalSecrets.length + 1)}
                     value={localSecrets}
                     onChange={(event) => setLocalSecrets(event.target.value)}
-                    placeholder="STRIPE_API_KEY=sk_live_..."
+                    placeholder={localSecretsPlaceholder}
                     className="font-mono text-xs"
                   />
                 </Field>
