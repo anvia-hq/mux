@@ -6,6 +6,10 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { and, eq, sql } from "drizzle-orm";
 
+const DEV_LOGIN_EMAIL = "dev@mux.local";
+const DEV_LOGIN_PASSWORD = "mux-dev-password";
+const DEV_LOGIN_NAME = "Dev";
+
 export const ADMIN_ROLE_LOCK_ID = 738_192_041;
 
 export interface AuthenticatedUser {
@@ -135,8 +139,25 @@ export const createAuth = (config: AuthConfig) => {
     },
   };
 
+  const devLogin = async (): Promise<Response> => {
+    const signedIn = await instance.api.signInEmail({
+      body: { email: DEV_LOGIN_EMAIL, password: DEV_LOGIN_PASSWORD },
+      asResponse: true,
+    });
+
+    if (signedIn.ok) {
+      return signedIn;
+    }
+
+    return instance.api.signUpEmail({
+      body: { name: DEV_LOGIN_NAME, email: DEV_LOGIN_EMAIL, password: DEV_LOGIN_PASSWORD },
+      asResponse: true,
+    });
+  };
+
   return {
     handler: instance.handler,
+    devLogin,
     api: instance.api,
     sessionResolver,
   };

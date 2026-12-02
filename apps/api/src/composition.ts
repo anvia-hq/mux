@@ -28,6 +28,12 @@ import { createToolsService } from "./modules/tools/service";
 import { createDrizzleUsersRepository } from "./modules/users/repository";
 import { createUsersService } from "./modules/users/service";
 
+const isLoopbackUrl = (value: string): boolean => {
+  const { hostname } = new URL(value);
+
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+};
+
 export const createComposition = (env: Record<string, string | undefined> = process.env) => {
   const config = parseApiConfig(env);
   const corsOrigins = config.CORS_ORIGIN;
@@ -53,6 +59,9 @@ export const createComposition = (env: Record<string, string | undefined> = proc
     baseUrl: config.BETTER_AUTH_URL,
     trustedOrigins: corsOrigins,
   });
+
+  const devLoginEnabled =
+    config.NODE_ENV === "development" && isLoopbackUrl(config.BETTER_AUTH_URL);
 
   const usersRepo = createDrizzleUsersRepository(db);
   const endpointsRepo = createDrizzleEndpointsRepository(db);
@@ -161,6 +170,7 @@ export const createComposition = (env: Record<string, string | undefined> = proc
     secretVault,
     mcpClient,
     authHandler: auth.handler,
+    devLogin: devLoginEnabled ? auth.devLogin : undefined,
     sessionResolver: auth.sessionResolver,
     usersService,
     endpointsService,

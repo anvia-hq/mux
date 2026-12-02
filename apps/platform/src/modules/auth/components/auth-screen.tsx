@@ -8,7 +8,7 @@ import { useState, type FormEvent } from "react";
 import { useSession } from "../hooks/use-session";
 
 export function AuthScreen() {
-  const { signIn, signUp } = useSession();
+  const { signIn, signUp, devLogin } = useSession();
   const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -105,6 +105,23 @@ export function AuthScreen() {
                 {submitLabel}
               </Button>
             </Form>
+
+            {import.meta.env.DEV ? (
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={devLogin.isPending}
+                className="mt-4 w-full"
+                onClick={() => {
+                  setLocalError(null);
+                  devLogin.mutate(undefined, {
+                    onError: (error) => setLocalError(error.message),
+                  });
+                }}
+              >
+                {devLogin.isPending ? "Working..." : "Login as dev"}
+              </Button>
+            ) : null}
 
             <div className="mt-4 border-t border-border pt-4 text-center">
               <Button

@@ -5,6 +5,7 @@ import type { SessionResolver } from "./auth";
 import { createErrorPlugin, errorPlugin } from "./errors";
 import { createApiKeysRouter } from "./modules/api-keys/router";
 import type { ApiKeysService } from "./modules/api-keys/types";
+import { createDevRouter } from "./modules/dev/router";
 import { createEndpointsRouter } from "./modules/endpoints/router";
 import type { EndpointsService } from "./modules/endpoints/types";
 import { createExecutionsRouter } from "./modules/executions/router";
@@ -22,6 +23,7 @@ import type { UsersService } from "./modules/users/types";
 export interface AppDeps {
   corsOrigins: string[];
   authHandler: (request: Request) => Promise<Response> | Response;
+  devLogin?: () => Promise<Response>;
   sessionResolver: SessionResolver;
   usersService: UsersService;
   apiKeysService: ApiKeysService;
@@ -50,6 +52,7 @@ export const createApp = (deps: AppDeps) =>
     .get("/", () => ({ name: "mux-api" }))
     .get("/health", () => ({ ok: true }))
     .all("/api/auth/*", ({ request }) => deps.authHandler(request))
+    .use(createDevRouter({ devLogin: deps.devLogin }))
     .use(
       createUsersRouter({
         sessionResolver: deps.sessionResolver,

@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, test } from "bun:test";
+import { Elysia } from "elysia";
+import { createDevRouter } from "./modules/dev/router";
 import { parseApiConfig } from "./config";
 import { ForbiddenError, UnauthorizedError } from "./errors";
 import { extractBearerToken } from "./middleware/auth-guard";
@@ -512,5 +514,29 @@ describe("API keys scoping, ownership, throttling, and gateway authentication", 
       adminGlobal.rawKey,
     );
     expect(extractBearerToken(new Headers({ authorization: "Basic abc" }))).toBeNull();
+  });
+});
+
+describe("dev login route", () => {
+  test("is not registered when devLogin is not configured", async () => {
+    const harness = createTestHarness();
+    const response = await harness.request("/v1/dev/login", { method: "POST", body: {} });
+
+    expect(response.status).toBe(404);
+  });
+
+  test("returns the auth response with its session cookie when configured", async () => {
+    const app = new Elysia().use(
+      createDevRouter({
+        devLogin: async () =>
+          new Response("{}", { status: 200, headers: { "set-cookie": "session=abc" } }),
+      }),
+    );
+    const response = await app.handle(
+      new Request("http://localhost/v1/dev/login", { method: "POST" }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("set-cookie")).toBe("session=abc");
   });
 });

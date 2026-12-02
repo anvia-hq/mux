@@ -36,6 +36,13 @@ export const useSession = () => {
     },
   });
 
+  const devLoginMutation = useMutation({
+    mutationFn: async () => apiRequest("/v1/dev/login", { method: "POST", body: {} }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: SESSION_QUERY_KEY });
+    },
+  });
+
   const signUpMutation = useMutation({
     mutationFn: async (input: SignUpInput) =>
       apiRequest("/api/auth/sign-up/email", {
@@ -66,6 +73,7 @@ export const useSession = () => {
     refetch: sessionQuery.refetch,
     signIn: signInMutation,
     signUp: signUpMutation,
+    devLogin: devLoginMutation,
     signOut: signOutMutation,
   };
 };

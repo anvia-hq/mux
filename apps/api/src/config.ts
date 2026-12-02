@@ -66,6 +66,7 @@ const parseAndValidateCorsOrigins = (raw: string, ctx: z.RefinementCtx): string[
 };
 
 const envSchema = z.object({
+  NODE_ENV: z.string().trim().optional(),
   PORT: z.coerce.number().int().min(1).max(65_535).default(3000),
   DATABASE_URL: z.string().trim().min(1).default("postgres://postgres@localhost:5432/mux"),
   REDIS_URL: z.string().trim().min(1).default("redis://localhost:6379"),
