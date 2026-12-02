@@ -15,9 +15,13 @@ import {
 } from "@tabler/icons-react";
 import { useState, type FormEvent } from "react";
 import { formatTimestamp, parseJsonObject, parseKeyValueLines } from "@/lib/format";
+import { useSecrets } from "@/modules/secrets/hooks/use-secrets";
+import { mergeSecretDraft, planSecrets, type SecretDraft } from "../secret-drafts";
 import { SecretFields } from "./secret-fields";
 import { useSources } from "../hooks/use-sources";
 import type { SourceItem } from "../types";
+
+const hasEntries = (value: Record<string, string>): boolean => Object.keys(value).length > 0;
 
 const readManifestSecretNames = (manifestJson: string): string[] => {
   try {
@@ -37,25 +41,6 @@ const readManifestSecretNames = (manifestJson: string): string[] => {
   } catch {
     return [];
   }
-};
-
-const pickSecrets = (
-  names: string[],
-  values: Record<string, string>,
-): Record<string, string> | undefined => {
-  const picked: Record<string, string> = {};
-
-  for (const name of names) {
-    const value = (values[name] ?? "").trim();
-
-    if (value.length === 0) {
-      throw new Error(`${name} is required.`);
-    }
-
-    picked[name] = value;
-  }
-
-  return names.length > 0 ? picked : undefined;
 };
 
 const DEFAULT_MANIFEST_JSON = JSON.stringify(
@@ -134,6 +119,8 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
     toggleStatus,
     deleteSource,
   } = useSources(isAdmin);
+  const { secrets: sharedSecrets, setSecret: setSharedSecret } = useSecrets(isAdmin);
+  const sharedNames = new Set(sharedSecrets.map((secret) => secret.name));
 
   const [tab, setTab] = useState<"mcp" | "local" | "upload">("mcp");
   const [feedback, setFeedback] = useState<{
@@ -147,7 +134,7 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
   const [mcpHeaders, setMcpHeaders] = useState("");
 
   const [selectedLocalDir, setSelectedLocalDir] = useState("");
-  const [localSecretValues, setLocalSecretValues] = useState<Record<string, string>>({});
+  const [localSecretValues, setLocalSecretValues] = useState<Record<string, SecretDraft>>({});
   const activeLocalDir = selectedLocalDir || localPlugins[0]?.directoryName || "";
   const activeLocalPlugin = localPlugins.find((plugin) => plugin.directoryName === activeLocalDir);
   const requiredLocalSecrets = activeLocalPlugin?.requiredSecrets ?? [];
@@ -155,7 +142,7 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
   const [uploadManifest, setUploadManifest] = useState(DEFAULT_MANIFEST_JSON);
   const [uploadEntryPath, setUploadEntryPath] = useState("index.ts");
   const [uploadCode, setUploadCode] = useState(DEFAULT_PLUGIN_CODE);
-  const [uploadSecretValues, setUploadSecretValues] = useState<Record<string, string>>({});
+  const [uploadSecretValues, setUploadSecretValues] = useState<Record<string, SecretDraft>>({});
   const requiredUploadSecrets = readManifestSecretNames(uploadManifest);
 
   const selectTab = (next: "mcp" | "local" | "upload") => {
@@ -200,6 +187,12 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
     }
   };
 
+  const saveSharedSecrets = async (values: Record<string, string>) => {
+    for (const [name, value] of Object.entries(values)) {
+      await setSharedSecret.mutateAsync({ name, value });
+    }
+  };
+
   const handleRegisterLocal = async (event: FormEvent) => {
     event.preventDefault();
     setFeedback(null);
@@ -211,8 +204,10 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
         throw new Error("Select a local plugin directory.");
       }
 
-      const secrets = pickSecrets(requiredLocalSecrets, localSecretValues);
+      const plan = planSecrets(requiredLocalSecrets, sharedNames, localSecretValues);
+      const secrets = hasEntries(plan.own) ? plan.own : undefined;
 
+      await saveSharedSecrets(plan.shared);
       await registerLocalPlugin.mutateAsync({ directoryName: dir, secrets });
       setLocalSecretValues({});
       setFeedback({ kind: "ok", message: `Local plugin '${dir}' registered.` });
@@ -230,7 +225,10 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
 
     try {
       const manifest = parseJsonObject(uploadManifest, "manifest.json");
-      const secrets = pickSecrets(requiredUploadSecrets, uploadSecretValues);
+      const plan = planSecrets(requiredUploadSecrets, sharedNames, uploadSecretValues);
+      const secrets = hasEntries(plan.own) ? plan.own : undefined;
+
+      await saveSharedSecrets(plan.shared);
 
       await uploadPlugin.mutateAsync({
         manifest,
@@ -435,9 +433,10 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                 </Field>
                 <SecretFields
                   names={requiredLocalSecrets}
-                  values={localSecretValues}
-                  onChange={(name, value) =>
-                    setLocalSecretValues((current) => ({ ...current, [name]: value }))
+                  sharedNames={sharedNames}
+                  drafts={localSecretValues}
+                  onChange={(name, patch) =>
+                    setLocalSecretValues((current) => mergeSecretDraft(current, name, patch))
                   }
                 />
                 <Button
@@ -480,9 +479,10 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                 </div>
                 <SecretFields
                   names={requiredUploadSecrets}
-                  values={uploadSecretValues}
-                  onChange={(name, value) =>
-                    setUploadSecretValues((current) => ({ ...current, [name]: value }))
+                  sharedNames={sharedNames}
+                  drafts={uploadSecretValues}
+                  onChange={(name, patch) =>
+                    setUploadSecretValues((current) => mergeSecretDraft(current, name, patch))
                   }
                 />
                 <Button type="submit" disabled={uploadPlugin.isPending}>
