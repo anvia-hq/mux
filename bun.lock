@@ -64,6 +64,7 @@
       "name": "@mux/db",
       "dependencies": {
         "@mux/core": "workspace:*",
+        "@mux/skills": "workspace:*",
         "drizzle-orm": "latest",
         "postgres": "latest",
       },

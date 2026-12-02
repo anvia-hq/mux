@@ -48,6 +48,27 @@ const DEFAULT_MANIFEST_JSON = JSON.stringify(
 const DEFAULT_PLUGIN_CODE =
   "export const sayHello = ({ name }: { name: string }) => ({\n  message: `Hello, ${name}!`,\n});\n";
 
+const SOURCE_KIND_LABELS: Record<SourceItem["kind"], string> = {
+  mcp_remote: "MCP Remote",
+  plugin_code: "Code Plugin",
+  skills: "Skills",
+};
+
+const describeSourceConfig = (config: SourceItem["config"]): string => {
+  if (config.kind === "mcp_remote") {
+    return config.url;
+  }
+
+  if (config.kind === "plugin_code") {
+    return `${config.origin}://${config.directoryName}/${config.entry} (v${config.version})`;
+  }
+
+  return config.manageEnabled ? "Skills collection (manage tools on)" : "Skills collection";
+};
+
+const isSyncableSource = (config: SourceItem["config"]): boolean =>
+  config.kind === "mcp_remote" || (config.kind === "plugin_code" && config.origin === "local");
+
 const statusBadgeVariant = (status: SourceItem["status"]) => {
   if (status === "active") {
     return "success";
@@ -456,17 +477,13 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                       <span className="text-sm font-medium text-foreground">{source.name}</span>
                       <span className="font-mono text-xs text-muted-foreground">{source.slug}</span>
                       <Badge variant={statusBadgeVariant(source.status)}>{source.status}</Badge>
-                      <Badge variant="muted">
-                        {source.kind === "mcp_remote" ? "MCP Remote" : "Code Plugin"}
-                      </Badge>
+                      <Badge variant="muted">{SOURCE_KIND_LABELS[source.kind]}</Badge>
                       {source.hasSecrets ? (
                         <Badge variant="default">Encrypted Secrets</Badge>
                       ) : null}
                     </div>
                     <p className="font-mono text-xs text-muted-foreground">
-                      {source.config.kind === "mcp_remote"
-                        ? source.config.url
-                        : `${source.config.origin}://${source.config.directoryName}/${source.config.entry} (v${source.config.version})`}
+                      {describeSourceConfig(source.config)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">
                       Last synced: {formatTimestamp(source.lastSyncedAt)}
@@ -478,7 +495,7 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
 
                   {isAdmin ? (
                     <div className="flex items-center gap-2">
-                      {source.config.kind === "mcp_remote" || source.config.origin === "local" ? (
+                      {isSyncableSource(source.config) ? (
                         <Button
                           size="sm"
                           variant="secondary"

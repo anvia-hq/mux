@@ -1,6 +1,6 @@
 export type UserRole = "admin" | "member";
 
-export type ToolSourceKind = "mcp_remote" | "plugin_code";
+export type ToolSourceKind = "mcp_remote" | "plugin_code" | "skills";
 
 export type ToolSourceStatus = "active" | "disabled" | "error";
 
@@ -47,7 +47,13 @@ export interface PluginCodeConfig {
   bundleHash?: string;
 }
 
-export type ToolSourceConfig = McpRemoteConfig | PluginCodeConfig;
+export interface SkillsConfig {
+  kind: "skills";
+  manageEnabled: boolean;
+  maxVersions: number;
+}
+
+export type ToolSourceConfig = McpRemoteConfig | PluginCodeConfig | SkillsConfig;
 
 export interface ToolContentBlock {
   type: "text" | "image" | "resource";

@@ -2,7 +2,11 @@ import type { ToolSourceConfig } from "@mux/core/types";
 import { jsonb, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import { users } from "./users";
 
-export const toolSourceKindEnum = pgEnum("tool_source_kind", ["mcp_remote", "plugin_code"]);
+export const toolSourceKindEnum = pgEnum("tool_source_kind", [
+  "mcp_remote",
+  "plugin_code",
+  "skills",
+]);
 
 export const toolSourceStatusEnum = pgEnum("tool_source_status", ["active", "disabled", "error"]);
 
