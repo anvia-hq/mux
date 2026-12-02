@@ -39,6 +39,7 @@ export const useSecrets = (enabled: boolean) => {
   return {
     secrets: secretsQuery.data ?? [],
     isLoading: secretsQuery.isPending && enabled,
+    isReady: secretsQuery.isSuccess,
     error: secretsQuery.error,
     setSecret,
     deleteSecret,

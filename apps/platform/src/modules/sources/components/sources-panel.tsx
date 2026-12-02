@@ -119,7 +119,12 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
     toggleStatus,
     deleteSource,
   } = useSources(isAdmin);
-  const { secrets: sharedSecrets, setSecret: setSharedSecret } = useSecrets(isAdmin);
+  const {
+    secrets: sharedSecrets,
+    isReady: sharedSecretsReady,
+    error: sharedSecretsError,
+    setSecret: setSharedSecret,
+  } = useSecrets(isAdmin);
   const sharedNames = new Set(sharedSecrets.map((secret) => secret.name));
 
   const [tab, setTab] = useState<"mcp" | "local" | "upload">("mcp");
@@ -187,10 +192,22 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
     }
   };
 
-  const saveSharedSecrets = async (values: Record<string, string>) => {
+  const saveSharedSecrets = async (values: Record<string, string>): Promise<string | null> => {
+    const failed: string[] = [];
+
     for (const [name, value] of Object.entries(values)) {
-      await setSharedSecret.mutateAsync({ name, value });
+      try {
+        await setSharedSecret.mutateAsync({ name, value });
+      } catch {
+        failed.push(name);
+      }
     }
+
+    if (failed.length === 0) {
+      return null;
+    }
+
+    return `Could not save shared secret ${failed.join(", ")}. Add it on the Secrets page so the plugin can run.`;
   };
 
   const handleRegisterLocal = async (event: FormEvent) => {
@@ -207,10 +224,16 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
       const plan = planSecrets(requiredLocalSecrets, sharedNames, localSecretValues);
       const secrets = hasEntries(plan.own) ? plan.own : undefined;
 
-      await saveSharedSecrets(plan.shared);
       await registerLocalPlugin.mutateAsync({ directoryName: dir, secrets });
+
+      const warning = await saveSharedSecrets(plan.shared);
+
       setLocalSecretValues({});
-      setFeedback({ kind: "ok", message: `Local plugin '${dir}' registered.` });
+      setFeedback(
+        warning
+          ? { kind: "warn", message: `Local plugin '${dir}' registered. ${warning}` }
+          : { kind: "ok", message: `Local plugin '${dir}' registered.` },
+      );
     } catch (error) {
       setFeedback({
         kind: "err",
@@ -228,15 +251,20 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
       const plan = planSecrets(requiredUploadSecrets, sharedNames, uploadSecretValues);
       const secrets = hasEntries(plan.own) ? plan.own : undefined;
 
-      await saveSharedSecrets(plan.shared);
-
       await uploadPlugin.mutateAsync({
         manifest,
         files: [{ path: uploadEntryPath.trim(), content: uploadCode }],
         secrets,
       });
+
+      const warning = await saveSharedSecrets(plan.shared);
+
       setUploadSecretValues({});
-      setFeedback({ kind: "ok", message: "Code plugin uploaded and tools synced." });
+      setFeedback(
+        warning
+          ? { kind: "warn", message: `Code plugin uploaded and tools synced. ${warning}` }
+          : { kind: "ok", message: "Code plugin uploaded and tools synced." },
+      );
     } catch (error) {
       setFeedback({
         kind: "err",
@@ -309,6 +337,13 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
         <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
           Failed to load sources:{" "}
           {queryError instanceof Error ? queryError.message : "Unknown error"}
+        </div>
+      ) : null}
+
+      {isAdmin && sharedSecretsError ? (
+        <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
+          Failed to load shared secrets, so plugin registration is disabled:{" "}
+          {sharedSecretsError instanceof Error ? sharedSecretsError.message : "Unknown error"}
         </div>
       ) : null}
 
@@ -441,7 +476,11 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                 />
                 <Button
                   type="submit"
-                  disabled={registerLocalPlugin.isPending || localPlugins.length === 0}
+                  disabled={
+                    registerLocalPlugin.isPending ||
+                    localPlugins.length === 0 ||
+                    !sharedSecretsReady
+                  }
                 >
                   {registerLocalPlugin.isPending ? "Registering..." : "Register Local Plugin"}
                 </Button>
@@ -485,7 +524,7 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                     setUploadSecretValues((current) => mergeSecretDraft(current, name, patch))
                   }
                 />
-                <Button type="submit" disabled={uploadPlugin.isPending}>
+                <Button type="submit" disabled={uploadPlugin.isPending || !sharedSecretsReady}>
                   {uploadPlugin.isPending ? "Uploading..." : "Upload & Activate Plugin"}
                 </Button>
               </Form>

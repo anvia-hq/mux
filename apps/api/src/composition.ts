@@ -119,7 +119,16 @@ export const createComposition = (env: Record<string, string | undefined> = proc
       }
     },
   });
-  const secretsService = createSharedSecretsService({ secretsRepo, sourcesRepo, secretVault });
+  const secretsService = createSharedSecretsService({
+    secretsRepo,
+    sourcesRepo,
+    secretVault,
+    toolsRepo,
+    toolCache,
+    onCacheError: (error, toolId) => {
+      console.error(`Failed to invalidate cache for tool ${toolId}:`, error);
+    },
+  });
   const resolveSkillScope = createSkillScopeResolver(sourcesRepo);
   const executionService = createToolExecutionService({
     executionsRepo,

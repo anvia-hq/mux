@@ -740,6 +740,11 @@ export const createTestHarness = (options: TestHarnessOptions = {}) => {
   const secretsService = createSharedSecretsService({
     sourcesRepo,
     secretVault,
+    toolsRepo,
+    toolCache,
+    onCacheError: (error) => {
+      backgroundErrors.push(error);
+    },
     secretsRepo: {
       list: async () => [...sharedSecretRows.values()].sort((a, b) => a.name.localeCompare(b.name)),
       findByNames: async (names) =>

@@ -15,6 +15,9 @@ export const createSharedSecretsService = ({
   secretsRepo,
   sourcesRepo,
   secretVault,
+  toolsRepo,
+  toolCache,
+  onCacheError,
 }: SharedSecretsServiceDeps): SharedSecretsService => {
   const buildUsage = async (): Promise<Map<string, PublicSharedSecret["usedBy"]>> => {
     const sources = await sourcesRepo.list();
@@ -34,6 +37,30 @@ export const createSharedSecretsService = ({
     }
 
     return usage;
+  };
+
+  const invalidateDependentTools = async (name: string): Promise<void> => {
+    const usage = (await buildUsage()).get(name) ?? [];
+
+    for (const source of usage) {
+      let sourceTools: Awaited<ReturnType<typeof toolsRepo.list>> = [];
+
+      try {
+        sourceTools = await toolsRepo.list(source.id);
+      } catch (error) {
+        onCacheError?.(error, source.id);
+      }
+
+      await Promise.allSettled(
+        sourceTools.map(async (tool) => {
+          try {
+            await toolCache.invalidateTool(tool.id);
+          } catch (error) {
+            onCacheError?.(error, tool.id);
+          }
+        }),
+      );
+    }
   };
 
   const toPublic = (
@@ -71,6 +98,8 @@ export const createSharedSecretsService = ({
         actor.id,
       );
 
+      await invalidateDependentTools(name);
+
       return toPublic(record, await buildUsage());
     },
 
@@ -80,6 +109,8 @@ export const createSharedSecretsService = ({
       if (!removed) {
         throw new NotFoundError("Shared secret not found.");
       }
+
+      await invalidateDependentTools(name);
     },
 
     resolve: async (names: string[]) => {

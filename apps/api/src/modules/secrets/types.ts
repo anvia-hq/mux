@@ -1,6 +1,8 @@
+import type { ToolCache } from "@mux/core/cache/types";
 import type { SecretVault } from "@mux/core/types";
 import type { AuthenticatedUser, SessionResolver } from "../../auth";
 import type { SourcesRepository } from "../sources/types";
+import type { ToolsRepository } from "../tools/types";
 
 export interface SharedSecretRecord {
   name: string;
@@ -41,6 +43,9 @@ export interface SharedSecretsServiceDeps {
   secretsRepo: SharedSecretsRepository;
   sourcesRepo: Pick<SourcesRepository, "list">;
   secretVault: SecretVault;
+  toolsRepo: Pick<ToolsRepository, "list">;
+  toolCache: Pick<ToolCache, "invalidateTool">;
+  onCacheError?: (error: unknown, toolId: string) => void;
 }
 
 export interface SharedSecretsRouterDeps {
