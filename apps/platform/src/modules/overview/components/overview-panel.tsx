@@ -128,7 +128,7 @@ export function OverviewPanel() {
       mcpServers: {
         [snippetEndpoint?.slug ?? "mux"]: {
           url: `${window.location.origin}/mcp/${snippetEndpoint?.slug ?? "<endpoint-slug>"}`,
-          headers: { Authorization: "Bearer mux_live_..." },
+          headers: { Authorization: "Bearer ax_live_..." },
         },
       },
     },

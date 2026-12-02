@@ -69,7 +69,7 @@ export const createApiKeysService = ({
       expiresAt = parsed;
     }
 
-    const generated = generateApiKey("mux_live");
+    const generated = generateApiKey("ax_live");
     const inserted = await apiKeysRepo.insert({
       name: input.name,
       keyPrefix: generated.keyPrefix,

@@ -158,7 +158,7 @@ describe("MCP registry, catalog sync, unified /mcp/:slug gateway, caching, and a
       (
         await harness.request("/mcp/nonexistent-slug", {
           method: "POST",
-          bearerToken: "mux_live_invalid",
+          bearerToken: "ax_live_invalid",
           body: { jsonrpc: "2.0", id: 1, method: "tools/list" },
         })
       ).status,
@@ -167,7 +167,7 @@ describe("MCP registry, catalog sync, unified /mcp/:slug gateway, caching, and a
       (
         await harness.request(`/mcp/${disabledEndpoint.slug}`, {
           method: "POST",
-          bearerToken: "mux_live_invalid",
+          bearerToken: "ax_live_invalid",
           body: { jsonrpc: "2.0", id: 1, method: "tools/list" },
         })
       ).status,

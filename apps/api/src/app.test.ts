@@ -397,7 +397,7 @@ describe("API keys scoping, ownership, throttling, and gateway authentication", 
     const adminGlobal = await adminGlobalRes.json();
 
     expect(adminGlobalRes.status).toBe(201);
-    expect(adminGlobal.rawKey.startsWith("mux_live_")).toBe(true);
+    expect(adminGlobal.rawKey.startsWith("ax_live_")).toBe(true);
     expect("keyHash" in adminGlobal.apiKey).toBe(false);
 
     const memberScopedRes = await harness.request("/v1/api-keys", {
@@ -439,7 +439,7 @@ describe("API keys scoping, ownership, throttling, and gateway authentication", 
     ).toBe(404);
 
     await expect(harness.apiKeysService.authenticate("")).rejects.toThrow(UnauthorizedError);
-    await expect(harness.apiKeysService.authenticate("mux_live_invalid")).rejects.toThrow(
+    await expect(harness.apiKeysService.authenticate("ax_live_invalid")).rejects.toThrow(
       UnauthorizedError,
     );
 

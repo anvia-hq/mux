@@ -116,7 +116,7 @@ export const createSecretVault = (masterKey: string): SecretVault => {
 
 export const hashApiKey = (rawKey: string): string => sha256Hex(rawKey);
 
-export const generateApiKey = (prefix = "mux_live"): GeneratedApiKey => {
+export const generateApiKey = (prefix = "ax_live"): GeneratedApiKey => {
   const secret = randomBytes(32).toString("base64url");
   const rawKey = `${prefix}_${secret}`;
   const keyPrefix = rawKey.slice(0, prefix.length + 9);
