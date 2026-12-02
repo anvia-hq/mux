@@ -15,7 +15,7 @@ interface SecretFieldsProps {
 export function SecretFields({ names, sharedNames, drafts, onChange }: SecretFieldsProps) {
   if (names.length === 0) {
     return (
-      <p className="rounded-md border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+      <p className="rounded-md border border-dashed border-border px-3 py-2.5 text-xs text-muted-foreground">
         This plugin does not need any secrets.
       </p>
     );
@@ -31,14 +31,14 @@ export function SecretFields({ names, sharedNames, drafts, onChange }: SecretFie
           return (
             <div
               key={name}
-              className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted px-3 py-2.5"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <code className="font-mono text-xs text-foreground">{name}</code>
                   <Badge variant="success">Shared</Badge>
                 </div>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Using the workspace value. Rotate it once on the Secrets page.
                 </p>
               </div>

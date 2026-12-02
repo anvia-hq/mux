@@ -1,0 +1,112 @@
+import {
+  IconBrandAirtable,
+  IconBrandAsana,
+  IconBrandAws,
+  IconBrandBitbucket,
+  IconBrandCloudflare,
+  IconBrandDiscord,
+  IconBrandDocker,
+  IconBrandDropbox,
+  IconBrandFigma,
+  IconBrandGithub,
+  IconBrandGitlab,
+  IconBrandGmail,
+  IconBrandGoogle,
+  IconBrandGoogleDrive,
+  IconBrandJira,
+  IconBrandMongodb,
+  IconBrandMysql,
+  IconBrandNotion,
+  IconBrandOpenai,
+  IconBrandSentry,
+  IconBrandSlack,
+  IconBrandStripe,
+  IconBrandSupabase,
+  IconBrandTrello,
+  IconBrandVercel,
+  IconBrandX,
+  IconBrandYoutube,
+  IconBrandZapier,
+  IconBrandZoom,
+  type Icon,
+} from "@tabler/icons-react";
+
+const BRANDS: ReadonlyArray<{ match: string; icon: Icon }> = [
+  { match: "github", icon: IconBrandGithub },
+  { match: "gitlab", icon: IconBrandGitlab },
+  { match: "bitbucket", icon: IconBrandBitbucket },
+  { match: "notion", icon: IconBrandNotion },
+  { match: "slack", icon: IconBrandSlack },
+  { match: "figma", icon: IconBrandFigma },
+  { match: "stripe", icon: IconBrandStripe },
+  { match: "gmail", icon: IconBrandGmail },
+  { match: "drive", icon: IconBrandGoogleDrive },
+  { match: "google", icon: IconBrandGoogle },
+  { match: "vercel", icon: IconBrandVercel },
+  { match: "supabase", icon: IconBrandSupabase },
+  { match: "discord", icon: IconBrandDiscord },
+  { match: "aws", icon: IconBrandAws },
+  { match: "jira", icon: IconBrandJira },
+  { match: "openai", icon: IconBrandOpenai },
+  { match: "sentry", icon: IconBrandSentry },
+  { match: "docker", icon: IconBrandDocker },
+  { match: "asana", icon: IconBrandAsana },
+  { match: "trello", icon: IconBrandTrello },
+  { match: "airtable", icon: IconBrandAirtable },
+  { match: "zapier", icon: IconBrandZapier },
+  { match: "cloudflare", icon: IconBrandCloudflare },
+  { match: "mongo", icon: IconBrandMongodb },
+  { match: "mysql", icon: IconBrandMysql },
+  { match: "twitter", icon: IconBrandX },
+  { match: "youtube", icon: IconBrandYoutube },
+  { match: "dropbox", icon: IconBrandDropbox },
+  { match: "zoom", icon: IconBrandZoom },
+];
+
+const monogramOf = (name: string): string => {
+  const words = name
+    .replace(/[^a-zA-Z0-9 ]/g, " ")
+    .trim()
+    .split(/\s+/);
+
+  if (words.length >= 2) {
+    return `${words[0].charAt(0)}${words[1].charAt(0)}`.toUpperCase();
+  }
+
+  const initials = (words[0] ?? "").slice(0, 2).toUpperCase();
+
+  return initials.length > 0 ? initials : "?";
+};
+
+interface SourceMarkProps {
+  slug: string;
+  name: string;
+  hint?: string;
+  size?: "md" | "lg";
+}
+
+export function SourceMark({ slug, name, hint = "", size = "md" }: SourceMarkProps) {
+  const haystack = `${slug} ${name} ${hint}`.toLowerCase();
+  const brand = BRANDS.find((entry) => haystack.includes(entry.match));
+  const box = size === "lg" ? "size-11" : "size-10";
+
+  if (brand) {
+    const BrandIcon = brand.icon;
+
+    return (
+      <span
+        className={`flex ${box} shrink-0 items-center justify-center rounded-md border border-border bg-background`}
+      >
+        <BrandIcon size={size === "lg" ? 24 : 22} stroke={1.6} className="text-foreground" />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`flex ${box} shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-sm font-semibold text-foreground`}
+    >
+      {monogramOf(name)}
+    </span>
+  );
+}
