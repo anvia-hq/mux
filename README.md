@@ -28,7 +28,7 @@ packages/
   plugins/              Isolated Bun subprocess plugin runner, path-safety, local/upload runtime
   ui/                   Shared Base UI primitives styled with semantic Tailwind v4 tokens
 plugins/
-  example-utils/        Built-in example code plugin (slugify tool)
+  <name>/               Local code plugins (manifest.json + entry module, optional icon)
 tooling/
   oxlint/               Custom oxlint rules plugin
 ```
@@ -101,14 +101,15 @@ Content-Type: application/json
 
 ## Writing a Code Plugin
 
-Place a directory under `./plugins/<name>/` (or upload it via **Sources** in the dashboard) containing a `manifest.json` and an entry module. See `plugins/example-utils/manifest.json` for a complete working example:
+Place a directory under `./plugins/<name>/` (or upload it via **Sources** in the dashboard) containing a `manifest.json` and an entry module. A complete example:
 
 ```json
 {
-  "name": "example-utils",
+  "name": "text-utils",
   "version": "1.0.0",
-  "description": "Built-in example code plugin with deterministic utility tools",
+  "description": "Deterministic text utility tools",
   "entry": "./index.ts",
+  "icon": "./icon.svg",
   "secrets": [],
   "timeoutMs": 5000,
   "tools": [
@@ -129,12 +130,14 @@ Place a directory under `./plugins/<name>/` (or upload it via **Sources** in the
       "cache": {
         "mode": "ttl",
         "ttlSeconds": 300,
-        "tags": ["example-utils"]
+        "tags": ["text-utils"]
       }
     }
   ]
 }
 ```
+
+`icon` is optional: a relative `.svg`, `.png`, `.webp` or `.jpg` file (up to 256 KB) inside the plugin directory, shown on the plugin's card in **Sources**.
 
 Handler functions receive `(args, ctx)` where `ctx.env` is a frozen object populated exclusively with the secrets declared in `manifest.json` and configured on the source.
 

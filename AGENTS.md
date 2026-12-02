@@ -13,7 +13,7 @@ Mux is a Bun TypeScript monorepo implementing a single-workspace MCP & Code Plug
 - `packages/mcp` (`@mux/mcp`) — SSRF-hardened remote MCP client (Streamable HTTP + SSE) and unified MCP gateway (`direct` & `router` modes).
 - `packages/plugins` (`@mux/plugins`) — Isolated Bun subprocess plugin runner, path-safety validation, local directory scanner, and atomic uploaded-bundle storage.
 - `packages/ui` (`@mux/ui`) — Base UI (`@base-ui/react`) wrappers styled with semantic Tailwind v4 tokens.
-- `plugins/example-utils` — Built-in sample `manifest.json` code plugin.
+- `plugins/<name>` — Local `manifest.json` code plugins (entry module, optional `icon`).
 - `tooling/oxlint` — Custom repository oxlint rules (`zstack/*`).
 
 ## Architecture Conventions
