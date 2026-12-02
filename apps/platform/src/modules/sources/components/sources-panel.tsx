@@ -15,8 +15,48 @@ import {
 } from "@tabler/icons-react";
 import { useState, type FormEvent } from "react";
 import { formatTimestamp, parseJsonObject, parseKeyValueLines } from "@/lib/format";
+import { SecretFields } from "./secret-fields";
 import { useSources } from "../hooks/use-sources";
 import type { SourceItem } from "../types";
+
+const readManifestSecretNames = (manifestJson: string): string[] => {
+  try {
+    const parsed: unknown = JSON.parse(manifestJson);
+
+    if (typeof parsed !== "object" || parsed === null || !("secrets" in parsed)) {
+      return [];
+    }
+
+    const { secrets } = parsed;
+
+    if (!Array.isArray(secrets)) {
+      return [];
+    }
+
+    return secrets.flatMap((name) => (typeof name === "string" && name.length > 0 ? [name] : []));
+  } catch {
+    return [];
+  }
+};
+
+const pickSecrets = (
+  names: string[],
+  values: Record<string, string>,
+): Record<string, string> | undefined => {
+  const picked: Record<string, string> = {};
+
+  for (const name of names) {
+    const value = (values[name] ?? "").trim();
+
+    if (value.length === 0) {
+      throw new Error(`${name} is required.`);
+    }
+
+    picked[name] = value;
+  }
+
+  return names.length > 0 ? picked : undefined;
+};
 
 const DEFAULT_MANIFEST_JSON = JSON.stringify(
   {
@@ -107,23 +147,16 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
   const [mcpHeaders, setMcpHeaders] = useState("");
 
   const [selectedLocalDir, setSelectedLocalDir] = useState("");
-  const [localSecrets, setLocalSecrets] = useState("");
+  const [localSecretValues, setLocalSecretValues] = useState<Record<string, string>>({});
   const activeLocalDir = selectedLocalDir || localPlugins[0]?.directoryName || "";
   const activeLocalPlugin = localPlugins.find((plugin) => plugin.directoryName === activeLocalDir);
   const requiredLocalSecrets = activeLocalPlugin?.requiredSecrets ?? [];
-  const localSecretsPlaceholder =
-    requiredLocalSecrets.length > 0
-      ? requiredLocalSecrets.map((name) => `${name}=`).join("\n")
-      : "This plugin does not need any secrets";
-  const localSecretsHint =
-    requiredLocalSecrets.length > 0
-      ? `Required by this plugin: ${requiredLocalSecrets.join(", ")}. One per line: SECRET_NAME=value`
-      : "One per line: SECRET_NAME=value";
 
   const [uploadManifest, setUploadManifest] = useState(DEFAULT_MANIFEST_JSON);
   const [uploadEntryPath, setUploadEntryPath] = useState("index.ts");
   const [uploadCode, setUploadCode] = useState(DEFAULT_PLUGIN_CODE);
-  const [uploadSecrets, setUploadSecrets] = useState("");
+  const [uploadSecretValues, setUploadSecretValues] = useState<Record<string, string>>({});
+  const requiredUploadSecrets = readManifestSecretNames(uploadManifest);
 
   const selectTab = (next: "mcp" | "local" | "upload") => {
     setFeedback(null);
@@ -178,10 +211,10 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
         throw new Error("Select a local plugin directory.");
       }
 
-      const secrets = localSecrets.trim().length > 0 ? parseKeyValueLines(localSecrets) : undefined;
+      const secrets = pickSecrets(requiredLocalSecrets, localSecretValues);
 
       await registerLocalPlugin.mutateAsync({ directoryName: dir, secrets });
-      setLocalSecrets("");
+      setLocalSecretValues({});
       setFeedback({ kind: "ok", message: `Local plugin '${dir}' registered.` });
     } catch (error) {
       setFeedback({
@@ -197,15 +230,14 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
 
     try {
       const manifest = parseJsonObject(uploadManifest, "manifest.json");
-      const secrets =
-        uploadSecrets.trim().length > 0 ? parseKeyValueLines(uploadSecrets) : undefined;
+      const secrets = pickSecrets(requiredUploadSecrets, uploadSecretValues);
 
       await uploadPlugin.mutateAsync({
         manifest,
         files: [{ path: uploadEntryPath.trim(), content: uploadCode }],
         secrets,
       });
-      setUploadSecrets("");
+      setUploadSecretValues({});
       setFeedback({ kind: "ok", message: "Code plugin uploaded and tools synced." });
     } catch (error) {
       setFeedback({
@@ -385,7 +417,10 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                 >
                   <Select
                     value={activeLocalDir}
-                    onChange={(event) => setSelectedLocalDir(event.target.value)}
+                    onChange={(event) => {
+                      setSelectedLocalDir(event.target.value);
+                      setLocalSecretValues({});
+                    }}
                   >
                     {localPlugins.length === 0 ? (
                       <option value="">No local plugins found in plugins/</option>
@@ -398,22 +433,13 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                     )}
                   </Select>
                 </Field>
-                <Field
-                  label={
-                    requiredLocalSecrets.length > 0
-                      ? "Plugin Secrets (required, encrypted at rest)"
-                      : "Plugin Secrets (optional, encrypted at rest)"
+                <SecretFields
+                  names={requiredLocalSecrets}
+                  values={localSecretValues}
+                  onChange={(name, value) =>
+                    setLocalSecretValues((current) => ({ ...current, [name]: value }))
                   }
-                  hint={localSecretsHint}
-                >
-                  <Textarea
-                    rows={Math.max(3, requiredLocalSecrets.length + 1)}
-                    value={localSecrets}
-                    onChange={(event) => setLocalSecrets(event.target.value)}
-                    placeholder={localSecretsPlaceholder}
-                    className="font-mono text-xs"
-                  />
-                </Field>
+                />
                 <Button
                   type="submit"
                   disabled={registerLocalPlugin.isPending || localPlugins.length === 0}
@@ -452,14 +478,13 @@ export function SourcesPanel({ isAdmin }: { isAdmin: boolean }) {
                     </Field>
                   </div>
                 </div>
-                <Field label="Plugin Secrets (optional)" hint="One per line: SECRET_NAME=value">
-                  <Textarea
-                    rows={2}
-                    value={uploadSecrets}
-                    onChange={(event) => setUploadSecrets(event.target.value)}
-                    className="font-mono text-xs"
-                  />
-                </Field>
+                <SecretFields
+                  names={requiredUploadSecrets}
+                  values={uploadSecretValues}
+                  onChange={(name, value) =>
+                    setUploadSecretValues((current) => ({ ...current, [name]: value }))
+                  }
+                />
                 <Button type="submit" disabled={uploadPlugin.isPending}>
                   {uploadPlugin.isPending ? "Uploading..." : "Upload & Activate Plugin"}
                 </Button>
